@@ -1,6 +1,6 @@
 # ![Halocta](images/halocta.png) Halocta Auth
 
-[简体中文](README.md) · [Build from source](BUILD.en.md) · [Installation](START.en.md) · [TACACS+ lab](TACACS.en.md) · [Test results](TESTED.en.md) · [Components and authenticator](COMPONENTS.en.md) · [Troubleshooting](HELP.en.md)
+[简体中文](README.md) · [Build from source](BUILD.en.md) · [Download v0.1.0-rc.2](https://github.com/Halocta/halocta-auth/releases/tag/v0.1.0-rc.2) · [Installation guide](docs/install/INSTALL.en.md) · [TACACS+ lab](TACACS.en.md) · [Test results](TESTED.en.md) · [Components and authenticator](COMPONENTS.en.md) · [Troubleshooting](HELP.en.md)
 
 Halocta Auth is a self-hosted identity platform. You can manage who can sign in to switches and routers, who can connect to Wi-Fi and VPNs, and how employees sign in to internal applications.
 
@@ -66,7 +66,7 @@ Halocta Auth uses [two-step enrollment](COMPONENTS.en.md). After scanning, the p
 
 The [test results](TESTED.en.md) cover setup with an external Redis service, two fresh installations of rc.1, six TACACS+ loopback cases and policy simulations on the earlier evaluation build. Behavior on real devices depends on the model, firmware and configuration.
 
-With Go installed, [run a TACACS+ login test](BUILD.en.md) without a network device or database. To run the console, [prepare Redis](START.en.md#prepare-redis) and follow the [installation guide](START.en.md). Check [Releases](https://github.com/Halocta/halocta-auth/releases) for published installers. The repository archive contains source files.
+For a first installation, use the [Linux x86-64 pre-release](https://github.com/Halocta/halocta-auth/releases/tag/v0.1.0-rc.2) on a clean host. The [component guide](docs/install/INSTALL.en.md) walks through Redis, PostgreSQL and the console. To try a TACACS+ login without a device or database, [run the Go tests](BUILD.en.md).
 
 The original software is licensed under [Apache License 2.0](LICENSE). See [NOTICE](NOTICE) and [third-party notices](THIRD_PARTY_NOTICES.md) for the scope and component terms.
 

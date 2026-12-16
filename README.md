@@ -1,6 +1,6 @@
 # ![Halocta](images/halocta.png) Halocta Auth
 
-[English](README.en.md) · [源码构建](BUILD.md) · [安装指南](START.md) · [TACACS+ 实验](TACACS.md) · [测试记录](TESTED.md) · [组件与验证器](COMPONENTS.md) · [常见问题](HELP.md)
+[English](README.en.md) · [源码构建](BUILD.md) · [下载 v0.1.0-rc.2](https://github.com/Halocta/halocta-auth/releases/tag/v0.1.0-rc.2) · [组件安装教程](docs/install/INSTALL.md) · [TACACS+ 实验](TACACS.md) · [测试记录](TESTED.md) · [组件与验证器](COMPONENTS.md) · [常见问题](HELP.md)
 
 Halocta Auth 是一套可以部署在自己网络里的身份认证平台。你可以集中管理谁能登录交换机和路由器、谁能接入无线网络与 VPN，以及员工如何登录内部应用。
 
@@ -66,7 +66,7 @@ Halocta Auth 用的是[两步绑定](COMPONENTS.md)。扫码后，手机还会�
 
 可以先看[测试记录](TESTED.md)，了解外接 Redis 的安装验证、rc.1 的两次全新安装、六组 TACACS+ 本机回环测试和早期评估包的策略模拟结果。实机表现还要结合具体型号、固件和配置判断。
 
-装好 Go 就能[从源码跑一次 TACACS+ 登录测试](BUILD.md)，不需要交换机或数据库。部署管理台前，请先[准备 Redis](START.md#准备-redis)，再按[安装指南](START.md)完成初始化。正式提供的安装包以 [Releases](https://github.com/Halocta/halocta-auth/releases) 页面为准。GitHub 的源码压缩包只包含工程文件。
+第一次部署可以在一台干净的 Linux x86-64 主机上使用[预发布安装包](https://github.com/Halocta/halocta-auth/releases/tag/v0.1.0-rc.2)。[组件安装教程](docs/install/INSTALL.md)从准备 Redis、选择 PostgreSQL 到首次管理员登录逐步说明。只想先试一次 TACACS+ 登录，也可以[用 Go 运行本机测试](BUILD.md)，无需设备或数据库。
 
 自研软件采用 [Apache License 2.0](LICENSE)。适用范围见 [NOTICE](NOTICE)，依赖组件保留[各自的许可和声明](THIRD_PARTY_NOTICES.md)。
 

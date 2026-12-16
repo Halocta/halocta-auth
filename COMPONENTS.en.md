@@ -29,13 +29,13 @@ Halocta Auth uses **[privacyIDEA Authenticator](https://netknights.it/en/product
 
 ## Deployment components
 
-This guide covers a specific full v0.1.0 Linux x86-64 evaluation build. It lists the components most relevant to deployment and troubleshooting.
+The table covers the v0.1.0-rc.2 management package and site runtime for Linux x86-64. It identifies the Redis service supplied by the operator separately.
 
 | Area | Component and version | Role |
 |---|---|---|
 | Console entry point | NGINX 1.30.9 | Serves HTTPS and proxies management requests |
 | Configuration and records | PostgreSQL 16.16 | Stores configuration, accounts and audit data |
-| Shared state | Redis 7.4.12 | Shares sessions, rate limits and configuration notifications. See the license note below |
+| Shared state | External Redis, tested with 7.4.12 | Sessions, rate limits and configuration notifications. [Prepare TLS and a dedicated user](START.en.md#prepare-redis) |
 | RADIUS node | FreeRADIUS 3.2.11+git | Processes RADIUS and EAP requests and connects to the platform’s authentication and policy services |
 | Domain integration | Samba tools and winbind 4.15.13 | Provide domain membership and MS-CHAPv2 verification where configured |
 | Site address service | ISC Kea DHCPv4 3.0.5 | Allocates IPv4 addresses when active DHCP is enabled |
@@ -45,6 +45,6 @@ This guide covers a specific full v0.1.0 Linux x86-64 evaluation build. It lists
 
 Halocta Auth implements TACACS+ in Go. FreeRADIUS handles the RADIUS path. TypeScript and Vite are frontend build tools. The full offline package includes the compiled web interface.
 
-**Evidence**　NGINX, PostgreSQL and Redis versions were read from processes running in an isolated installation. Other versions were checked against the package inventory, frontend component list and build records. Inclusion does not establish service activation or compatibility with a particular device.
+**Evidence**　NGINX, PostgreSQL and external Redis versions were read from processes running in an isolated installation. Other versions were checked against the package inventory, frontend component list and build records. Inclusion does not establish service activation or compatibility with a particular device.
 
-**Licensing**　The [Redis licensing table](https://redis.io/legal/licenses/) lists Redis 7.4 under RSALv2 or SSPLv1. We identify it separately as source-available. Refer to the formal terms and third-party notices for your distribution.
+**Licensing**　Operators obtain and maintain their own Redis server. Consult the [Redis licensing table](https://redis.io/legal/licenses/) for the selected version. The included Go client has its own license.

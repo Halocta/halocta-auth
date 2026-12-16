@@ -55,9 +55,13 @@ class FirstRunGroupsTest(unittest.TestCase):
         Path(".env").write_text("HALOCTA_FIRST_RUN=pending\nHALOCTA_INSTALL_ID="+"1"*64+"\nAPI_DB_PASSWORD="+"2"*64+
                                 "\nHALOCTA_URL_HOST=setup.example\nWEB_PORT=443\nSSO_PORT=9443\n")
         endpoint = dict(mode="external", host="db.example", user="fixture", password="test", ca="test")
+        redis_ca = subprocess.check_output(["openssl", "req", "-new", "-x509", "-newkey", "ec",
+                                            "-pkeyopt", "ec_paramgen_curve:prime256v1", "-nodes",
+                                            "-keyout", os.devnull, "-subj", "/CN=fixture"],
+                                           text=True, stderr=subprocess.DEVNULL)
         Path("deployment.json").write_text(json.dumps(dict(
             site="global", description="Test", admin="admin", postgres=dict(endpoint, port=5432),
-            redis=dict(endpoint, port=6379), hash="$argon2id$v=19$m=65536,t=3,p=4$"+"a"*22+"$"+"a"*43)))
+            redis=dict(endpoint, port=6379, ca=redis_ca), hash="$argon2id$v=19$m=65536,t=3,p=4$"+"a"*22+"$"+"a"*43)))
         self.first = runpy.run_path("first-run.py")
 
     def sql(self, statement, database="halocta"):

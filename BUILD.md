@@ -43,7 +43,9 @@ bash deploy/acceptance/employee-directory.sh
 bash deploy/acceptance/session-integration.sh
 ```
 
-## 离线包
+## 构建管理端安装包
+
+安装包包含 Alpine、NGINX 和 PostgreSQL 镜像。运行管理台还需要[单独部署 Redis](START.md#准备-redis)。下方的打包命令不会获取 Redis 服务端。
 
 在独立构建机上准备 Docker Engine、Bash、Python 3.11 或以上、PyYAML、GNU tar、curl 和 OpenSSL。先完成上面的构建。制包需要站点镜像、锁定的上游镜像和对应的第三方源码。请保留安装包校验文件与对应的源码提交记录。
 

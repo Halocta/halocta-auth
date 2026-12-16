@@ -4,7 +4,7 @@
 5ba26d9351ce1291251acb7efe30781a42c2d75017b349b4e3c7e15726cbc3ab samba_4.15.13+dfsg.orig.tar.xz https://archive.ubuntu.com/ubuntu/pool/main/s/samba/samba_4.15.13+dfsg.orig.tar.xz
 3311dff32e746499f4df0d5df04d7eb396382d7e108bb9250e7b519b837043a4 busybox-1.37.0.tar.bz2 https://busybox.net/downloads/busybox-1.37.0.tar.bz2
 34f9ea6ff8636f2c9241153b9114eefa9e65674a45318ae1ef95bb5f31c53bb2 busybox-1.38.0.tar.bz2 https://busybox.net/downloads/busybox-1.38.0.tar.bz2
-88fe8f45018a657415c321cddc99aeebb9fc40e741378d18d8c8365585b7bc90 busybox-aports-25f5fb6a37f4d6e90ed7605f669d419effd6eff2.tar.gz https://gitlab.alpinelinux.org/api/v4/projects/alpine%2Faports/repository/archive.tar.gz?sha=25f5fb6a37f4d6e90ed7605f669d419effd6eff2&path=main%2Fbusybox
+0598ff6f34d8067a4e6663548961df3f2088f83f9a45810030b9d210ae53ef97 busybox-aports-c3ef5d10e6ef6528852c51f0564963e2f8c1be19.tar.gz https://gitlab.alpinelinux.org/api/v4/projects/alpine%2Faports/repository/archive.tar.gz?sha=c3ef5d10e6ef6528852c51f0564963e2f8c1be19&path=main%2Fbusybox
 7d6079972ca2dbef594219427d9314970071ee789447ceb26f5ccb619b60978b busybox-aports-670c4c332e98ff2e88db95867c088c82161d1cf5.tar.gz https://gitlab.alpinelinux.org/api/v4/projects/alpine%2Faports/repository/archive.tar.gz?sha=670c4c332e98ff2e88db95867c088c82161d1cf5&path=main%2Fbusybox
 aaa6832219b29a52cfb084c1ac5c0729e7ea2fdbabd4a881d898429130c14c28 busybox-aports-b52cea3aa8201f39769a614bd1a3d422eafc8a1c.tar.gz https://gitlab.alpinelinux.org/api/v4/projects/alpine%2Faports/repository/archive.tar.gz?sha=b52cea3aa8201f39769a614bd1a3d422eafc8a1c&path=main%2Fbusybox
 03ac2443f75b56c8c58144e2929230ce430cf7a2f85f0e2c056fb14933feb5eb kea-3.0.5.tar.xz https://downloads.isc.org/isc/kea/3.0.5/kea-3.0.5.tar.xz

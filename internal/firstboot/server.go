@@ -63,6 +63,7 @@ type launch struct {
 	EmployeePort       int  `json:"employee_port"`
 	ManagementLocal    bool `json:"management_local"`
 	EmployeeLocal      bool `json:"employee_local"`
+	RedisExternalOnly  bool `json:"redis_external_only"`
 	Retry              bool
 	Cert               string
 	Key                string
@@ -73,6 +74,10 @@ type launch struct {
 var siteID = regexp.MustCompile(`^[a-z0-9][a-z0-9-]{0,62}$`)
 var account = regexp.MustCompile(`^[a-zA-Z0-9._@-]{1,64}$`)
 var dnsLabel = regexp.MustCompile(`^[A-Za-z0-9](?:[A-Za-z0-9-]{0,61}[A-Za-z0-9])?$`)
+
+// AppendCertsFromPEM ignores non-certificate blocks. Do not persist a pasted
+// private key or unrelated data alongside the Redis trust anchors.
+var redisCertificates = regexp.MustCompile(`^\s*(?:-----BEGIN CERTIFICATE-----\r?\n[A-Za-z0-9+/=\s]+-----END CERTIFICATE-----\s*)+$`)
 
 func (e *endpoint) tlsConfig() (*tls.Config, error) {
 	if e.Mode == "managed" {
@@ -98,13 +103,16 @@ func (e *endpoint) tlsConfig() (*tls.Config, error) {
 
 type storageError struct{ error }
 
-func (s *submission) validate(ctx context.Context, fingerprint string) error {
+func (s *submission) validate(ctx context.Context, fingerprint string, redisExternalOnly bool) error {
 	s.Description = strings.TrimSpace(s.Description)
 	if s.Description == "" || strings.IndexFunc(s.Description, func(r rune) bool { return r < 32 }) >= 0 || !siteID.MatchString(s.Site) || utf8.RuneCountInString(s.Description) > 80 || strings.ContainsAny(s.Description, "\r\n\x00") {
 		return errors.New("请核对全局站点标识和名称。")
 	}
 	if !account.MatchString(s.Admin) || utf8.RuneCountInString(s.Password) < 12 || len(s.Password) > 256 || strings.ContainsRune(s.Password, 0) || strings.TrimSpace(s.Password) == "" {
 		return errors.New("请核对管理员账号，密码至少需要 12 个字符。")
+	}
+	if redisExternalOnly && s.Redis.Mode != "external" {
+		return storageError{errors.New("此安装包不包含 Redis，请连接已有的 Redis TLS 服务。")}
 	}
 	pgTLS, err := s.Postgres.tlsConfig()
 	if err != nil {
@@ -113,6 +121,16 @@ func (s *submission) validate(ctx context.Context, fingerprint string) error {
 	redisTLS, err := s.Redis.tlsConfig()
 	if err != nil {
 		return storageError{err}
+	}
+	if redisTLS != nil && !redisCertificates.MatchString(s.Redis.CA) {
+		return storageError{errors.New("Redis CA 仅接受 PEM 格式的公开证书，请移除私钥或其他内容。")}
+	}
+	if redisExternalOnly {
+		host := strings.ToLower(s.Redis.Host)
+		ip := net.ParseIP(host)
+		if host == "localhost" || strings.HasSuffix(host, ".localhost") || ip.IsLoopback() || ip.IsUnspecified() {
+			return storageError{errors.New("请填写初始化和管理 API 容器都能访问的 Redis 地址，不能使用回环或未指定地址。")}
+		}
 	}
 	if pgTLS != nil {
 		pg := s.Postgres
@@ -189,14 +207,15 @@ func setupHandler(cfg launch, result chan<- configuration) http.Handler {
 			phase = "failed"
 		}
 		_ = json.NewEncoder(w).Encode(struct {
-			Phase           string    `json:"phase"`
-			ServerTime      time.Time `json:"server_time"`
-			VerifyToken     bool      `json:"verify_token"`
-			EmployeePort    int       `json:"employee_port,omitempty"`
-			ManagementLocal bool      `json:"management_local,omitempty"`
-			EmployeeLocal   bool      `json:"employee_local,omitempty"`
+			Phase             string    `json:"phase"`
+			ServerTime        time.Time `json:"server_time"`
+			VerifyToken       bool      `json:"verify_token"`
+			EmployeePort      int       `json:"employee_port,omitempty"`
+			ManagementLocal   bool      `json:"management_local,omitempty"`
+			EmployeeLocal     bool      `json:"employee_local,omitempty"`
+			RedisExternalOnly bool      `json:"redis_external_only"`
 			domainDefaults
-		}{phase, time.Now().UTC(), true, cfg.EmployeePort, cfg.ManagementLocal, cfg.EmployeeLocal, cfg.domainDefaults})
+		}{phase, time.Now().UTC(), true, cfg.EmployeePort, cfg.ManagementLocal, cfg.EmployeeLocal, cfg.RedisExternalOnly, cfg.domainDefaults})
 	})
 	mux.HandleFunc("POST /v1/setup/apply", func(w http.ResponseWriter, r *http.Request) {
 		fail := func(code int, msg string) {
@@ -238,7 +257,7 @@ func setupHandler(cfg launch, result chan<- configuration) http.Handler {
 		}
 		ctx, cancel := context.WithTimeout(r.Context(), 12*time.Second)
 		defer cancel()
-		if err := spec.validate(ctx, cfg.StorageFingerprint); err != nil {
+		if err := spec.validate(ctx, cfg.StorageFingerprint, cfg.RedisExternalOnly); err != nil {
 			var storage storageError
 			if errors.As(err, &storage) {
 				w.Header().Set("Content-Type", "application/json")

@@ -8,6 +8,6 @@
 
 客户自行从上游安装软件时，应区分客户取得的组件与 Halocta 交付的代码。Compose 指向上游镜像与将镜像装入离线包是两种交付方式。Halocta 的 RADIUS 配置及独立 REST 服务通过进程间接口通信；有无复制、修改或链接上游程序，应依据对应版本的构建材料判断。FreeRADIUS 发行包标记为 3.2.11+git，对应上游提交 6f62142bc4bada1fcfe189d8a54855594f4ad68f，随包提供源码与构建脚本。[FreeRADIUS 上游许可](https://github.com/FreeRADIUS/freeradius-server/blob/release_3_2_11/LICENSE)
 
-Redis 7.4.12 适用 RSALv2 或 SSPLv1 的版本规则。须确认选定条款与完整交付方式并保留相应文本。PostgreSQL、NGINX、操作系统组件以及前端图标均按各自许可处理。包含 Apache-2.0 代码时保留许可证、适用的 NOTICE 和修改说明。[Redis 版本许可](https://redis.io/legal/licenses/) · [Apache License 2.0 第 4 条](https://www.apache.org/licenses/LICENSE-2.0)
+管理 API 使用 go-redis。站点运行时保留 FreeRADIUS 的连接模块 freeradius-redis 和客户端库 libhiredis0.14。安装包不含 Redis 服务端。Redis 服务端由部署方另行取得和维护，请按所选版本核对许可。PostgreSQL、NGINX、操作系统组件以及前端图标均按各自许可处理。包含 Apache-2.0 代码时保留许可证、适用的 NOTICE 和修改说明。[Redis 版本许可](https://redis.io/legal/licenses/) · [Apache License 2.0 第 4 条](https://www.apache.org/licenses/LICENSE-2.0)
 
 站点 DHCPv4 地址服务使用 ISC Kea 3.0.5，日志库为 liblog4cplus。离线包在 `third-party/source/` 中附带对应版本的上游源码，在站点运行时的 `usr/share/doc/` 中保留发行包版权材料。Kea 安装包的获取地址和 SHA-256 见 `third-party/source/halocta-build/deploy/distributed/site-node/native/kea-debs.lock`。

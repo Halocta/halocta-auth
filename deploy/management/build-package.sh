@@ -38,9 +38,12 @@ if [[ -n "$cache" ]]; then
     cache=$(realpath "$cache")
     (cd "$cache" && sha256sum --quiet -c SHA256SUMS)
     for lock in images.lock os-updates.lock; do
-        cmp "deploy/release/$lock" "$cache/third-party/$lock"
+        cmp "deploy/release/$lock" <(sed '/^redis /d' "$cache/third-party/$lock")
     done
-    cmp deploy/release/sources.lock "$cache/third-party/source/sources.lock"
+    # Recheck all source archives using the current sources.lock in with-sources.sh.
+    # Older kits include Redis's Alpine revision and lack the previous NGINX layer.
+    cmp <(sed '/ busybox-aports-c3ef5d10e6ef6528852c51f0564963e2f8c1be19[.]tar[.]gz /d' deploy/release/sources.lock) \
+        <(sed -e '/ busybox-aports-25f5fb6a37f4d6e90ed7605f669d419effd6eff2[.]tar[.]gz /d' -e '/ busybox-aports-c3ef5d10e6ef6528852c51f0564963e2f8c1be19[.]tar[.]gz /d' "$cache/third-party/source/sources.lock")
     cmp deploy/distributed/site-node/native/kea-debs.lock "$cache/third-party/source/halocta-build/deploy/distributed/site-node/native/kea-debs.lock"
     [[ $(cat "$cache/third-party/site-base.txt") == "$site_image" ]] || { echo "Different site base image" >&2; exit 1; }
     cp "$cache/third-party/site-base.txt" "$bundle/third-party/"
@@ -64,13 +67,13 @@ runtime_hash=$(sha256sum "$work/site-runtime.tgz" | cut -c1-16)
 runtime_name=native-runtime-$runtime_hash.tar.gz
 mv "$work/site-runtime.tgz" "$bundle/packages/$runtime_name"
 if [[ -n "$cache" ]]; then
-    cp "$cache/images.tar.gz" "$bundle/"
+    images="$cache/images.tar.gz"
     cp "$cache/third-party/gosu-build.txt" "$bundle/third-party/"
     python3 - "$cache/compose.yaml" > "$work/runtime-tags" <<'PYTHON'
 import sys, yaml
 from pathlib import Path
 services = yaml.safe_load(Path(sys.argv[1]).read_text())["services"]
-for name, service in [("postgres", "postgres"), ("alpine", "api"), ("nginx", "web"), ("redis", "redis")]:
+for name, service in [("postgres", "postgres"), ("alpine", "api"), ("nginx", "web")]:
     print(name, services[service]["image"])
 PYTHON
     pg_tag=$(awk '$1=="postgres"{print $2}' "$work/runtime-tags")
@@ -80,7 +83,7 @@ else
         ref="docker.io/library/$name@$digest"
         docker image inspect "$ref" >/dev/null 2>&1 || docker pull --platform linux/amd64 "$ref"
         tag="halocta-preview/$name:${digest#sha256:}"
-        if [[ $name == nginx || $name == redis ]]; then
+        if [[ $name == nginx ]]; then
             tag=$(bash deploy/release/patch-alpine.sh "$name" "$digest")
         else
             docker tag "$ref" "$tag"
@@ -99,10 +102,13 @@ else
     pg_base=$(awk '$1=="postgres" {print $2}' deploy/release/images.lock)
     pg_tag="halocta-preview/postgres:gosu-$(sha256sum "$work/helpers/gosu" | cut -c1-24)-${pg_base#sha256:}"
     docker save -o "$work/upstream-images.tar" "${tags[@]}"
-    python3 deploy/release/replace-gosu.py "$work/upstream-images.tar" "$work/helpers/gosu" "$pg_base" "$pg_tag" "$bundle/images.tar.gz"
+    python3 deploy/release/replace-gosu.py "$work/upstream-images.tar" "$work/helpers/gosu" "$pg_base" "$pg_tag" "$work/images.tar.gz"
+    images="$work/images.tar.gz"
+    sed -i "s|^postgres .*|postgres $pg_tag|" "$work/runtime-tags"
     rm -f -- "$work/upstream-images.tar"
     go version -m "$work/helpers/gosu" | tail -n +2 > "$bundle/third-party/gosu-build.txt"
 fi
+python3 deploy/release/management-images.py "$images" "$bundle/images.tar.gz" "$work/runtime-tags"
 go build -buildvcs=false -trimpath "${flags[@]}" -ldflags "$ldflags -X halocta/internal/adminapi.Version=${version#v}" -o "$bundle/packages/admin-api" ./cmd/admin-api
 go build -buildvcs=false -trimpath "${flags[@]}" -ldflags "$ldflags" -o "$bundle/packages/employee-portal" ./cmd/employee-portal
 GOOS=windows GOARCH=amd64 go build -buildvcs=false -trimpath -ldflags="-s -w" -o "$bundle/packages/halocta-offline-ca.exe" ./cmd/offline-ca
@@ -131,7 +137,13 @@ extra = yaml.safe_load(Path("deploy/management/sso-compose.yaml").read_text())
 key_mount = "./secrets/storage-key:/run/secrets/halocta-storage-key:ro"
 if key_mount not in base["services"]["postgres"]["volumes"]:
     base["services"]["postgres"]["volumes"].append(key_mount)
+# Legacy bootstrap templates can still contain a managed Redis service.
+base["services"].pop("redis", None)
+base["volumes"].pop("redis-data", None)
+for service in base["services"].values():
+    service.get("depends_on", {}).pop("redis", None)
 api = base["services"]["api"]
+api["environment"].pop("HALOCTA_REDIS_ADDR", None)
 api["environment"]["HALOCTA_PG_DSN"] = "postgres://halocta_management:${API_DB_PASSWORD:?}@postgres:5432/halocta"
 api["environment"]["HALOCTA_NATIVE_RUNTIME"]="/opt/halocta/packages/"+sys.argv[2]
 for mount in ("./packages/admin-api:/usr/local/bin/admin-api:ro", "./packages/ui:/opt/halocta/ui:ro"):
@@ -145,7 +157,7 @@ for name, service in extra["services"].items():
 base["volumes"].update(extra["volumes"])
 tags = dict(line.split() for line in Path(sys.argv[4]).read_text().splitlines())
 tags["postgres"] = sys.argv[3]
-for service, img in {"api": "alpine", "sso": "alpine", "sso-bootstrap": "alpine", "web": "nginx", "sso-web": "nginx", "redis": "redis", "postgres": "postgres"}.items():
+for service, img in {"api": "alpine", "sso": "alpine", "sso-bootstrap": "alpine", "web": "nginx", "sso-web": "nginx", "postgres": "postgres"}.items():
     base["services"][service]["image"] = tags[img]
     base["services"][service]["logging"] = base["x-logging"]
 api.update(entrypoint=["/usr/local/bin/admin-api"], command=["-listen", "0.0.0.0:8480", "-static", "/opt/halocta/ui"], user="65532:65532",
@@ -163,7 +175,10 @@ cp -R images "$bundle/"
 cp -R third-party/extra-notices "$bundle/third-party/"
 printf '%s\n' "$version" > "$bundle/VERSION"
 cp deploy/release/{images,os-updates}.lock "$bundle/third-party/"
-cp -R deploy/release/upstream "$bundle/third-party/"
+mkdir -p "$bundle/third-party/upstream"
+for notice in deploy/release/upstream/*; do
+    [[ ${notice##*/} == Redis-* ]] || cp -R "$notice" "$bundle/third-party/upstream/"
+done
 bash deploy/release/with-sources.sh "$bundle/third-party"
 if [[ -n "$cache" && -d "$cache/third-party/source/kea-package-provenance" ]]; then
     cp -R "$cache/third-party/source/kea-package-provenance" "$bundle/third-party/source/"

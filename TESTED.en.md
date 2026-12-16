@@ -2,6 +2,12 @@
 
 [简体中文](TESTED.md) · [Install](START.en.md) · [Device results](PILOT.en.md) · [Report results](HELP.en.md)
 
+## v0.1.0-rc.2 with external Redis · 2026-12-16
+
+In an isolated Linux x86-64 lab, the installer created PostgreSQL and loaded only three images, Alpine, NGINX and PostgreSQL. We ran Redis 7.4.12 separately and connected the [setup wizard](START.en.md) over TLS with a dedicated ACL user. The service rejected requests for bundled Redis, an incorrect CA and a wrong password. Correcting the settings allowed setup to finish with the same one-time token.
+
+Before the first login we checked 72 top-level tables, 57 of them empty. Administrator sign-in, user group lookup, the HTTPS health check and default denial in the TACACS+ policy simulator passed. This run did not cover Redis failover, upgrades or physical devices.
+
 ## v0.1.0-rc.1 candidate · 2026-12-16
 
 We ran [two clean installations](START.en.md) on Linux x86-64 with the same archive and separate new volumes. Both passed HTTPS health checks, administrator sign-in, and queries for roles and guest sessions. Before first sign-in, row counts matched across all 72 top-level tables. Of those, 57 were empty. Redis held no keys. Each installation had its own ID, TLS keys and storage key. With no rules configured, the TACACS+ simulator denied access as expected.

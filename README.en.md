@@ -64,9 +64,9 @@ Halocta Auth uses [two-step enrollment](COMPONENTS.en.md). After scanning, the p
 
 ## Getting started
 
-The [test results](TESTED.en.md) cover two fresh installations of the candidate, six TACACS+ loopback cases and policy simulations on the earlier evaluation build. Behavior on real devices depends on the model, firmware and configuration.
+The [test results](TESTED.en.md) cover setup with an external Redis service, two fresh installations of rc.1, six TACACS+ loopback cases and policy simulations on the earlier evaluation build. Behavior on real devices depends on the model, firmware and configuration.
 
-With Go installed, [run a TACACS+ login test](BUILD.en.md) without a network device or database. See the [installation guide](START.en.md) if you already have the matching offline package. Check [Releases](https://github.com/Halocta/halocta-auth/releases) for published installers. The repository archive contains source files.
+With Go installed, [run a TACACS+ login test](BUILD.en.md) without a network device or database. To run the console, [prepare Redis](START.en.md#prepare-redis) and follow the [installation guide](START.en.md). Check [Releases](https://github.com/Halocta/halocta-auth/releases) for published installers. The repository archive contains source files.
 
 The original software is licensed under [Apache License 2.0](LICENSE). See [NOTICE](NOTICE) and [third-party notices](THIRD_PARTY_NOTICES.md) for the scope and component terms.
 

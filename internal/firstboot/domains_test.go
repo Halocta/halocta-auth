@@ -1,7 +1,12 @@
 package firstboot
 
 import (
+	"crypto/tls"
+	"crypto/x509"
 	"encoding/json"
+	"encoding/pem"
+	"net"
+	"net/http"
 	"net/http/httptest"
 	"strings"
 	"testing"
@@ -20,8 +25,8 @@ func TestDomainSetup(t *testing.T) {
 	status := httptest.NewRecorder()
 	handler.ServeHTTP(status, httptest.NewRequest("GET", "/v1/setup/status", nil))
 	var response map[string]any
-	if err := json.Unmarshal(status.Body.Bytes(), &response); err != nil || len(response) != 7 ||
-		response["verify_token"] != true ||
+	if err := json.Unmarshal(status.Body.Bytes(), &response); err != nil || len(response) != 8 ||
+		response["verify_token"] != true || response["redis_external_only"] != false ||
 		response["phase"] != "setup" || response["management_origin"] != "https://localhost:8443" ||
 		response["employee_origin"] != "https://localhost:9443" || response["management_editable"] != true ||
 		response["employee_uses_management_host"] != true {
@@ -84,12 +89,81 @@ func TestDomainSetup(t *testing.T) {
 	}
 }
 
-func TestSetupRetryDoesNotReplaceConfirmedSettings(t *testing.T) {
+func TestRedisExternalOnly(t *testing.T) {
+	var cfg launch
+	if err := json.Unmarshal([]byte(`{"token":"setup-token","redis_external_only":true}`), &cfg); err != nil {
+		t.Fatal(err)
+	}
 	result := make(chan configuration, 1)
-	handler := setupHandler(launch{Token: "setup-token", Retry: true, EmployeePort: 10443, ManagementLocal: true}, result)
+	handler := setupHandler(cfg, result)
 	status := httptest.NewRecorder()
 	handler.ServeHTTP(status, httptest.NewRequest("GET", "/v1/setup/status", nil))
-	for _, part := range []string{`"phase":"failed"`, `"employee_port":10443`, `"management_local":true`} {
+	if !strings.Contains(status.Body.String(), `"redis_external_only":true`) || strings.Contains(status.Body.String(), cfg.Token) {
+		t.Fatal("invalid public setup capabilities")
+	}
+	// This local server only supplies a temporary trust anchor. Rejected
+	// submissions must never reach Redis or consume the installation token.
+	fixture := httptest.NewTLSServer(nil)
+	defer fixture.Close()
+	cert := fixture.Certificate()
+	ca := string(pem.EncodeToMemory(&pem.Block{Type: "CERTIFICATE", Bytes: cert.Raw}))
+	external := endpoint{Mode: "external", Host: "127.0.0.1", Port: fixture.Listener.Addr().(*net.TCPAddr).Port, User: "acl-user", Password: "private-fixture", CA: ca}
+	settings, err := external.tlsConfig()
+	if err != nil || settings == nil || settings.InsecureSkipVerify || settings.MinVersion != tls.VersionTLS12 || settings.ServerName != external.Host {
+		t.Fatal("external Redis requires verified TLS")
+	}
+	if _, err := cert.Verify(x509.VerifyOptions{Roots: settings.RootCAs, DNSName: settings.ServerName}); err != nil {
+		t.Fatal("provided CA did not establish trust")
+	}
+	apply := func(redis endpoint) *httptest.ResponseRecorder {
+		spec := submission{configuration: configuration{Site: "global", Description: "Test", Admin: "admin",
+			Postgres: endpoint{Mode: "managed"}, Redis: redis}, Password: "example-setup-password"}
+		raw, err := json.Marshal(spec)
+		if err != nil {
+			t.Fatal(err)
+		}
+		req := httptest.NewRequest("POST", "/v1/setup/apply", strings.NewReader(string(raw)))
+		req.Header.Set("X-Setup-Token", cfg.Token)
+		w := httptest.NewRecorder()
+		handler.ServeHTTP(w, req)
+		return w
+	}
+	for _, host := range []string{"localhost", "cache.LocalHost", "127.0.0.1", "0.0.0.0", "::", "::1", "::ffff:127.0.0.1"} {
+		local := external
+		local.Host = host
+		w := apply(local)
+		if w.Code != http.StatusUnprocessableEntity || !strings.Contains(w.Body.String(), "回环") || len(result) != 0 {
+			t.Fatalf("expected an editable address error for %s", host)
+		}
+	}
+	mixed := external
+	mixed.CA += "-----BEGIN PRIVATE KEY-----\n"
+	bad := external
+	bad.CA = "invalid-ca"
+	for _, redis := range []endpoint{{Mode: "managed"}, {}, bad, mixed} {
+		w := apply(redis)
+		var failure map[string]string
+		if w.Code != http.StatusUnprocessableEntity || json.Unmarshal(w.Body.Bytes(), &failure) != nil ||
+			failure["field"] != "storage" || failure["error"] == "" || len(result) != 0 {
+			t.Fatalf("storage error not editable after retry (HTTP %d)", w.Code)
+		}
+		if redis.Mode == "managed" && !strings.Contains(failure["error"], "Redis") {
+			t.Fatal("missing Redis guidance")
+		}
+		for _, private := range []string{cfg.Token, external.Password, external.User, "-----BEGIN", bad.CA} {
+			if strings.Contains(w.Body.String(), private) {
+				t.Fatal("private Redis settings leaked")
+			}
+		}
+	}
+}
+
+func TestSetupRetryDoesNotReplaceConfirmedSettings(t *testing.T) {
+	result := make(chan configuration, 1)
+	handler := setupHandler(launch{Token: "setup-token", Retry: true, EmployeePort: 10443, ManagementLocal: true, RedisExternalOnly: true}, result)
+	status := httptest.NewRecorder()
+	handler.ServeHTTP(status, httptest.NewRequest("GET", "/v1/setup/status", nil))
+	for _, part := range []string{`"phase":"failed"`, `"employee_port":10443`, `"management_local":true`, `"redis_external_only":true`} {
 		if !strings.Contains(status.Body.String(), part) {
 			t.Fatal(status.Body.String())
 		}

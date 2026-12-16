@@ -43,7 +43,9 @@ bash deploy/acceptance/employee-directory.sh
 bash deploy/acceptance/session-integration.sh
 ```
 
-## Build an offline package
+## Build the management package
+
+The kit contains Alpine, NGINX and PostgreSQL images. To run the console, [provide Redis separately](START.en.md#prepare-redis). The packaging command below does not fetch the Redis server.
 
 Use a separate build host with Docker Engine, Bash, Python 3.11 or later, PyYAML, GNU tar, curl and OpenSSL. Complete the builds above first. Packaging requires a site image, pinned upstream images and the corresponding third-party sources. Retain the archive checksum and source commit together.
 

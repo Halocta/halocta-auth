@@ -200,11 +200,13 @@ WantedBy=multi-user.target
 
 def wizard(retry):
     env = env_values()
+    services = manifest()["services"]
     bootstrap = dict(cert=Path("tls/server.crt").read_text(), key=Path("tls/server.key").read_text(),
                      token=TOKEN.read_text().strip(), retry=retry,
+                     redis_external_only="redis" not in services,
                      storageFingerprint=hashlib.sha256(Path("secrets/storage-key").read_bytes()).hexdigest(),
                      **domain_defaults(env))
-    image = manifest()["services"]["api"]["image"]
+    image = services["api"]["image"]
     name = UNIT + "-web"
     # A supervisor killed while docker run was attached can leave its child
     # running. Only recover this controller's own labelled transient container.
@@ -242,6 +244,16 @@ def serve():
             retry = True
 
 
+def check_redis_mode(cfg, services=None):
+    # Only the original package manifest determines which modes are available.
+    # The generated site override omits external services even on legacy kits.
+    if cfg["redis"]["mode"] == "managed":
+        if services is None:
+            services = manifest()["services"]
+        if "redis" not in services:
+            raise ValueError("This package requires an external Redis service with TLS.")
+
+
 def validate_config(cfg):
     # This is the host privilege boundary. Restrict every value crossing into
     # a Compose model, dotenv file or psql process independently of the UI.
@@ -252,6 +264,7 @@ def validate_config(cfg):
     env = env_values()
     if env.get("HALOCTA_FIRST_RUN") != "ready" and not re.fullmatch(r"\$argon2id\$v=19\$m=65536,t=3,p=4\$[A-Za-z0-9+/]{22}\$[A-Za-z0-9+/]{43}",cfg["hash"]):
         raise ValueError("Invalid administrator password verifier")
+    check_redis_mode(cfg)
     for spec in (cfg["postgres"], cfg["redis"]):
         if spec["mode"]=="managed":
             continue
@@ -270,6 +283,26 @@ def validate_config(cfg):
                 raise ValueError("Invalid endpoint credentials")
         if not 1<=len(spec["ca"])<=32768:
             raise ValueError("Invalid CA size")
+    if cfg["redis"]["mode"] == "external":
+        host = cfg["redis"]["host"].lower()
+        try:
+            address = ipaddress.ip_address(host)
+        except ValueError:
+            if host == "localhost" or host.endswith(".localhost"):
+                raise ValueError("Use a Redis hostname reachable from the management container") from None
+        else:
+            address = getattr(address, "ipv4_mapped", None) or address
+            if address.is_loopback or address.is_unspecified:
+                raise ValueError("Use a Redis address reachable from the management container")
+        # The API reads this file through a read-only bind mount. Reject
+        # unrelated PEM data, especially a private key pasted with the CA.
+        ca = cfg["redis"]["ca"]
+        if not re.fullmatch(r"\s*(?:-----BEGIN CERTIFICATE-----\r?\n[A-Za-z0-9+/=\s]+-----END CERTIFICATE-----\s*)+", ca, re.ASCII):
+            raise ValueError("Redis CA must contain public PEM certificates only.")
+        try:
+            ssl.SSLContext(ssl.PROTOCOL_TLS_CLIENT).load_verify_locations(cadata=ca)
+        except (ValueError, ssl.SSLError):
+            raise ValueError("Invalid Redis CA certificate.") from None
     if env.get("HALOCTA_FIRST_RUN") == "pending":
         return validate_domains(cfg, env)
 
@@ -282,6 +315,7 @@ def endpoint_uri(pg, scheme):
 def topology(cfg):
     model = manifest()
     services = model["services"]
+    check_redis_mode(cfg, services)
     api = services["api"]
     api["environment"].pop("HALOCTA_ADMIN", None)
     values = {"COMPOSE_FILE": "compose.site.json" + (":compose.override.yaml" if Path("compose.override.yaml").exists() else "")}
@@ -291,8 +325,12 @@ def topology(cfg):
             continue
         if spec["mode"] != "external":
             raise ValueError("Invalid dependency mode")
-        del services[name]
-        del model["volumes"]["database" if name == "postgres" else "redis-data"]
+        if name == "redis":
+            services.pop("redis", None)
+            model.get("volumes", {}).pop("redis-data", None)
+        else:
+            del services["postgres"]
+            del model["volumes"]["database"]
         for service in services.values():
             service.get("depends_on", {}).pop(name, None)
         cert = name + "-ca.crt"

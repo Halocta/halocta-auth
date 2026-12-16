@@ -24,12 +24,6 @@ services:
       interval: 3s
       timeout: 2s
       retries: 60
-  redis:
-    image: redis
-    restart: unless-stopped
-    logging: *service_logs
-    volumes:
-    - redis-data:/data
   api:
     image: alpine
     restart: unless-stopped
@@ -37,13 +31,10 @@ services:
     depends_on:
       postgres:
         condition: service_healthy
-      redis:
-        condition: service_started
     environment:
       HALOCTA_PG_DSN: postgres://halocta_management:${API_DB_PASSWORD:?}@postgres:5432/halocta
       HALOCTA_ADMIN: ${INITIAL_ADMIN_PASSWORD:+admin:${INITIAL_ADMIN_PASSWORD}}
       HALOCTA_PKI_PASSPHRASE: ${PKI_PASSPHRASE:?}
-      HALOCTA_REDIS_ADDR: redis:6379
       HALOCTA_MANAGEMENT_CA: /opt/halocta/packages/management.crt
       HALOCTA_PUBLIC_URL: https://${HALOCTA_URL_HOST:-localhost}:${WEB_PORT:-443}
       HALOCTA_SSO_ISSUER: ${SSO_PUBLIC_ORIGIN:-https://${HALOCTA_URL_HOST:-localhost}:${SSO_PORT:-9443}}/employee/oidc
@@ -92,4 +83,3 @@ services:
     - ./tls/server.key:/etc/nginx/tls/server.key:ro
 volumes:
   database: {}
-  redis-data: {}

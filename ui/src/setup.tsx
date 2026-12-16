@@ -45,25 +45,27 @@ function employeeDefault(defaults: DomainDefaults | null, management: string): s
   return url.origin;
 }
 
-function Connection({name, value, set, validation}: {
-  name: string; value: Endpoint; set: (v: Endpoint) => void; validation: ReturnType<typeof useFieldValidation>;
+function Connection({name, value, set, validation, externalOnly = false}: {
+  name: string; value: Endpoint; set: (v: Endpoint) => void; validation: ReturnType<typeof useFieldValidation>; externalOnly?: boolean;
 }) {
   const pg = name === "PostgreSQL";
   function update<K extends keyof Endpoint>(key: K, v: Endpoint[K]) {set({...value, [key]:v});}
   return <fieldset className="connection">
     <legend><Icon name={pg ? "server" : "pulse"} size={18}/>{name}</legend>
     <p>{pg ? "保存站点、账号、策略和审计记录。" : "保存会话、登录限流和配置通知。"}</p>
-    <div className="mode-options">
+    {!externalOnly && <div className="mode-options">
       {(["managed", "external"] as const).map(mode => <label key={mode}>
         <input type="radio" name={name+"-mode"} value={mode} checked={value.mode===mode} onChange={()=>update("mode", mode)}/>
         <span><strong>{mode==="managed"?"由系统创建":"连接已有服务"}</strong>
           <small>{mode==="managed"?"在部署主机运行":"使用集群入口"}</small></span>
       </label>)}
-    </div>
+    </div>}
     {value.mode==="external" && <div className="connect-fields">
       <p className="guide">{pg
         ? <>填写 PostgreSQL 16 高可用集群的可写入口。请先创建独立的空库 <code>halocta</code>，将部署机的 <code>secrets/storage-key</code> 挂载到所有数据库节点的 <code>/run/secrets/halocta-storage-key</code>，并准备可建角色和安装 pgcrypto 的 DBA 账号。</>
-        : <>填写可自动切换到主节点的 TLS 地址，以及专用可读写 ACL 账号。可使用高可用集群提供的 DNS 或虚拟 IP。</>}</p>
+        : externalOnly
+          ? <>请自备独立的 Redis 服务并启用 TLS。填写管理端容器可访问的可写主节点域名或 IP 和 TLS 端口，地址须与证书匹配。请勿使用 <code>localhost</code> 或回环地址。为 Halocta Auth 创建专用 ACL 用户，授予读写、删除和发布订阅权限，并粘贴签发服务证书的 CA 证书（PEM）。</>
+          : <>填写可自动切换到主节点的 TLS 地址，以及专用可读写 ACL 账号。可使用高可用集群提供的 DNS 或虚拟 IP。</>}</p>
       <div className="paired address"><label>主节点入口<input {...validation.field(name+".host")} required maxLength={253} autoComplete="off" value={value.host} placeholder={pg?"pg.example.com":"redis.example.com"} onChange={e=>update("host",e.target.value.trim())}/>{validation.error(name+".host")}</label>
       <label>端口<input {...validation.field(name+".port")} required type="number" min="1" max="65535" value={value.port||""} onChange={e=>update("port",Number(e.target.value))}/>{validation.error(name+".port")}</label></div>
       <div className="paired"><label>连接账号<input {...validation.field(name+".user")} required maxLength={128} autoComplete="off" value={value.user} onChange={e=>update("user",e.target.value)}/>{validation.error(name+".user")}</label>
@@ -73,10 +75,22 @@ function Connection({name, value, set, validation}: {
   </fieldset>;
 }
 
-function connectionIssues(name: string, value: Endpoint) {
+function validRedisAddress(host: string) {
+  // Canonicalize IPv6 spellings and reject shorthand IPv4 addresses.
+  const origin = normalizeSystemOrigin(host.includes(":") ? "[" + host + "]" : host);
+  if (!origin) return false;
+  const h = new URL(origin).hostname;
+  return h !== "localhost" && !h.endsWith(".localhost") &&
+    h !== "0.0.0.0" && !(isIPAddress(h) && h.startsWith("127.")) &&
+    h !== "[::]" && h !== "[::1]" && !/^\[::ffff:(?:7f[0-9a-f]{2}:|0:0\])/.test(h);
+}
+
+function connectionIssues(name: string, value: Endpoint, externalOnly = false) {
   if (value.mode === "managed") return {};
   return {
-    [name+".host"]: (!(isHostname(value.host) || isIPAddress(value.host))) && "请输入服务的 DNS 名称或 IP 地址。",
+    [name+".host"]: !(isHostname(value.host) || isIPAddress(value.host))
+      ? "请输入服务的 DNS 名称或 IP 地址。"
+      : externalOnly && !validRedisAddress(value.host) && "请填写管理端容器可访问的 Redis 主节点地址，不能使用本机回环或未指定地址。",
     [name+".port"]: !integerInRange(value.port, 1, 65535) && "请输入 1 至 65535 的整数端口。",
     [name+".user"]: (!value.user || byteLength(value.user) > 128 || /[\0\r\n]/.test(value.user)) && "连接账号须为 1 至 128 字节，且不能包含换行或空字符。",
     [name+".password"]: (!value.password || byteLength(value.password) > 1024 || /[\0\r\n]/.test(value.password)) && "连接密码须为 1 至 1024 字节，且不能包含换行或空字符。",
@@ -92,7 +106,9 @@ function setupRequest(path: string, token: string, body?: object) {
 
 function Setup(){
   const [step,setStep]=useState(0),[token,setToken]=useState(""),[site,setSite]=useState("global"),[description,setDescription]=useState("");
-  const [pg,setPG]=useState(endpoint(5432)),[redis,setRedis]=useState(endpoint(6379));
+  const [pg,setPG]=useState(endpoint(5432)),[redisDraft,setRedis]=useState(endpoint(6379));
+  const [redisExternalOnly,setRedisExternalOnly]=useState(false);
+  const redis: Endpoint = redisExternalOnly ? {...redisDraft, mode:"external"} : redisDraft;
   const [defaults,setDefaults]=useState<DomainDefaults|null>(null);
   const [managementHost,setManagementHost]=useState<string>();
   const [employeeInput,setEmployeeInput]=useState(""),[guestInput,setGuestInput]=useState("");
@@ -119,7 +135,7 @@ function Setup(){
       site: !siteIDPattern.test(site) && "站点标识须为 1 至 63 位小写字母、数字或连字符，以字母或数字开头。",
       token: tokenIssue,
     };
-    if (step === 1) return {...connectionIssues("PostgreSQL", pg), ...connectionIssues("Redis", redis)};
+    if (step === 1) return {...connectionIssues("PostgreSQL", pg), ...connectionIssues("Redis", redis, redisExternalOnly)};
     if (step === 2) {
       const issues: Record<string, string> = {};
       if (!installed) return issues;
@@ -168,6 +184,7 @@ function Setup(){
         }
         if(!["setup","failed"].includes(d.phase))throw new Error();
         setDisconnected(false);
+        setRedisExternalOnly(d.redis_external_only === true);
         // Keep edits intact during polling, including a change of management host.
         setDefaults(current => {
           if (current) return current;
@@ -218,6 +235,10 @@ function Setup(){
       go(step+1);return;
     }
     const retry=phase==="failed";
+    // A refreshed setup service can require external Redis after the storage step.
+    if(!retry && redisExternalOnly && Object.values(connectionIssues("Redis", redis, true)).some(Boolean)){
+      go(1);setError("请先填写自备 Redis 的连接信息。");return;
+    }
     const selected=(v:Endpoint)=>v.mode==="managed"?{mode:"managed"}:v;
     const domains = installed ? {
       management_origin: defaults?.editable && management !== installed.origin ? management : undefined,
@@ -272,7 +293,7 @@ function Setup(){
           <fieldset className="setup-fields" disabled={busy}>
           <p className="step-counter">{recovering ? "安装恢复" : "第 " + (step+1) + " 步，共 " + steps.length + " 步"}</p>
           <h2 ref={heading} tabIndex={-1}>{recovering?"重试初始化":stepTitles[step]}</h2>
-          <p className="step-description">{recovering?"将重新应用上次提交的站点、地址、账号和数据服务配置。请先在部署主机处理安装错误。":descriptions[step]}</p>
+          <p className="step-description">{recovering?"将重新应用上次提交的站点、地址、账号和数据服务配置。请先在部署主机处理安装错误。":step===1 && redisExternalOnly?"选择 PostgreSQL 的部署方式，再连接自备的 Redis 服务。":descriptions[step]}</p>
           {!recovering&&step===0&&<>
             <label>全局站点名称<input {...validation.field("description")} required maxLength={160} placeholder="例如：上海总部" value={description} onChange={e=>setDescription(e.target.value)}/>{validation.error("description")}</label>
             <label>站点标识<input {...validation.field("site")} required maxLength={63} value={site} onChange={e=>setSite(e.target.value)} spellCheck={false}/>{validation.error("site")}<small>节点使用此标识归属站点。支持小写字母、数字和连字符。</small></label>
@@ -280,7 +301,7 @@ function Setup(){
             {clockSkew && <p className="guide">主机和浏览器相差超过 2 分钟。请核对两端时间同步，以免影响证书和动态口令。</p>}
           </>}
           {(step===0||recovering)&&<label className="token-field">安装令牌<input {...validation.field("token")} autoComplete="off" spellCheck={false} type="password" required value={token} onChange={e=>setToken(e.target.value)}/>{validation.error("token")}<small>在部署主机的安装目录中读取 <code>setup.token</code>。</small></label>}
-          {!recovering&&step===1&&<><Connection name="PostgreSQL" value={pg} set={setPG} validation={validation}/><Connection name="Redis" value={redis} set={setRedis} validation={validation}/></>}
+          {!recovering&&step===1&&<><Connection name="PostgreSQL" value={pg} set={setPG} validation={validation}/><Connection name="Redis" value={redis} set={setRedis} validation={validation} externalOnly={redisExternalOnly}/></>}
           {!recovering&&step===2&&(
             !defaults ? <p role="status">正在读取部署主机的服务地址…</p> :
             !installed ? <p className="guide">当前安装服务未提供域名设置，将沿用部署配置。登录管理台后，可在“系统与部署 → 通用设置 → 共享访客入口”中补设访客入口。</p> :

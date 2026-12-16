@@ -1,0 +1,34 @@
+# Optional same-site domain member for PEAP/MS-CHAPv2.
+services:
+  node:
+    volumes:
+      - winbind-public:/run/samba/winbindd:ro
+      - winbind-privileged:/var/lib/samba/winbindd_privileged:ro
+  winbind:
+    image: ${HALOCTA_SITE_IMAGE:-halocta/site-node:1.0.0}
+    restart: unless-stopped
+    logging:
+      driver: local
+      options:
+        max-size: 10m
+        max-file: '3'
+        compress: 'true'
+    entrypoint: ["/bin/sh", "/opt/halocta/winbind-member.sh"]
+    healthcheck:
+      test: ["CMD", "wbinfo", "-t"]
+      interval: 60s
+      timeout: 8s
+      retries: 2
+    environment:
+      HALOCTA_WINBIND_DOMAIN: ${HALOCTA_WINBIND_DOMAIN:?set the AD NetBIOS domain}
+      HALOCTA_WINBIND_REALM: ${HALOCTA_WINBIND_REALM:?set the AD DNS realm}
+      HALOCTA_WINBIND_MACHINE: ${HALOCTA_WINBIND_MACHINE:?set a unique machine name}
+    volumes:
+      - ./winbind-member.sh:/opt/halocta/winbind-member.sh:ro
+      - winbind-state:/var/lib/samba
+      - winbind-public:/run/samba/winbindd
+      - winbind-privileged:/var/lib/samba/winbindd_privileged
+volumes:
+  winbind-state:
+  winbind-public:
+  winbind-privileged:

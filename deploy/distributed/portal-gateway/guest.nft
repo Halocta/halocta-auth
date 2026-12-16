@@ -1,0 +1,51 @@
+# Set these to the dedicated visitor VLAN and the existing internet uplink.
+define guest_if = "guest0"
+define uplink = "wan0"
+define guest_subnet = 192.0.2.0/24
+define gateway = 192.0.2.1
+define site_portal = 198.51.100.10
+define login_port = 8800
+
+table inet halocta_guest {
+  # Optional HTTPS destinations for a site's pre-login identity providers.
+  # Empty by default. Maintain exact approved addresses using trusted DNS
+  # and expiry, or use a domain-aware gateway. See guest-portal.md.
+  set login_https_v4 {
+    type ipv4_addr
+    flags timeout
+  }
+  set authorized_v4 {
+    type ipv4_addr . ether_addr
+    flags timeout
+  }
+  set authorized_return_v4 {
+    type ipv4_addr
+    flags timeout
+  }
+
+  chain login_redirect {
+    type nat hook prerouting priority dstnat - 5; policy accept;
+    iifname $guest_if ip saddr . ether saddr @authorized_v4 return
+    iifname $guest_if ip saddr $guest_subnet tcp dport 80 redirect to :$login_port
+  }
+
+  chain guest_to_gateway {
+    type filter hook input priority filter - 5; policy accept;
+    iifname $guest_if meta nfproto ipv4 udp sport 68 udp dport 67 accept
+    iifname $guest_if ip saddr $guest_subnet ip daddr $gateway udp dport 53 accept
+    iifname $guest_if ip saddr $guest_subnet ip daddr $gateway tcp dport { 53, $login_port } accept
+    iifname $guest_if drop
+  }
+
+  chain guest_forward {
+    type filter hook forward priority filter - 5; policy accept;
+    iifname $guest_if ip saddr $guest_subnet ip daddr $site_portal tcp dport 443 accept
+    iifname $guest_if oifname $uplink ip saddr $guest_subnet ip daddr @login_https_v4 tcp dport 443 accept
+    iifname $guest_if oifname $uplink ip saddr . ether saddr @authorized_v4 accept
+    iifname $guest_if drop
+    oifname $guest_if ip saddr $site_portal ip daddr $guest_subnet tcp sport 443 ct state established accept
+    iifname $uplink oifname $guest_if ip saddr @login_https_v4 ip daddr $guest_subnet tcp sport 443 ct state established accept
+    oifname $guest_if ip daddr @authorized_return_v4 ct state { established, related } accept
+    oifname $guest_if drop
+  }
+}

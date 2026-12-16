@@ -1,0 +1,203 @@
+/* The console's existing components consume these aliases. Public portal themes
+   and the two legacy console appearances keep their own palettes. */
+:root[data-appearance="studio"] {
+  --console-ink: var(--product-ink);
+  --console-muted: var(--product-muted);
+  --console-accent: var(--product-accent);
+  --console-line: var(--product-line);
+  --console-wash: var(--product-subtle);
+  --halo-ink: var(--product-ink);
+  --halo-muted: var(--product-muted);
+  --halo-action: var(--product-accent);
+  --halo-action-hover: var(--product-hover);
+  --halo-action-active: #103b7c;
+  --halo-focus: var(--product-focus);
+  --halo-wash: var(--product-tint);
+  --halo-canvas: var(--product-canvas);
+  --halo-line: var(--product-line);
+  --halo-line-soft: #e3e8f0;
+  --halo-surface-soft: var(--product-subtle);
+  --halo-field: var(--product-field);
+  --halo-navy: #183b70;
+  --halo-blue: #446fbc;
+  --green: var(--product-success);
+  --red: var(--product-danger);
+  --amber: var(--product-warning);
+  --text-secondary: var(--product-muted);
+  --menu-bg: #e9eff8;
+  --menu-surface: #dae5f5;
+  --menu-rule: #c3d1e4;
+  --menu-ink: var(--product-ink);
+  --menu-muted: #435a77;
+  --menu-selection: var(--product-accent);
+
+  & .app-shell { background: var(--product-canvas); }
+  & .app-shell .sidebar { border-inline-end: 1px solid var(--menu-rule); }
+  & .sidebar .brand-mark {
+    background: var(--product-surface);
+    box-shadow: inset 0 0 0 1px var(--product-line);
+  }
+  & .sidebar nav { scrollbar-color: #92a6c0 transparent; }
+  & .menu-filter {
+    background: var(--product-surface);
+    border-color: #93a7bf;
+    color: var(--menu-muted);
+  }
+  & .menu-filter :is(input,button) { color: var(--menu-ink); }
+  & .menu-filter input::placeholder { color: var(--menu-muted); }
+  & .menu-filter:focus-within { outline-color: var(--product-focus); }
+  & .sidebar .nav-item > .icon:first-child,
+  & .drawer-inner summary > .icon:first-child { color: #516b8c; }
+  & .sidebar :is(.nav-item,.nav-disclose):hover { color: var(--menu-ink); }
+  & .sidebar .nav-split[data-current-group],
+  & .sidebar.collapsed .nav-item.active { background: var(--menu-selection); color: white; }
+  & .sidebar .nav-split[data-current-group] > :is(a,button),
+  & .sidebar .nav-item.active > .icon:first-child { color: white; }
+  & .sidebar .nav-split[data-current-group] > :is(.nav-item,.nav-disclose):hover,
+  & .sidebar.collapsed .nav-item.active:hover { background: var(--product-hover); color: white; }
+  & .sidebar .nav-children a,
+  & .drawer-inner nav details > div a,
+  & .menu-matches a { color: #304661; }
+  & .sidebar .nav-children a:hover,
+  & .drawer-inner details > div a:hover,
+  & .menu-matches a:hover { color: var(--product-hover); }
+  & .sidebar .nav-children a[aria-current="page"],
+  & .drawer-inner nav a[aria-current="page"],
+  & .menu-matches a[aria-current="page"] {
+    background: var(--product-surface);
+    color: var(--product-hover);
+    box-shadow: inset 3px 0 var(--product-accent);
+  }
+  & :is(.sidebar,.navigation-drawer) :is(a,button,summary):focus-visible { outline-color: var(--product-focus); }
+  & .sidebar .nav-split[data-current-group] > :is(a,button):focus-visible,
+  & .sidebar.collapsed .nav-item.active:focus-visible { outline-color: white; }
+  & .sidebar .system-state { background: #e1eaf5; }
+  & .system-state .health-dot { box-shadow: 0 0 0 2px var(--product-surface); }
+  & .drawer-inner .drawer-directory { background: var(--product-surface); color: var(--product-accent); }
+  & .drawer-inner details[open] summary,
+  & .drawer-inner details[open] summary > .icon:first-child { color: var(--product-accent); }
+  & .drawer-inner details:has(a[aria-current="page"]) > summary {
+    border-radius: 9px;
+    color: white;
+    background: var(--menu-selection);
+  }
+  & .drawer-inner details:has(a[aria-current="page"]) > summary > .icon:first-child { color: white; }
+  & .drawer-inner details:has(a[aria-current="page"]) > summary:focus-visible { outline-color: white; }
+
+  /* Chart colours identify protocols. Success, warnings and failures use the
+     separate status colours below, including in the event table. */
+  & .overview-header h1,
+  & .activity-chart h2,
+  & .overview :is(.panel-heading h2,.overview-details summary) { color: var(--product-ink); }
+  & .activity-chart [data-series="sso"] { background: var(--product-accent); }
+  & .activity-chart [data-series="radius"] { background: #147b87; }
+  & .activity-chart [data-series="tacacs"] { background: #7958a2; }
+  & :is(.overview-refresh,.plot-key,.plot-scale,.plot-times,.plot-message) { color: var(--product-muted); }
+  & .plot-message { background: var(--product-subtle); }
+  & .plot-grid {
+    border-color: var(--product-line);
+    background: linear-gradient(transparent calc(50% - .5px), var(--product-line) calc(50% - .5px), var(--product-line) calc(50% + .5px), transparent calc(50% + .5px));
+  }
+  & .plot-bucket:is(:hover,:focus-visible) { background: var(--product-tint); }
+  & .overview-readout .readout-icon.tone-0 { background: var(--product-success-bg); color: var(--product-success); }
+  & .overview-readout .readout-icon.tone-1 { background: var(--product-tint); color: var(--product-accent); }
+  & .overview-readout .readout-icon.tone-2 { background: var(--product-warning-bg); color: var(--product-warning); }
+  & .main-content[data-page="dashboard"] .overview .overview-readout:hover { background: var(--product-subtle); }
+
+  /* Keep the opaque canvas, raised content and selected controls distinct. */
+  & .workspace .topbar { background: var(--product-surface); border-color: var(--product-line); }
+  & .breadcrumb a,
+  & .global-search input::placeholder { color: var(--product-muted); }
+  & .global-search { background: var(--product-subtle); border-color: var(--product-line); }
+  & .avatar,
+  & .top-actions .avatar,
+  & .filter-count { color: var(--product-accent); background: var(--product-tint); }
+  & .main-content .data-table th,
+  & .stream-filter .filter-row { color: var(--product-muted); background: var(--product-subtle); border-color: var(--product-line); }
+  & .stream-filter .filter-row :is(input,select) { border-color: var(--product-field); }
+  & .stream-table .log-summary strong,
+  & .event-stream .stream-event { color: var(--product-ink); }
+  & :is(.stream-searchbar .grow>span,.stream-table .log-summary small,.event-origin,.event-time) { color: var(--product-muted); }
+  & .event-stream .stream-event:hover { background: var(--product-tint); }
+
+  & .button.primary,
+  & .ap-screen .button.primary,
+  & .overview-log { color: white; background: var(--product-accent); border-color: transparent; }
+  & .button.primary:hover,
+  & .ap-screen .button.primary:hover,
+  & .overview-log:hover { background: var(--product-hover); }
+  & .button.primary:active { background: var(--halo-action-active); }
+  & .button.danger { color: var(--product-danger); background: var(--product-danger-bg); border-color: #dfaab1; }
+  & .button.danger:not(:disabled):hover { color: white; background: var(--product-danger); border-color: transparent; }
+  & .overview-refresh:hover { background: var(--product-tint); }
+  & .button.secondary { color: var(--product-ink); background: var(--product-surface); border-color: #9dacbf; }
+  & .button.secondary:not(:disabled):hover { color: var(--product-hover); background: var(--product-tint); border-color: var(--product-field); }
+  & .button:disabled { opacity: .55; cursor: default; }
+  & .main-content :is(.directory-views,.report-views,.activity-filter,.segmented),
+  & .guest-designer .designer-switch { background: #e9eef6; border-color: var(--product-line); }
+  & .main-content :is(.directory-views,.report-views,.activity-filter) button { color: var(--product-muted); }
+  & .main-content :is(.directory-views,.report-views,.activity-filter,.designer-switch,.business-segment) button[aria-pressed="true"],
+  & .main-content .segmented button.active {
+    color: var(--product-hover);
+    background: var(--product-surface);
+    border-color: #afc2de;
+    box-shadow: 0 1px 3px #233e6714;
+  }
+  & .task-search { background: var(--product-surface); color: var(--product-muted); border-color: var(--product-field); }
+  & .task-search:focus-within,
+  & .task-workspace-picker select:focus-visible { outline-color: var(--product-focus); }
+  & .task-workspace-picker select { color: var(--product-ink); border-color: var(--product-field); }
+  & .task-browser nav button { color: var(--product-muted); }
+  & .task-browser nav button:is(:hover,[aria-pressed="true"]) { color: var(--product-hover); background: var(--product-tint); }
+  & :is(.task-results,.settings-category) { border-color: var(--product-line); }
+  & .task-results a,
+  & .settings-category h2 { color: var(--product-ink); }
+  & :is(.task-results a small,.settings-category a small,.settings-site-info>small,.settings-site-info>span) { color: var(--product-muted); }
+  & .settings-site { background: var(--product-tint); border-color: #c4d6f1; color: var(--product-ink); }
+  & .settings-site-symbol { color: var(--product-accent); background: var(--product-surface); }
+  & .ap-screen { --ap-ink: var(--product-ink); --ap-muted: var(--product-muted); --ap-line: var(--product-line); --ap-green: var(--product-accent); }
+  & .usage-kpis > div:first-child,
+  & .ap-summary .ap-total { color: var(--product-ink); background: var(--product-tint); border-color: #c4d6f1; }
+  & .ap-total::after { content: none; }
+  & .ap-total dt { color: var(--product-muted); }
+  & .ap-total dt .anticon { color: var(--product-accent); }
+  & .fleet-site-symbol { color: var(--product-accent); background: var(--product-tint); }
+
+  & .status-badge:is(.active,.healthy,.valid,.synchronized),
+  & .access-badge.positive,
+  & .ca-badge { color: var(--product-success); background: var(--product-success-bg); }
+  & .status-badge:is(.degraded,.pending,.expiring),
+  & .ca-badge:is(.ca-validity-soon,.warning),
+  & .warning-banner { color: var(--product-warning); background: var(--product-warning-bg); }
+  & .status-badge.failed,
+  & .access-badge:not(.positive),
+  & .ca-badge:is(.ca-validity-expired,.ca-revoked),
+  & .business-site-error,
+  & .ap-error { color: var(--product-danger); background: var(--product-danger-bg); }
+  & .status-badge:is(.inactive,.locked),
+  & .ca-badge:is(.ca-validity-future,.ca-validity-unknown) { color: var(--product-muted); background: #eaf0f6; }
+  & .warning-banner { border-color: #b17824; }
+  & .policy-outcome .permit,
+  & .live-indicator { color: var(--product-success); }
+  & .policy-outcome .deny,
+  & .event-reason { color: var(--product-danger); }
+  & .failure-text { color: var(--product-danger) !important; }
+  & .live-indicator[data-tone] i { background: currentColor; box-shadow: 0 0 0 3px var(--product-success-bg); }
+  & .live-indicator[data-tone="neutral"] { color: var(--product-muted); }
+  & .live-indicator[data-tone="neutral"] i { box-shadow: 0 0 0 3px #e6ebf1; }
+  & .live-indicator[data-tone="warning"] { color: var(--product-warning); }
+  & .live-indicator[data-tone="warning"] i { box-shadow: 0 0 0 3px var(--product-warning-bg); }
+  & .live-indicator[data-tone="danger"] { color: var(--product-danger); }
+  & .live-indicator[data-tone="danger"] i { box-shadow: 0 0 0 3px var(--product-danger-bg); }
+  & .warning-banner[data-tone="danger"] { color: var(--product-danger); background: var(--product-danger-bg); border-color: var(--product-danger); }
+  & .access-workspace > [role="alert"][data-tone] {
+    margin-block: 12px;
+    padding: 12px 16px;
+    border-inline-start: 3px solid currentColor;
+    border-radius: 8px;
+    color: var(--product-warning);
+    background: var(--product-warning-bg);
+  }
+  & .access-workspace > [role="alert"][data-tone="danger"] { color: var(--product-danger); background: var(--product-danger-bg); }
+  & .info-banner { color: var(--product-hover); background: var(--product-tint); border-color: var(--product-accent); }
+}

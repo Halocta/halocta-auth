@@ -1,0 +1,88 @@
+[
+  {
+    "name": "radius.example.com",
+    "kind": "radius",
+    "binding": "node-hq-01",
+    "san": [
+      "DNS:radius.example.com"
+    ],
+    "serial": "4A:10:01",
+    "issuer": "Halocta Network Issuing CA",
+    "template": "RADIUS EAP",
+    "start": "2026-11-24T00:00:00+00:00",
+    "end": "2027-02-22T00:00:00+00:00",
+    "key": "RSA 2048",
+    "signature": "RSA / SHA-256",
+    "fingerprint": "16:12:BA:E9:24:C1:72:5E:29:EE:39:DE:5A:49:E1:92:8F:2B:B9:33:AC:87:DF:7E:99:8F:42:3F:A6:DD:25:A5",
+    "eku": "serverAuth"
+  },
+  {
+    "name": "device-0231",
+    "kind": "device",
+    "binding": "NB-0231",
+    "san": [
+      "URI:urn:halocta:asset:NB-0231"
+    ],
+    "serial": "4A:10:02",
+    "issuer": "Halocta Network Issuing CA",
+    "template": "Corporate 802.1X",
+    "start": "2026-10-31T00:00:00+00:00",
+    "end": "2027-01-29T00:00:00+00:00",
+    "key": "RSA 2048",
+    "signature": "RSA / SHA-256",
+    "fingerprint": "FD:F0:FE:1F:A2:FB:B9:A4:61:81:1A:E3:A1:F2:72:4E:1A:46:79:F4:AE:F3:18:E6:D7:AA:55:56:C9:B5:57:9A",
+    "eku": "clientAuth"
+  },
+  {
+    "name": "portal.example.com",
+    "kind": "https",
+    "binding": "portal-web",
+    "san": [
+      "DNS:portal.example.com",
+      "DNS:login.example.com"
+    ],
+    "serial": "10:20:03",
+    "issuer": "Example Web Issuing CA",
+    "template": "",
+    "start": "2025-12-17T00:00:00+00:00",
+    "end": "2026-12-17T00:00:00+00:00",
+    "key": "ECDSA P-256",
+    "signature": "ECDSA / SHA-256",
+    "fingerprint": "07:CE:35:A7:11:67:F6:D5:90:F7:ED:74:D8:E4:42:C1:2D:22:85:8C:39:03:D1:AA:21:7E:5A:7C:13:C6:2F:65",
+    "eku": "serverAuth"
+  },
+  {
+    "name": "alex@example.com",
+    "kind": "wifi",
+    "binding": "alex",
+    "san": [
+      "email:alex@example.com"
+    ],
+    "serial": "4A:10:04",
+    "issuer": "Halocta Network Issuing CA",
+    "template": "Employee Wi-Fi",
+    "start": "2026-08-25T00:00:00+00:00",
+    "end": "2026-11-23T00:00:00+00:00",
+    "key": "RSA 2048",
+    "signature": "RSA / SHA-256",
+    "fingerprint": "92:C9:C7:88:11:10:0B:9F:51:C4:B1:10:E8:9D:20:9B:59:7B:93:C3:62:1A:21:15:D9:0B:7A:DC:FB:54:32:5B",
+    "eku": "clientAuth"
+  },
+  {
+    "name": "api-client-07",
+    "kind": "mtls",
+    "binding": "svc-orders",
+    "san": [
+      "URI:urn:example:service:orders"
+    ],
+    "serial": "10:20:05",
+    "issuer": "Example Web Issuing CA",
+    "template": "",
+    "start": "2026-11-17T00:00:00+00:00",
+    "end": "2027-02-15T00:00:00+00:00",
+    "key": "ECDSA P-256",
+    "signature": "ECDSA / SHA-256",
+    "fingerprint": "B2:EF:11:33:92:7B:B6:D4:A0:52:9F:F0:42:66:2B:22:A8:47:FB:02:89:4D:86:28:1B:79:45:8C:8A:7A:1B:C7",
+    "eku": "clientAuth"
+  }
+]

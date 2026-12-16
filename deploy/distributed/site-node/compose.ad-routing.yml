@@ -1,0 +1,4 @@
+services:
+  node:
+    volumes:
+      - ${HALOCTA_JOIN_DIR:-/var/lib/halocta/joins}:/run/halocta/joins:ro

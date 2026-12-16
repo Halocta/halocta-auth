@@ -1,0 +1,49 @@
+.guest-settings.legacy-credentials { max-width: none; min-width: 0; }
+.legacy-credentials .page-header h1 { margin: 0; }
+.legacy-credentials .guest-passes header label { min-width: 0; }
+.legacy-credentials .guest-passes header select { text-overflow: ellipsis; }
+.legacy-credentials .guest-pass-list h3 { min-width: 0; overflow-wrap: anywhere; }
+.guest-settings .guest-passes {
+  padding: 18px 22px;
+  min-width: 0;
+  overflow-wrap: anywhere;
+}
+.guest-connection .direct-login-heading, .guest-passes header, .guest-passes header label, .guest-pass-list li, .guest-pass-confirm {
+  display: flex;
+  align-items: center;
+  gap: 8px 14px;
+  flex-wrap: wrap;
+  justify-content: space-between;
+}
+.guest-passes header :is(h2,h3,label) { margin: 0; }
+.guest-passes header label { max-width: 100%; }
+.guest-passes header select { min-width: min(160px, 100%); max-width: 100%; }
+.guest-passes [role=alert] { color: var(--product-danger); }
+.guest-pass-list { min-width: 0; border-top: 1px solid var(--product-line); padding-top: 18px; }
+.guest-pass-list h3 { font-size: 16px; font-weight: 600; }
+.guest-pass-list input[type=search] {
+  width: min(100%, 380px);
+  min-width: 0;
+  min-height: 39px;
+  border-radius: 8px;
+  border: 1px solid var(--product-field);
+  background: var(--surface, #fff);
+  padding: 8px 10px;
+}
+.guest-pass-list input:focus-visible { outline: 2px solid var(--product-focus); }
+.guest-pass-list small { display: block; color: var(--product-muted); font-size: 13px; line-height: 1.55; }
+.guest-pass-list header { margin-bottom: 12px; }
+.guest-pass-list ul { list-style: none; padding: 0; max-height: 550px; overflow: auto; }
+.guest-pass-list li { border-bottom: 1px solid var(--product-line); padding: 14px 0; }
+.guest-pass-list li > div { min-width: 0; }
+.guest-pass-list li strong { font-size: 15px; }
+.guest-pass-list li span { font-size: 13px; color: var(--product-muted); }
+.guest-pass-confirm { width: 100%; justify-content: flex-end; }
+.guest-pass-confirm span { margin-inline-end: auto; }
+@media (max-width: 600px) {
+  .guest-settings .guest-passes { padding: 15px; }
+  .legacy-credentials .guest-passes header :is(label, select) { width: 100%; }
+  .guest-pass-list input[type=search], .legacy-credentials .guest-passes header select { min-width: 0; font-size: 16px; }
+  .guest-pass-confirm span { flex-basis: 100%; }
+  .guest-settings .portal-app-ids { grid-template-columns: minmax(0,1fr); }
+}

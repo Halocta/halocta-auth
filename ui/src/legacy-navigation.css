@@ -1,0 +1,149 @@
+.display-settings-trigger > span { display: none; }
+
+@media (min-width: 1200px) {
+  .topbar .display-settings-trigger {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 7px;
+    width: auto;
+    min-height: 40px;
+    padding-inline: 10px;
+    font-size: .94rem;
+    white-space: nowrap;
+  }
+  .display-settings-trigger > span { display: inline; }
+}
+
+:root:is([data-appearance=light], [data-appearance=classic]) {
+  --legacy-rail-width: clamp(230px, 21vw, 282px);
+  --legacy-menu-title: 1.1875rem;
+  --legacy-menu-link: 1.0625rem;
+}
+
+:root:is([data-appearance=light], [data-appearance=classic])[data-reading-size=large] {
+  font-size: 112.5%;
+}
+
+:is([data-appearance=light], [data-appearance=classic]) .directory-group h2 {
+  font-size: var(--legacy-menu-title);
+  line-height: 1.4;
+}
+
+:is([data-appearance=light], [data-appearance=classic]) :is(.directory-group a, .workspace-tabs a) {
+  display: flex;
+  align-items: center;
+  min-height: 44px;
+  font-size: var(--legacy-menu-link);
+  line-height: 1.4;
+}
+
+:is([data-appearance=light], [data-appearance=classic]) .policy-nav-select select {
+  min-height: 44px;
+  font-size: var(--legacy-menu-link);
+}
+
+:is([data-appearance=light], [data-appearance=classic]) .policy-nav-label {
+  font-size: .94rem;
+  font-weight: 600;
+}
+
+[data-appearance=light] .sidebar .policy-nav-label { color: #535762; }
+
+:is([data-appearance=light], [data-appearance=classic]) .preferences-menu {
+  min-width: min(244px, 74vw);
+}
+
+:is([data-appearance=light], [data-appearance=classic]) .preferences-menu > * {
+  min-height: 46px;
+  font-size: 1rem;
+}
+
+:is([data-appearance=light], [data-appearance=classic]) .preferences-menu .appearance-picker select {
+  max-width: none;
+  font: inherit;
+}
+
+@media (min-width: 801px) {
+  :is([data-appearance=light], [data-appearance=classic]) .sidebar:not(.collapsed) { width: var(--legacy-rail-width); }
+  :is([data-appearance=light], [data-appearance=classic]) .sidebar:not(.collapsed) + .workspace {
+    width: calc(100% - var(--legacy-rail-width));
+    margin-left: var(--legacy-rail-width);
+  }
+  :is([data-appearance=light], [data-appearance=classic]) .sidebar .nav-item {
+    height: auto;
+    min-height: 46px;
+    gap: 10px;
+    padding: 9px 12px;
+    font-size: var(--legacy-menu-title);
+    line-height: 1.35;
+  }
+  :is([data-appearance=light], [data-appearance=classic]) .nav-item > span {
+    min-width: 0;
+    white-space: normal;
+    overflow-wrap: anywhere;
+    font-size: inherit;
+  }
+  :is([data-appearance=light], [data-appearance=classic]) .sidebar .nav-children a {
+    display: flex;
+    align-items: center;
+    min-height: 42px;
+    padding: 7px 10px;
+    font-size: var(--legacy-menu-link);
+    line-height: 1.4;
+    overflow-wrap: anywhere;
+  }
+  :is([data-appearance=light], [data-appearance=classic]) .sidebar .nav-section { font-size: .9rem; }
+  :is([data-appearance=light], [data-appearance=classic]) .topbar .breadcrumb {
+    flex: 1;
+    min-width: 0;
+    margin-right: 12px;
+  }
+  :is([data-appearance=light], [data-appearance=classic]) .topbar .breadcrumb :is(a, strong) {
+    min-width: 0;
+    overflow: hidden;
+    text-overflow: ellipsis;
+  }
+}
+
+@media (min-width: 801px) and (max-width: 1100px) {
+  :is([data-appearance=light], [data-appearance=classic]) .topbar { padding-inline: 14px; }
+  :is([data-appearance=light], [data-appearance=classic]) .topbar .global-search { width: clamp(138px, 18vw, 200px); }
+}
+
+@media (max-width: 800px) {
+  .topbar .console-preferences { position: static; }
+  .topbar .console-preferences .preferences-menu {
+    top: calc(100% + 4px);
+    right: 8px;
+    width: min(270px, calc(100% - 16px));
+    min-width: 0;
+  }
+  :is([data-appearance=light], [data-appearance=classic]) .topbar .mobile-directory {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    width: auto;
+    min-height: 44px;
+    padding-inline: 4px;
+    color: var(--text);
+    font-size: 1.0625rem;
+    font-weight: 600;
+    text-decoration: none;
+  }
+  :is([data-appearance=light], [data-appearance=classic]) .preferences-menu .appearance-picker,
+  :is([data-appearance=light], [data-appearance=classic]) .preferences-menu .appearance-picker select {
+    position: static;
+    width: auto;
+    height: auto;
+    opacity: 1;
+  }
+  :is([data-appearance=light], [data-appearance=classic]) .top-actions .icon-button { min-width: 40px; min-height: 44px; }
+  [data-appearance=classic] .topbar .breadcrumb { display: none; }
+  [data-appearance=classic] .workspace .topbar { padding: 2px 8px; }
+  [data-appearance=classic] .topbar .top-actions { gap: 3px; }
+}
+
+@media (max-width: 440px) {
+  [data-appearance=classic] .topbar .user-menu { display: none; }
+}

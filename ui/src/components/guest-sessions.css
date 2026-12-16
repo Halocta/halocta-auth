@@ -1,0 +1,28 @@
+.session-views {display:flex; flex-wrap:wrap; gap:6px; margin:0 0 14px}
+.session-views button {padding:8px 12px; border:1px solid var(--border); border-radius:8px; cursor:pointer}
+.session-views button[aria-pressed=true] {color:var(--primary); font-weight:600; background:var(--bg-light,#eef5fb)}
+.guest-session-panel .table-toolbar {flex-wrap:wrap}
+.guest-session-panel .table-search {flex:1 1 18rem; min-width:0; max-width:28rem}
+.guest-session-panel .table-search input {min-width:0; width:100%}
+.guest-session-panel .guest-report-note {padding:10px 16px; margin:0; font-size:13px; color:var(--muted)}
+.guest-session-panel .guest-session-table {table-layout:fixed; width:100%; min-width:870px}
+.guest-session-panel .guest-session-table :is(td,th) {white-space:normal; overflow-wrap:anywhere; vertical-align:top; text-align:start; padding:12px}
+.guest-session-table th:nth-child(3),.guest-session-table th:nth-child(6) {width:18%}
+.guest-session-table th:last-child {width:5rem}
+.guest-session-table small {display:block; color:var(--muted); margin-top:4px; font-size:12px}
+.guest-session-table button.link-button {text-align:start; overflow-wrap:anywhere; white-space:normal}
+.guest-session-dialog {max-height:90dvh; overflow:auto; padding-bottom:12px}
+.guest-session-dialog header {position:sticky; top:0; background:var(--panel,#fff)}
+.guest-session-dialog header div {min-width:0; overflow-wrap:anywhere}
+@media(max-width:900px) {
+  [data-appearance] .main-content .business-inventory.guest-session-panel .table-search {flex:1 1 0; max-width:none}
+  .guest-session-panel .toolbar-spacer {display:none}
+  .guest-session-panel .table-toolbar .table-updated {order:2; flex:1 0 100%}
+  .guest-session-panel .guest-session-table, .guest-session-panel .guest-session-table tbody {display:block; min-width:0}
+  .guest-session-panel .guest-session-table thead {display:none}
+  .guest-session-panel .guest-session-table tr {display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:10px; padding:14px; border-top:1px solid var(--border)}
+  .guest-session-panel .guest-session-table td {display:block; width:auto; max-width:none; padding:0; border:none; min-width:0}
+  .guest-session-table td[data-label]::before {display:block; content:attr(data-label); font-size:12px; color:var(--muted)}
+  .guest-session-table td:last-child {grid-column:1/-1}
+  .guest-session-table td:last-child button {min-height:34px}
+}

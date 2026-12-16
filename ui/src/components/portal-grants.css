@@ -1,0 +1,111 @@
+.portal-flows .method-picker {
+  display:flex; flex-wrap:wrap; align-items:stretch; gap:4px 8px;
+  margin-bottom:14px; min-width:0
+}
+.portal-flows .method-picker button {
+  min-width:0; background:transparent; color:var(--product-muted); border:0; border-radius:6px;
+  font:inherit; font-size:14px; font-weight:550; padding:8px 13px;
+  display:flex; justify-content:center; align-items:center; gap:7px; cursor:pointer
+}
+.portal-flows .method-picker button:is([aria-pressed=true],:hover) {
+  color:var(--flow-accent); background:var(--product-tint,#edf6f9)
+}
+.portal-flows .method-picker button::before {
+  content:""; flex:none; width:7px; height:7px; border-radius:50%; border:1px solid currentColor; opacity:.65
+}
+.portal-flows .method-picker button[data-enabled=true]::before {
+  background:var(--product-success,#288463); border-color:transparent; opacity:1
+}
+.portal-flows .method-picker button:focus-visible {outline:2px solid var(--product-focus); outline-offset:1px}
+.portal-flows .approval-preview {
+  display:flex; flex-wrap:wrap; align-items:center; justify-content:space-between; gap:6px; margin:6px 0 12px
+}
+.portal-flows .approver-individuals summary {padding:6px 0}
+.portal-flows .flow-review .portal-approvers {margin:4px 0 8px}
+.portal-flows .guest-connection .guest-requests .flow-choice:first-child {margin-top:0}
+.portal-flows .guest-connection .guest-requests .flow-choice[data-flow="guest"] {justify-content:flex-start; gap:9px 18px}
+.portal-flows .guest-connection .guest-requests .flow-choice[data-flow="guest"] {display:flex; flex-wrap:wrap}
+.portal-flows .guest-connection .guest-requests .flow-choice[data-flow="guest"] > small {flex-basis:100%}
+.portal-flows .guest-requests .approver-heading label {margin:0; font-weight:550; font-size:14px}
+.portal-flows .registration-setup .portal-approvers #approver-rule {margin-top:8px; color:var(--product-muted)}
+.portal-flows .registration-setup #portal-approval-group {width:100%; min-width:0}
+.portal-flows .guest-connection .registration-setup .flow-fields td select:not(:focus):not(:hover) {border-color:transparent; background:transparent}
+.portal-flows .registration-setup .flow-fields td {padding-inline:4px 12px}
+.portal-flows .registration-setup .flow-fields select {width:100%}
+.portal-flows .registration-setup .flow-fields tbody tr:hover {background:var(--product-subtle)}
+.portal-flows .registration-action {font-size:14px; font-weight:550}
+.portal-flows .device-access {
+  display:block; min-width:0; margin:14px 0 0; padding:0; border:0;
+  border-top:1px solid var(--flow-line)
+}
+.portal-flows .device-access .guest-toggle {font-size:14px; margin:12px 0 0}
+.portal-flows .device-access > .flow-duration {max-width:380px}
+.portal-flows .device-group-links {
+  display:flex; flex-wrap:wrap; gap:5px 16px; align-items:center; font-size:13px; margin:0 0 6px
+}
+.portal-flows .device-group-links a {color:var(--flow-accent)}
+.portal-flows .grant-scope {margin-top:-8px; padding:9px 12px; background:var(--product-subtle); border-radius:6px}
+.portal-flows .method-shortcuts {justify-content:flex-start; margin-top:14px; gap:8px 20px}
+
+.portal-grants {container-type:inline-size; min-width:0; font-size:14px}
+.portal-grants header, .portal-grants .grant-filters, .portal-grants .grant-confirm div {
+  display:flex; flex-wrap:wrap; gap:10px; align-items:center; justify-content:space-between; min-width:0
+}
+.portal-grants header h2 {margin:0 0 3px; font-size:17px; font-weight:650}
+.portal-grants header > div {overflow-wrap:anywhere}
+.portal-grants header label {display:flex; align-items:center; gap:10px; margin:0; min-width:0; max-width:100%}
+.portal-grants header label span {flex:none}
+.portal-grants .grant-filters {margin:16px 0 12px}
+.portal-grants .grant-limit {padding:8px 12px; margin:0 0 12px; background:var(--product-subtle); border-radius:6px}
+.portal-grants :is(input[type=search],select) {
+  background:var(--surface,#fff); color:inherit; min-height:38px; border:1px solid var(--product-field);
+  border-radius:7px; padding:7px 11px; min-width:0; width:auto; max-width:100%; margin:0; font:inherit
+}
+.portal-grants .grant-filters input {flex:1 1 200px}
+.portal-grants header select {min-width:min(130px,100%); flex:1}
+.portal-grants table {width:100%; min-width:0; border-spacing:0; border-collapse:collapse; table-layout:fixed}
+.portal-grants table :is(th,td) {
+  text-align:start; font-size:13px; font-weight:400; vertical-align:top; line-height:1.55;
+  padding:10px 8px; border-bottom:1px solid var(--flow-line); overflow-wrap:anywhere; white-space:normal
+}
+.portal-grants thead th {background:var(--product-subtle); font-weight:600}
+.portal-grants thead th:first-child {width:22%}
+.portal-grants thead th:nth-child(2) {width:22%}
+.portal-grants thead th:nth-child(3) {width:18%}
+.portal-grants thead th:last-child {width:11%}
+.portal-grants td bdi {font-weight:550; font-variant-numeric:tabular-nums}
+.portal-grants td [data-state=active] {color:var(--product-success,#287257); font-weight:600}
+.portal-grants .grant-confirm td {background:var(--product-subtle)}
+.portal-grants .grant-confirm div > span {flex:1 1 280px}
+.portal-grants table .link-button, .portal-grants p[role=alert] {color:var(--product-danger,#ab2932)}
+.portal-grants p {font-size:14px; margin:14px 0; overflow-wrap:anywhere}
+@container (max-width:760px) {
+  .portal-grants table, .portal-grants tbody, .portal-grants tr {display:block}
+  .portal-grants thead {position:absolute; width:1px; height:1px; overflow:hidden; clip-path:inset(50%)}
+  .portal-grants tbody tr {border-bottom:1px solid var(--flow-line); padding:10px 0}
+  .portal-grants tbody td {display:block; padding:4px 0; text-align:end; border:0}
+  .portal-grants td[data-label] {padding-inline-start:38%; position:relative}
+  .portal-grants td[data-label]::before {
+    content:attr(data-label); position:absolute; inset-inline-start:0; width:35%;
+    color:var(--product-muted); text-align:start
+  }
+  .portal-grants td[data-label]:nth-child(4) {min-height:3.5em}
+  .portal-grants .grant-confirm td {padding:12px; text-align:start}
+  .portal-grants .grant-filters input {flex-basis:100%}
+  .portal-grants .grant-filters select {flex:1}
+}
+@media(max-width:620px) {
+  .portal-flows .method-picker {gap:4px}
+  .portal-flows .method-picker button {flex:1 1 auto; padding:8px 7px; min-height:40px}
+  .portal-flows .registration-action + .flow-options {width:100%}
+  .portal-flows .registration-action + .flow-options button {padding:6px 4px; flex:auto}
+}
+.portal-flows .registration-setup {
+  display:grid; grid-template-columns:repeat(auto-fit,minmax(min(385px,100%),1fr));
+  align-items:start; gap:6px 24px; margin-top:8px
+}
+.portal-flows .registration-setup > div {min-width:0}
+.portal-flows .registration-setup .form-options {margin:0}
+.portal-flows .registration-setup .flow-review {margin-top:10px}
+.portal-flows .registration-setup .approver-options {max-height:170px}
+.portal-flows .registration-setup .flow-review p {margin:0 0 6px}

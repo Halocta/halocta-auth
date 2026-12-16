@@ -1,0 +1,403 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+{{if and (not .Preview) (or (eq .State "reauth") (and .Approval (eq .State "pending") (or .Submitted .Requested (and .QR (not .Apply)))))}}<meta http-equiv="refresh" content="4;url=/portal/{{.Token}}{{if .Approval}}/approval{{end}}">{{end}}
+{{if and (eq .State "controller-return") .NetworkResult}}
+{{if not .Preview}}{{with .NetworkResult.RefreshSeconds}}<meta http-equiv="refresh" content="{{.}};url=/portal/network/return">{{end}}{{end}}
+<title>{{.NetworkResult.Title}} · {{.Page.Brand}}</title>
+{{else}}
+{{if and (not .Preview) .RedirectAfter}}<meta http-equiv="refresh" content="3;url={{.RedirectAfter}}">{{end}}
+<title>{{.Page.Title}} · {{.Page.Brand}}</title>
+{{end}}
+<link rel="icon" href="{{.Logo}}">
+<style>
+{{.Palette}}
+* { box-sizing: border-box }
+body { --accent: var(--product-accent); --tint: var(--product-tint); --ink: var(--product-ink); --muted: var(--product-muted); --line: var(--product-line); --canvas: var(--product-canvas); margin: 0; background: var(--canvas); color: var(--ink); font: 16px/1.55 -apple-system, BlinkMacSystemFont, "Segoe UI", "PingFang SC", "Microsoft YaHei", "Noto Sans CJK SC", "WenQuanYi Zen Hei", sans-serif; -webkit-text-size-adjust: 100% }
+body.ocean { --accent: #086482; --tint: #e6f2f7; --canvas: #eef5f7 }
+body.forest { --accent: #246146; --tint: #e9f3ec; --canvas: #eff5f1 }
+body.plum { --accent: #784566; --tint: #f7edf3; --canvas: #f6f1f5 }
+body.graphite { --accent: #384b59; --tint: #ebf0f3; --canvas: #f1f3f5 }
+main { width: min(100% - 28px, 460px); margin: clamp(12px, 3vh, 24px) auto 18px; overflow-wrap: anywhere }
+.sheet { overflow: hidden; background: var(--accent); border: 1px solid var(--line); border-radius: 20px; box-shadow: 0 18px 54px -32px #243c5290 }
+.identity { display: flex; align-items: center; gap: 12px; padding: 19px clamp(22px, 6vw, 34px); color: white; font-size: 15px; font-weight: 680 }
+.mark { display: inline-flex; align-items: center; justify-content: center; flex: none; min-width: 40px; height: 40px; padding: 7px; background: white; border-radius: 10px }
+.mark img { display: block; width: auto; max-width: 96px; height: 26px; object-fit: contain }
+.content { padding: clamp(24px, 6vw, 38px); background: #fff }
+h1 { margin: 0; font-size: clamp(26px, 6.5vw, 32px); letter-spacing: -.035em; line-height: 1.24 }
+p { margin: 0 0 14px }
+.intro { color: var(--muted); margin: 8px 0 20px; white-space: pre-line }
+form, dl { margin: 0 }
+label { display: block; font-size: 14px; font-weight: 650; margin: 0 0 12px }
+input, button, a { font: inherit }
+input:not([type=hidden]) { display: block; width: 100%; min-height: 44px; margin-top: 5px; border: 1px solid var(--product-field); border-radius: 8px; background: white; color: var(--ink); padding: 8px 11px; font-size: 16px }
+button, a, summary, input { -webkit-tap-highlight-color: transparent }
+button:focus-visible, summary:focus-visible, a:focus-visible, input:focus-visible { outline: 2px solid var(--accent); outline-offset: 3px }
+.button { display: inline-flex; align-items: center; justify-content: center; width: 100%; min-height: 44px; padding: 8px 14px; border-radius: 9px; border: 1px solid transparent; background: var(--accent); color: white; text-align: center; font-weight: 650; cursor: pointer; text-decoration: none }
+.button:hover { filter: brightness(.94) }
+.secondary { background: var(--tint); color: var(--accent) }
+.link { display: inline-flex; align-items: center; min-height: 44px; color: var(--accent); text-underline-offset: 3px; font-size: 14px }
+.otp { margin: -2px 0 8px }
+summary { min-height: 40px; color: var(--accent); font-size: 14px; font-weight: 600; cursor: pointer; line-height: 40px }
+.option { margin-top: 12px; border-top: 1px solid var(--line); padding-top: 3px }
+.actions { display: grid; gap: 8px; margin-top: 10px }
+.message { border-radius: 8px; padding: 9px 11px; background: var(--product-danger-bg); color: var(--product-danger); font-size: 14px }
+.message.notice { color: var(--product-success); background: var(--product-success-bg) }
+.terminal { display: grid; gap: 6px; padding: 11px 13px; margin: 18px 0; border-radius: 9px; background: var(--canvas); font-size: 13px }
+.terminal div { display: flex; align-items: baseline; justify-content: space-between; gap: 8px }
+.terminal dt { color: var(--muted); flex: none }
+.terminal dd { margin: 0; text-align: end }
+code { font: 13px ui-monospace, monospace }
+.connection .terminal { margin: 0; border-radius: 0; padding: 14px clamp(22px,6vw,34px); border-top: 1px solid var(--line) }
+.state { width: fit-content; padding: 3px 9px; margin: 0 0 10px; border-radius: 5px; color: var(--accent); background: var(--tint); font-size: 13px; font-weight: 650 }
+.success-mark { display: grid; place-items: center; width: 46px; height: 46px; margin-bottom: 14px; border-radius: 50%; color: var(--product-success); background: var(--product-success-bg); font-size: 26px; font-weight: 700 }
+.error { color: var(--product-danger); background: var(--product-danger-bg) }
+{{if .NetworkResult}}
+.result { text-align: center }
+.result h1 { font-size: clamp(22px, 7.5vw, 32px); text-wrap: balance }
+.result svg { display: block; margin: 0 auto 16px; padding: 14px; border-radius: 50%; color: var(--accent); background: var(--tint) }
+.result svg.connected { color: var(--product-success); background: var(--product-success-bg) }
+.result svg.failed { color: var(--product-danger); background: var(--product-danger-bg) }
+.result .intro { margin: 10px auto 0; max-width: 21em; text-wrap: balance }
+.result .intro span { display: inline-block }
+.result dl { margin: 24px 0 0; border-top: 1px solid var(--line); padding: 18px 0 0; border-radius: 0; background: none; font-size: 14px; gap: 10px; font-variant-numeric: tabular-nums }
+.result strong { color: var(--product-success); font-size: 16px }
+.result .button { margin-top: 22px }
+{{end}}
+.approval-qr { display: grid; place-items: center; gap: 6px; margin: 18px 0; padding: 16px; border: 1px solid var(--line); border-radius: 12px; background: var(--canvas) }
+.qr { display: block; width: min(100%, 170px); height: auto; padding: 5px; background: white; border-radius: 7px }
+.approval-qr figcaption { color: var(--muted); font-size: 13px }
+.preview { padding: 14px; border: 1px dashed var(--product-field); border-radius: 8px; font-size: 14px; color: var(--muted) }
+.controller-note { margin: 18px 0 0; font-size: 14px; color: var(--muted); overflow-wrap: anywhere }
+.controller-note bdi { display: block; color: var(--ink); font-weight: 600 }
+footer { margin: 13px 2px 0; color: var(--muted); font-size: 13px; white-space: pre-line }
+@media (min-width: 680px) {
+  main { margin: clamp(24px, 7vh, 76px) auto 24px }
+  [data-layout=wide] main { width: min(100% - 48px, 790px) }
+  [data-layout=wide] .sheet { display: grid; grid-template-columns: minmax(190px, .59fr) minmax(0, 1fr); grid-template-rows: auto 1fr }
+  [data-layout=wide] .identity { grid-area: 1 / 1; align-items: flex-start; flex-direction: column; padding: 32px; font-size: 19px; line-height: 1.35 }
+  [data-layout=wide] .content { grid-area: 1 / 2 / 3; padding: 42px }
+  [data-layout=wide] .connection { grid-area: 2 / 1; align-self: end; padding: 0 24px 24px }
+  [data-layout=wide] .connection .terminal { padding: 12px; border: 0; border-radius: 10px; background: #ffffff1a; color: white }
+  [data-layout=wide] .connection .terminal div { display: block }
+  [data-layout=wide] .connection .terminal dt { color: #ffffffe0 }
+  [data-layout=wide] .connection .terminal dd { text-align: start }
+}
+.review-request { padding: 17px 0; border-top: 1px solid var(--line); overflow-wrap: anywhere }
+.review-request h2 { font-size: 18px; margin: 0 0 4px }
+.review-request p { margin: 5px 0; color: var(--muted); font-size: 14px }
+.review-nav { display:flex; justify-content:space-between; align-items:center; gap:12px; margin:12px 0; flex-wrap:wrap }
+.review-nav form { margin:0 }
+.review-nav button { cursor:pointer; color:var(--accent); background:none; border:0; padding:10px 0; }
+.review-nav a { color:var(--accent); }
+.button.reject { color:#963345; background:#fff; border-color:#d8bfc4; }
+.review-choice { display:grid; grid-template-columns:minmax(0,2fr) minmax(0,1fr); gap:10px; margin-top:12px }
+.review-choice .button {margin:0}
+.terminal dd {overflow-wrap:anywhere}
+.application-hint {font-size:13px; color:var(--muted); margin:4px 0 14px}
+.access-choice {margin:15px 0 0;padding:3px 0;border-top:1px solid var(--line)}
+.access-choice summary {font-size:16px;line-height:1.45;padding:11px 0;cursor:pointer}
+.access-choice form {padding:4px 0 10px}
+.device-consent {display:flex;align-items:flex-start;gap:9px;font-weight:500;cursor:pointer}
+.device-consent input[type=checkbox] {width:18px;min-height:18px;flex:none;accent-color:var(--accent);margin:2px 0 0}
+body[class] { {{if .Page.Primary}}--accent:{{.Page.Primary}};{{end}} {{if .Page.Background}}--canvas:{{.Page.Background}};{{end}} }
+.flow-card {margin:10px 0;border:1px solid var(--line);border-radius:12px;background:white}
+.flow-card[open] {border-color:var(--accent)}
+.flow-card > summary {display:flex;align-items:center;gap:13px;line-height:1.45;padding:16px;list-style:none;color:var(--ink);font-size:16px}
+.flow-card > summary::-webkit-details-marker {display:none}
+.flow-card > summary::after {content:"›";margin-left:auto;font-size:22px;color:var(--muted)}
+.flow-card[open] > summary::after {transform:rotate(90deg)}
+.flow-card > summary small {display:block;font-size:13px;color:var(--muted);font-weight:400;margin-top:3px}
+.flow-card > summary svg {flex:none;width:38px;height:38px;padding:8px;background:var(--tint);color:var(--accent);border-radius:10px}
+.flow-card > div {padding:0 16px 13px}
+.flow-card .access-choice {border:none;margin:0;padding:0}
+.flow-card .access-choice > summary {display:none}
+.returning {margin-top:16px}.returning summary {color:var(--accent);cursor:pointer;font-weight:600}.returning[open] summary{margin-bottom:12px}
+.terms-text {white-space:pre-wrap;font-size:13px;max-height:145px;overflow:auto;line-height:1.6;padding:10px;background:var(--canvas)}
+</style>
+</head>
+<body class="{{.Page.Theme}}" data-layout="{{if not (or .Approval .Scan .Confirm .Inbox .NetworkResult)}}wide{{else}}compact{{end}}">
+<main>
+<div class="sheet">
+<header class="identity"><span class="mark"><img src="{{.Logo}}" alt=""></span><span>{{.Page.Brand}}</span></header>
+<section class="content">
+{{if .Inbox}}
+<h1>访客审批待办</h1>
+{{if .Message}}{{template "message" .}}{{end}}
+{{if .Actor}}
+<div class="review-nav"><strong>{{.Actor}}</strong><a href="">刷新待办</a><form method="post"><button name="action" value="logout">退出</button></form></div>
+{{if .AllRequests}}<div class="review-nav">{{if .PortalRequests}}<a href="{{.PortalRequests}}">本门户待办</a>{{end}}<a href="{{.AllRequests}}">查看全部待办</a></div>{{end}}
+{{if .Requests}}<p class="intro">请核对申请来源、来访人员和终端后再决定是否放行。</p>
+{{range .Requests}}<article class="review-request">
+<p class="state">{{if .Portal}}{{.Portal}} · {{end}}{{if .VerifiedPass}}预发账号已核验{{else}}访客自行填写{{end}}</p>
+<h2><bdi>{{.Applicant}}</bdi></h2>{{if .Purpose}}<p>来访事由　<bdi>{{.Purpose}}</bdi></p>{{end}}
+{{if .Registration.email}}<p>邮箱{{if .VerifiedEmail}}（已验证）{{else}}（未验证）{{end}}　<bdi>{{.Registration.email}}</bdi></p>{{end}}{{with .Registration}}{{with .phone}}<p>电话　<bdi>{{.}}</bdi></p>{{end}}{{with .company}}<p>公司　<bdi>{{.}}</bdi></p>{{end}}{{end}}
+{{template "terminal" .}}
+<p>审批剩余约 {{.Minutes}} 分钟</p>
+<form method="post" class="review-choice">
+<input type="hidden" name="request" value="{{.ID}}">
+<button class="button" name="action" value="approve">批准接入</button>
+<button class="button reject" name="action" value="deny">拒绝</button>
+</form></article>{{end}}
+{{else if not .Message}}<p class="intro">{{if .AllRequests}}当前门户暂无待审批的访客申请。{{else}}本站点暂无待审批的访客申请。{{end}}访客提交后，请刷新待办。</p>{{end}}
+{{else}}
+<p class="intro">使用获授权的本地或目录账号登录，查看本站点待办。</p>
+<form method="post">
+{{template "sponsor-login-hint" .}}
+<label>员工账号<input name="username" autocomplete="username" autocapitalize="none" spellcheck="false" maxlength="256" required></label>
+<label>密码<input type="password" name="password" autocomplete="current-password" required></label>
+<label>动态码（已绑定验证器时必填）<input name="otp" inputmode="numeric" autocomplete="one-time-code"></label>
+<button class="button" name="action" value="login">登录并查看待办</button>
+</form>{{end}}
+{{else if eq .State "expired"}}
+<h1>接入申请已结束</h1><p class="intro">{{if .Message}}{{.Message}}{{else}}请回到访客终端重新连接访客网络，发起新的申请。{{end}}</p>
+{{else if eq .State "local-status"}}
+<h1>{{.Message}}</h1>
+{{if .Confirm}}<form action="logon.cgi" method="post" onsubmit="this.action='logon.cgi'+location.search">
+<input type="hidden" name="PtButton" value="Logoff"><button class="button">退出登录</button></form>{{end}}
+{{else if eq .State "bridge-check"}}
+<h1>访客入口已连接</h1><p class="intro">FortiAP 桥接跳转参数与配置相符。当前仅测试页面连接，尚未登录访客网络。</p>
+{{else if eq .State "controller-mismatch"}}
+<h1>登录地址不匹配</h1>
+<p class="intro" role="alert">访客页已打开，但网络设备提供的登录地址与此门户的设置不同。请联系管理员核对无线网络的登录地址。</p>
+<p class="controller-note">设备报告的主机和端口（待核对）<bdi>{{.ReportedHost}}</bdi></p>
+{{else if or (eq .State "fortiap-check-http") (eq .State "fortiap-check-https")}}
+{{if eq .State "fortiap-check-http"}}
+<h1>设备回传需要 HTTPS</h1><p class="intro">已收到 FortiAP 登录请求。设备指定了 HTTP 回传，账号登录已暂停。请联系管理员启用 HTTPS 回传。</p>
+{{else}}
+<h1>已收到 HTTPS 回传地址</h1><p class="intro">当前仅检查跳转。管理员核对设备地址和证书后才能启用账号登录。</p>
+{{end}}
+<p class="controller-note">设备报告的主机和端口（待核对）<bdi>{{.ReportedHost}}</bdi></p>
+{{else if eq .State "controller-return"}}
+{{with .NetworkResult}}
+<div class="result">
+<svg width="64" height="64" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" class="{{if eq .Status "success"}}connected{{else if eq .Status "failed"}}failed{{end}}">
+{{if eq .Status "success"}}<path d="m5 12 4.5 4.5L19 7"/>
+{{else if eq .Status "failed"}}<path d="m6 6 12 12M6 18 18 6"/>
+{{else if eq .Status "expired"}}<circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/>
+{{else}}<path d="M2 8a16 16 0 0 1 20 0M5.5 12a10.5 10.5 0 0 1 13 0M9 16a5 5 0 0 1 6 0M12 20h.01"/>{{end}}
+</svg>
+<h1>{{.Title}}</h1>
+{{if eq .Status "success"}}
+<p class="intro"><span>您已连接到访客网络，</span><span>可以关闭此页。</span></p>
+{{if $.Page.Success}}<p class="intro">{{$.Page.Success}}</p>{{end}}
+{{if or .Account .StartedAt .ExpiresAt .Remaining}}
+<dl class="terminal" aria-label="本次连接">
+{{with .Account}}<div><dt>登录账号</dt><dd><bdi>{{.}}</bdi></dd></div>{{end}}
+{{with .StartedAt}}<div><dt>接入时间</dt><dd>{{.}}</dd></div>{{end}}
+{{with .ExpiresAt}}<div><dt>有效期至</dt><dd>{{.}}</dd></div>{{end}}
+{{with .Remaining}}<div><dt>剩余时长</dt><dd><strong>{{.}}</strong></dd></div>{{end}}
+</dl>
+{{end}}
+{{else if eq .Status "failed"}}
+<p class="intro" role="alert">请核对账号和密码后重新登录。<br>若仍无法登录，请联系管理员。</p>
+{{else if eq .Status "expired"}}
+<p class="intro"><span>如需继续上网，</span><span>请重新连接访客网络并登录。</span></p>
+{{else if eq .Status "unknown"}}
+<p class="intro">请回原浏览器查看登录结果。<br>若尚未登录，请连接访客网络。</p>
+{{else}}
+{{if eq .Status "pending"}}<p class="intro" role="status">{{if and .Refresh (not $.Preview)}}<span>结果会自动更新，</span><span>无需重复登录。</span>{{else}}请稍后刷新状态。{{end}}</p>
+{{else}}<p class="intro">请稍后刷新状态。<br>若仍无结果，请联系管理员。</p>{{end}}
+<a class="button secondary" {{if not $.Preview}}href="/portal/network/return"{{end}}>刷新状态</a>
+{{end}}
+</div>
+{{else}}
+<h1>检查网络连接</h1><p class="intro">请打开需要访问的网站确认是否已联网。如仍无法访问，请重新连接访客网络或联系管理员。</p>
+{{end}}
+{{else if eq .State "entry"}}
+<h1>访客网络接入</h1><p class="intro">请连接访客 Wi-Fi，在设备的网络提示中打开登录页。</p>
+{{else if eq .State "error"}}
+<h1>暂时无法接入</h1><p class="intro" role="alert">{{.Message}}</p>
+{{else if eq .State "rejected"}}
+<p class="state error">审批结果</p><h1>接入申请未通过</h1><p class="intro">{{if .Scan}}此申请已被拒绝，终端未获授权。{{else}}请联系接待员工或网络管理员。{{end}}</p>
+{{else if eq .State "reauth"}}
+<p class="state">{{if .SelfRegistered}}登记已完成{{else}}身份已核验{{end}}</p><h1>{{if .Gateway}}等待网关放行{{else}}正在等待设备重新认证{{end}}</h1>
+<p class="intro">请保持访客终端连接，页面将自动更新放行结果。</p>
+<a class="button secondary" {{if not .Preview}}href="/portal/{{.Token}}"{{end}}>刷新状态</a>
+{{else if eq .State "granted"}}
+<div class="success-mark" aria-hidden="true">✓</div>
+{{if and .Gateway .Scan}}<h1>访客设备已放行</h1><p class="intro">刚才申请接入的设备可以使用访客网络。</p>
+{{else if .Gateway}}<h1>已连接访客网络</h1><p class="intro">网关已为此设备开放网络访问。你可以关闭此页，继续上网。</p>
+{{else}}<h1>设备已获授权</h1><p class="intro">关闭此页面，在刚才申请接入的终端上继续使用网络。</p>{{end}}
+{{if and .Page.Success (not .Scan)}}<p class="intro">{{.Page.Success}}</p>{{end}}
+{{if .RedirectAfter}}<a class="button" rel="noreferrer" href="{{.RedirectAfter}}">继续访问</a>{{end}}
+{{if .GrantedUntil}}<p class="message notice">本次接入授权至 {{.GrantedUntil}}，以接入设备实际执行时间为准。</p>
+{{else if .RemainingMinutes}}<p class="message notice">本次连接剩余约 {{.RemainingMinutes}} 分钟，以接入设备实际执行时间为准。</p>{{end}}
+{{else if .Confirm}}
+<h1>确认授权此终端</h1><p class="intro">已验证身份 {{.Actor}}</p>{{template "terminal" .}}
+<form method="post" action="/portal/{{.Token}}"><input type="hidden" name="method" value="confirm"><input type="hidden" name="confirmation" value="{{.Confirm}}"><button class="button">确认授权此终端</button></form>
+{{else if .Approval}}
+<h1>申请访客审批</h1>
+{{if .Message}}{{template "message" .}}{{end}}
+{{if and .Apply (not .Requested)}}
+{{if .Submitted}}
+<p class="message notice" role="status">申请已提交，正在等待员工审批。</p>
+{{if .ApprovalMinutes}}<p class="intro">审批剩余约 {{.ApprovalMinutes}} 分钟，逾期需重新申请。</p>{{end}}
+{{if eq .ApprovalMail "sending"}}<p class="intro">正在发送审批提醒邮件。</p>
+{{else if eq .ApprovalMail "sent"}}<p class="intro">已向审批人发送邮件提醒。</p>
+{{else if eq .ApprovalMail "partial"}}<p class="intro">部分审批人未能收到提醒，请联系接待员工查看待办。</p>
+{{else if eq .ApprovalMail "failed"}}<p class="intro">邮件提醒未发出，请联系接待员工查看审批待办。</p>{{end}}
+<p class="intro">请保持连接，页面会自动更新。{{if .QR}}接待员工也可扫描下方二维码审批。{{end}}</p>
+{{else}}
+<p class="intro">无需访客账号。提交申请后，请等待接待员工审批。</p>
+<form method="post" action="/portal/{{.Token}}">
+{{template "registration-check" .}}
+{{template "visitor-fields" (.Fields "request-sponsor")}}
+{{if .RegistrationCodeMinutes}}<button class="button secondary" name="method" value="send-request-sponsor" formnovalidate>发送邮箱验证码</button>{{template "contact-code" .RegistrationCodeMinutes}}{{end}}
+<p class="application-hint">信息供审批人核对，请勿填写证件号码或其他敏感信息。仅授权当前终端。</p>
+<button class="button" name="method" value="request-sponsor">提交访客申请</button>
+</form>
+{{end}}{{end}}
+{{if and .QR (or .Submitted (not .Apply))}}
+{{if not .Submitted}}<p class="intro">请接待员工用手机扫描二维码，在审批页核对并授权。</p>{{end}}
+<figure class="approval-qr">
+{{if .Preview}}<img class="qr" src="{{.SampleQR}}" width="224" height="224" alt="示例审批二维码"><figcaption>预览二维码</figcaption>
+{{else}}<img class="qr" src="/portal/{{.Token}}/qr" width="224" height="224" alt="访客联网审批二维码">{{end}}
+</figure>{{end}}
+{{if and .External (not .Submitted)}}
+{{if .Requested}}<p class="message notice" role="status">申请已提交，正在等待企业审批。</p>
+{{else}}<form method="post" action="/portal/{{.Token}}"><button class="button {{if .QR}}secondary{{end}}" name="method" value="request-approval">提交企业审批</button></form>{{end}}
+{{else if and .QR (not .Apply)}}<p class="message notice" role="status">正在等待员工审批。</p>{{end}}
+{{if and .Preview (not .QR) (not .External)}}<p class="intro">当前配置没有启用访客审批。</p>{{end}}
+{{if or .Submitted .Requested}}<a class="link" {{if not .Preview}}href="/portal/{{.Token}}/approval"{{end}}>刷新状态</a>
+{{else if .HasDirectLogin}}<a class="link" {{if not .Preview}}href="/portal/{{.Token}}"{{end}}>返回登录</a>{{end}}
+{{else}}
+<h1>{{if .Scan}}访客联网审批{{else}}{{.Page.Title}}{{end}}</h1>
+<p class="intro">{{if .Scan}}核对这次申请的终端，再使用工作账号审批。{{else if .Page.Welcome}}{{.Page.Welcome}}{{else if or .Options .BYOD .SelfRegister .SponsoredPass .SignupMinutes}}请选择适合你的接入方式。{{else}}登录后即可使用访客网络。{{end}}</p>
+{{if .Scan}}{{if .Applicant}}<dl class="terminal"><div><dt>{{if .VerifiedPass}}预发账号已核验{{else}}访客自行填写{{end}}</dt><dd><bdi>{{.Applicant}}</bdi></dd></div>{{if .Purpose}}<div><dt>来访事由</dt><dd><bdi>{{.Purpose}}</bdi></dd></div>{{end}}</dl>{{end}}{{template "terminal" .}}{{end}}
+{{if and .Message (ne .Method "email")}}{{template "message" .}}{{end}}
+{{if .Options}}
+{{range .Options}}
+<details class="flow-card" name="flow" {{if .Open}}open{{end}}>
+<summary><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true">
+{{if eq .Icon "phone"}}<rect x="6" y="2" width="12" height="20" rx="3"/><path d="M11 18h2"/>
+{{else if eq .Icon "mail"}}<rect x="2" y="5" width="20" height="14" rx="2"/><path d="m2 6 10 7 10-7"/>
+{{else if eq .Icon "lock"}}<rect x="4" y="10" width="16" height="12" rx="3"/><path d="M7 10V7a5 5 0 0 1 10 0v3m-5 5v2"/>
+{{else}}<circle cx="10" cy="7" r="4"/><path d="M3 20v-2a5 5 0 0 1 5-5h4a5 5 0 0 1 4 2"/>{{if eq .Icon "user-plus"}}<path d="M19 13v8m-4-4h8"/>{{else}}<path d="M16 15v5H3"/>{{end}}{{end}}
+</svg><span>{{.Label}}<small>{{.Hint}}</small></span></summary>
+<div>{{template "entry-form" .Form}}</div>
+</details>
+{{end}}
+{{else}}{{template "entry-form" .View}}{{end}}
+{{end}}</section>
+{{define "contact-code"}}<label>邮箱验证码<input name="contact_code" inputmode="numeric" pattern="[0-9]{8}" maxlength="8" autocomplete="one-time-code" required></label>
+<p class="application-hint">验证码 {{.}} 分钟内有效，请在本次申请到期前完成验证。</p>{{end}}
+{{define "visitor-fields"}}{{range .}}
+<label>{{.Label}}{{if .Required}}（必填）{{else}}（选填）{{end}}<input name="{{.Input}}" type="{{.Type}}" autocomplete="{{.Autocomplete}}" value="{{.Value}}" maxlength="{{.Max}}" {{if .Required}}required{{end}}></label>
+{{end}}{{end}}
+{{define "entry-form"}}
+{{if .Apply}}
+<a class="button" {{if not .Preview}}href="/portal/{{.Token}}/approval"{{end}}>申请访客接入</a>
+<p class="application-hint">无需预发账号。提交申请后等待员工审批。</p>
+{{end}}
+{{if .SelfRegister}}
+<form method="post" action="/portal/{{.Token}}">
+{{template "registration-check" .}}
+{{template "visitor-fields" (.Fields "self-register")}}
+{{if .RegistrationCodeMinutes}}<button class="button secondary" name="method" value="send-self-register" formnovalidate>发送邮箱验证码</button>{{template "contact-code" .RegistrationCodeMinutes}}{{end}}
+<button class="button" name="method" value="self-register">登记并联网</button>
+<p class="application-hint">无需账号或审批。{{if .NameVisible}}填写的称呼会记录在本次接入日志中。{{end}}</p>
+</form>
+{{end}}
+{{if .GuestPass}}
+{{if .SelfRegister}}<details class="access-choice" {{if eq .Method "guest-pass"}}open{{end}}><summary>使用预发访客账号</summary>{{end}}
+<form method="post" action="/portal/{{.Token}}">
+<input type="hidden" name="method" value="guest-pass">
+{{template "registration-check" .}}
+<label>访客账号<input name="username" value="{{if eq .Method "guest-pass"}}{{.Username}}{{end}}" autocomplete="section-guest username" autocapitalize="none" spellcheck="false" maxlength="64" required></label>
+<label>访客密码<input name="password" type="password" autocomplete="section-guest current-password" maxlength="256" required></label>
+<button class="button {{if .Apply}}secondary{{end}}">{{if .SponsoredPass}}验证账号并提交审批{{else}}访客账号登录{{end}}</button>
+<p class="application-hint">使用接待人预先发放的限时账号和密码。{{if .SponsoredPass}}员工批准后才能联网。{{end}}</p>
+</form>
+{{if .SelfRegister}}</details>{{end}}
+{{end}}
+{{if .BYOD}}
+<details class="access-choice" {{if or (eq .Method "byod") (not (or .Apply .SelfRegister .GuestPass .Password .Email .WeChat .WeComLogin .WeCom .Teams))}}open{{end}}>
+<summary>员工自带设备 · BYOD</summary>
+<form method="post" action="/portal/{{.Token}}">
+<input type="hidden" name="method" value="byod">
+{{template "registration-check" .}}
+<p class="application-hint">用员工账号登记当前设备，本次最多接入 {{.BYODMinutes}} 分钟。到期后需重新登记。</p>
+<label>员工账号<input name="username" value="{{if eq .Method "byod"}}{{.Username}}{{end}}" autocomplete="section-byod username" autocapitalize="none" spellcheck="false" required></label>
+<label>密码<input name="password" type="password" autocomplete="section-byod current-password" required></label>
+<details class="otp" {{if eq .Method "byod"}}open{{end}}><summary>使用验证器动态码</summary><label>动态码<input name="otp" inputmode="numeric" pattern="[0-9]{6}" autocomplete="one-time-code"></label></details>
+<label class="device-consent"><input type="checkbox" name="confirm_device" value="yes" required><span>我确认这是本人的设备，同意将账号与此设备的 MAC 地址 <bdi>{{.MAC}}</bdi> 关联。</span></label>
+<button class="button">登记自带设备并联网</button>
+</form>
+</details>
+{{end}}
+{{if .SignupMinutes}}
+<form method="post" action="/portal/{{.Token}}">
+<p class="application-hint">临时账号有效期为 {{.SignupMinutes}} 分钟，仅限本门户和当前认证节点使用。</p>
+{{template "registration-check" .}}
+{{template "visitor-fields" (.Fields "signup")}}
+{{if .SignupCodeMinutes}}<button class="button secondary" name="method" value="send-signup" formnovalidate>发送邮箱验证码</button>{{template "contact-code" .SignupCodeMinutes}}{{end}}
+<label>自注册访客账号<input name="username" value="{{if eq .Method "signup"}}{{.Username}}{{end}}" autocomplete="off" maxlength="64" required></label>
+<label>访客密码<input name="password" type="password" autocomplete="new-password" minlength="8" maxlength="256" placeholder="至少 8 位，请勿使用工作密码" required></label>
+<button class="button" name="method" value="signup">创建账号并联网</button>
+</form>
+<details class="returning" {{if eq .Method "signup-login"}}open{{end}}><summary>已有临时账号？直接登录</summary>
+<form method="post" action="/portal/{{.Token}}">
+<label>临时账号<input name="username" value="{{if eq .Method "signup-login"}}{{.Username}}{{end}}" autocomplete="username" maxlength="64" required></label>
+<label>账号密码<input name="password" type="password" autocomplete="current-password" maxlength="256" required></label>
+{{template "registration-check" .}}
+<button class="button secondary" name="method" value="signup-login">使用已注册的临时账号登录</button>
+</form></details>{{end}}
+{{if or .WeChat .WeComLogin}}
+<form class="actions" method="post" action="/portal/{{.Token}}">
+{{if .WeChat}}<button class="button secondary" name="method" value="wechat">微信扫一扫</button>{{end}}
+{{if .WeComLogin}}<button class="button secondary" name="method" value="wecom-login">企业微信扫码登录</button>{{end}}
+<p class="application-hint">在另一部手机上扫码，授权后请回到此页确认接入。</p>
+</form>
+{{end}}
+{{if eq .State "local-login"}}
+<form action="logon.cgi" method="post" onsubmit="this.action='logon.cgi'+location.search">
+<label>用户名<input name="PtUser" autocomplete="username" autocapitalize="none" spellcheck="false" required></label>
+<label>密码<input name="PtPwd" type="password" autocomplete="current-password" required></label>
+<input type="hidden" name="PtButton" value="Logon"><button class="button">登录联网</button>
+</form>
+{{else if .Controller}}
+<form method="post" action="{{.Controller.Action}}" accept-charset="UTF-8">
+{{range $key, $value := .Controller.Hidden}}<input type="hidden" name="{{$key}}" value="{{$value}}">{{end}}
+<label>用户名<input name="{{.Controller.UserField}}" autocomplete="username" autocapitalize="none" spellcheck="false" required></label>
+<label>密码<input name="{{or .Controller.PasswordField "password"}}" type="password" autocomplete="current-password" required></label>
+<button class="button" type="submit">登录联网</button>
+<p class="controller-note">账号和密码将直接提交至以下网络设备<bdi>{{.Controller.Host}}</bdi></p>
+</form>
+{{else if or .Password .Sponsor}}
+{{if and .Password (or .GuestPass .WeChat .WeComLogin .BYOD .SelfRegister)}}<details class="option" {{if eq .Method "password"}}open{{end}}><summary>使用站点账号登录</summary>{{end}}
+<form method="post" action="/portal/{{.Token}}">
+<input type="hidden" name="method" value="{{if .Sponsor}}sponsor{{else}}password{{end}}">
+{{if .Sponsor}}{{template "sponsor-login-hint" .}}{{end}}
+<label>{{if .Sponsor}}员工账号{{else}}用户名{{end}}<input name="username" value="{{if or (eq .Method "sponsor") (eq .Method "password")}}{{.Username}}{{end}}" autocomplete="username" autocapitalize="none" spellcheck="false" required></label>
+<label>密码<input name="password" type="password" autocomplete="current-password" required></label>
+<details class="otp" {{if and .Message (or (eq .Method "password") (eq .Method "sponsor"))}}open{{end}}><summary>使用验证器动态码</summary><label>动态码<input name="otp" inputmode="numeric" autocomplete="one-time-code"></label></details>
+{{if .Sponsor}}<div class="review-choice"><button class="button" name="decision" value="approve">批准此终端接入</button><button class="button reject" name="decision" value="deny">拒绝</button></div>{{else}}<button class="button">登录联网</button>{{end}}
+</form>{{if and .Password (or .GuestPass .WeChat .WeComLogin .BYOD .SelfRegister)}}</details>{{end}}{{end}}
+{{if .Email}}<details class="option" {{if or (eq .Method "email") (not (or .Password .GuestPass .WeChat .WeComLogin))}}open{{end}}><summary>使用邮箱验证码</summary>
+{{if eq .Method "email"}}{{template "message" .}}{{end}}
+<form method="post" action="/portal/{{.Token}}">
+<label>企业邮箱<input type="email" name="email" value="{{.EmailAddress}}" autocomplete="email" autocapitalize="none" required></label>
+{{if .CodeSent}}<label>邮箱验证码<input name="code" inputmode="numeric" pattern="[0-9]{8}" maxlength="8" autocomplete="one-time-code" required></label>
+<div class="actions"><button class="button" name="method" value="email">验证并联网</button><button class="button secondary" formnovalidate name="method" value="send-email">重新发送验证码</button></div>
+{{else}}<button class="button secondary" name="method" value="send-email">发送验证码</button>{{end}}
+</form></details>{{end}}
+{{if or .Teams (and .WeCom (not .WeComLogin))}}<form class="actions" method="post" action="/portal/{{.Token}}">
+{{if .Teams}}<button class="button secondary" name="method" value="teams">{{if .Scan}}用 Teams 工作账号审批{{else}}使用 Microsoft 工作账号登录{{end}}</button>{{end}}
+{{if and .WeCom (not .WeComLogin)}}<button class="button secondary" name="method" value="wecom">{{if .Scan}}用企业微信审批{{else}}使用企业微信登录{{end}}</button>{{end}}</form>{{end}}
+{{if and (not .Apply) (or .QR .External)}}<div class="option"><a class="link" {{if not .Preview}}href="/portal/{{.Token}}/approval"{{end}}>申请接入审批</a></div>{{end}}
+{{if not (or .Controller .HasDirectLogin .Sponsor .QR .External .Apply)}}<p class="preview">当前站点没有可用的认证方式，请联系管理员。</p>{{end}}
+{{end}}
+{{if and (not .Scan) (not .Confirm) .Device}}<div class="connection">{{template "terminal" .}}</div>{{end}}
+</div>
+{{if .Page.Footer}}<footer>{{.Page.Footer}}</footer>{{end}}
+</main></body></html>
+{{define "terminal"}}{{if .Device}}<dl class="terminal" aria-label="接入申请信息"><div><dt>接入设备</dt><dd>{{.Device}}</dd></div><div><dt>终端 MAC</dt><dd><code>{{.MAC}}</code></dd></div></dl>{{end}}{{end}}
+{{define "registration-check"}}
+{{if .Honeypot}}<div hidden aria-hidden="true"><input name="contact_website" autocomplete="off" tabindex="-1"></div>{{end}}
+{{if .Terms}}<p class="terms-text">{{.Terms}}</p><label class="device-consent"><input type="checkbox" required name="accept_terms" value="yes">我已阅读并同意使用条款</label>{{end}}
+{{end}}
+{{define "message"}}{{if .Message}}<p class="message {{if .Notice}}notice{{end}}" role="{{if .Notice}}status{{else}}alert{{end}}">{{.Message}}</p>{{end}}{{end}}
+{{define "sponsor-login-hint"}}<p class="application-hint">有同名账号时，输入“身份源名\用户名”，本地账号使用“local\用户名”。</p>{{end}}

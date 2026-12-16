@@ -1,0 +1,122 @@
+.guest-settings .gateway-workflow.portal-flows {
+  grid-template-columns: minmax(0, 1fr);
+  --flow-line: var(--product-line, #d8e0e7);
+  --flow-accent: var(--product-accent, #156681);
+}
+.portal-flows .flow-legend {position:absolute; height:1px; width:1px; overflow:hidden; clip-path:inset(50%)}
+.portal-flows .flow-scope, .portal-flows .flow-note, .portal-flows .flow-switch {
+  display:flex; align-items:center; justify-content:space-between; gap:5px 14px; flex-wrap:wrap
+}
+.portal-flows .flow-scope {padding-bottom:18px; font-size:14px; font-weight:600}
+.portal-flows .flow-scope small {width:100%}
+.portal-flows small:not(.field-error) {display:block; line-height:1.55; font-size:13px; font-weight:400; color:var(--product-muted)}
+.portal-flows .flow-section, .portal-flows .guest-connection .guest-requests {margin:0; padding:20px 0; border:0; border-top:1px solid var(--flow-line)}
+.portal-flows .flow-section h2, .portal-flows label.flow-switch span {
+  display:flex; gap:9px; align-items:center; margin:0; font-size:17px; font-weight:650
+}
+.portal-flows h2 svg, .portal-flows .flow-switch svg {color:var(--flow-accent)}
+.portal-flows .flow-section h2 + small {margin-top:6px}
+.portal-flows .flow-choice {display:flex; justify-content:space-between; flex-wrap:wrap; gap:10px 18px; align-items:center; margin-top:20px}
+.portal-flows .flow-choice strong {font-size:15px; font-weight:600}
+.portal-flows .flow-choice small {margin-top:4px}
+.portal-flows .guest-requests .flow-choice ~ .flow-choice {border-top:1px solid var(--flow-line); padding-top:18px}
+.portal-flows .flow-fields {
+  width:100%; min-width:0; table-layout:fixed; border-collapse:separate; border-spacing:0; margin:14px 0 0;
+  border:1px solid var(--flow-line); border-radius:8px; overflow:hidden; font-size:14px; text-align:start
+}
+.portal-flows .flow-fields caption {text-align:start; font-size:14px; font-weight:600; padding:0 0 8px}
+.portal-flows .flow-fields :is(th,td) {padding:6px 12px; text-align:start; overflow-wrap:anywhere; font-weight:500}
+.portal-flows .flow-fields thead th {padding-block:9px; font-size:13px; color:var(--product-muted); background:var(--product-subtle)}
+.portal-flows .flow-fields tbody :is(th,td) {border-top:1px solid var(--flow-line)}
+.portal-flows .flow-fields select {
+  display:block; width:min(100%,180px); min-width:0; border:1px solid var(--product-field);
+  background-color:var(--surface,#fff); color:inherit; border-radius:6px; padding:6px 8px; font:inherit; font-weight:400
+}
+.portal-flows .form-options > label {min-width:0}
+.portal-flows .form-options + small {margin-top:6px}
+@media(min-width:740px) {
+  .portal-flows .flow-fields tbody :is(th,td) {padding-block:4px}
+  .portal-flows .flow-fields select {min-height:34px; height:34px; padding-block:3px}
+}
+.portal-flows .flow-options {display:flex; flex-wrap:wrap; gap:3px; padding:3px; background:var(--product-subtle); border:1px solid var(--flow-line); border-radius:9px}
+.portal-flows .flow-options button {cursor:pointer; font:inherit; font-weight:500; font-size:14px; padding:6px 12px; min-height:34px; border:1px solid transparent; color:var(--product-muted); border-radius:6px; background:transparent}
+.portal-flows .flow-options button[aria-pressed=true] {background:var(--surface,#fff); color:var(--flow-accent); border-color:var(--flow-line); font-weight:650; box-shadow:0 1px 3px #1a334314}
+.portal-flows .flow-options button:disabled {cursor:default}
+.portal-flows .flow-options button:not(:disabled):hover {color:var(--flow-accent); background:var(--product-tint)}
+.portal-flows .flow-note {margin-top:10px}
+.portal-flows .flow-section p.flow-alert {border-left:3px solid #ce8621; padding:9px 12px; background:#fff6e4; color:#77460d; font-size:13px; margin:12px 0 0}
+.portal-flows .flow-grid {display:grid; grid-template-columns: repeat(auto-fit,minmax(min(195px,100%),1fr)); gap:0 18px; margin:6px 0 0}
+.portal-flows .flow-section label > span {font-weight:550; font-size:14px}
+.portal-flows .flow-section label > input:not([type=checkbox]) {border:1px solid var(--product-field); background:var(--surface,white); border-radius:7px; padding:7px 11px; margin-top:6px; min-width:0; color:inherit}
+.portal-flows .flow-section label > input[aria-invalid=true] {border-color:var(--product-danger)}
+.portal-flows .flow-section .field-error {color:var(--product-danger)}
+.portal-flows .flow-review {margin-top:18px; padding:1px 16px; border-radius:9px; background:var(--product-subtle); border:1px solid var(--flow-line)}
+.portal-flows .flow-review summary {padding:10px 0; font-size:14px; cursor:pointer; font-weight:600; color:var(--flow-accent); overflow-wrap:anywhere}
+.portal-flows .flow-review p {font-size:13px; margin-bottom:6px}
+.portal-flows .flow-review .portal-approvers {margin-top:10px}
+.portal-flows .flow-sort select {min-width:0; flex:0 0 135px; padding:7px 8px; border:1px solid var(--product-field); border-radius:7px; font-size:14px; color:inherit; background-color:var(--surface,#fff)}
+.portal-flows .flow-checks {display:flex; flex-wrap:wrap; column-gap:22px; margin-top:8px; font-size:14px}
+.portal-flows label.flow-switch {display:flex; position:relative; cursor:pointer; margin:0 0 7px}
+.portal-flows label.flow-switch input[type=checkbox] {position:absolute; right:0; width:40px; height:23px; margin:0; cursor:pointer; opacity:0}
+.portal-flows .flow-switch i {width:40px; height:23px; padding:3px; border-radius:20px; background:#798895; box-sizing:border-box; pointer-events:none}
+.portal-flows .flow-switch input:focus-visible + i {outline:2px solid var(--product-focus); outline-offset:3px}
+.portal-flows .flow-switch input:checked + i {background:var(--flow-accent)}
+.portal-flows .flow-switch i::before {content:""; display:block; width:17px; height:17px; border-radius:50%; background:white}
+.portal-flows .flow-switch input:checked + i::before {transform:translateX(17px)}
+.portal-flows .flow-switch input:disabled + i {opacity:.6}
+.portal-flows .flow-preview {min-width:0; container-type:inline-size}
+.portal-flows .flow-preview-tools, .portal-flows .flow-preview-display {
+  display:flex; flex-wrap:wrap; align-items:center; gap:10px; min-width:0
+}
+.portal-flows .flow-preview-display {margin-inline-start:auto}
+.portal-flows .flow-preview-tools select {
+  width:auto; min-width:0; max-width:100%; margin:0; padding:8px 10px;
+  font:inherit; font-size:14px; color:inherit; background:var(--surface,#fff);
+  border:1px solid var(--product-field); border-radius:7px; min-height:42px
+}
+.portal-flows .flow-preview-canvas {
+  display:flex; align-items:center; justify-content:center; min-width:0;
+  margin-block:14px 10px; padding:20px 12px; min-height:220px;
+  border:1px solid var(--flow-line); border-radius:12px; background:var(--product-subtle)
+}
+.portal-flows .flow-preview-frame {
+  position:relative; overflow:hidden; max-width:100%; border-radius:8px;
+  box-shadow:0 0 0 1px var(--flow-line),0 8px 20px #19354716
+}
+.portal-flows .flow-preview-frame[data-device=phone] {
+  border-radius:22px; box-shadow:0 0 0 4px #30404a,0 8px 22px #19354726
+}
+.portal-flows .flow-preview-frame iframe {
+  position:absolute; inset:0 auto auto 0; display:block; transform-origin:top left;
+  max-width:none; border:none; background:white
+}
+.portal-flows .flow-preview > small {margin-bottom:12px}
+.portal-flows .business-form-actions {position:sticky; bottom:0; padding:14px 0; border-top:1px solid var(--flow-line); background:var(--surface,white); z-index:2; flex-wrap:wrap}
+@container (max-width:760px) {
+  .portal-flows .flow-preview-tools .flow-options {display:grid; grid-template-columns:repeat(4,minmax(0,1fr)); width:100%}
+  .portal-flows .flow-preview-tools .flow-options button {min-width:0; min-height:42px; padding:5px; white-space:normal; overflow-wrap:anywhere}
+}
+@container (max-width:430px) {
+  .portal-flows .flow-preview-tools .flow-options {grid-template-columns:repeat(2,minmax(0,1fr))}
+  .portal-flows .flow-preview-tools > select, .portal-flows .flow-preview-display {width:100%}
+  .portal-flows .flow-preview-display select {flex:1 1 0}
+  .portal-flows .flow-preview-canvas {padding:13px 8px}
+}
+@media(max-width:620px) {
+  .portal-flows .flow-sort > div {flex-wrap:wrap}
+  .portal-flows .flow-sort > div select {flex:1 1 0}
+  .guest-settings .portal-flows > .portal-editor {padding:15px}
+  .portal-flows .flow-options {width:100%}
+  .portal-flows .flow-options button {padding:6px 7px; flex:1 1 auto; min-height:38px}
+  .portal-flows .flow-choice {display:block}
+  .portal-flows .flow-choice small {margin-bottom:7px}
+  .portal-flows .flow-fields :is(th,td) {padding-inline:7px}
+  .portal-flows .flow-fields thead th:last-child {width:57%}
+  .portal-flows .flow-fields select {width:100%; min-height:38px; padding-inline:4px}
+}
+
+.portal-policy-group { min-width:0; }
+.portal-policy-group > label { display:grid; align-content:start; gap:6px; }
+.portal-group-actions { display:flex; align-items:center; gap:4px 14px; flex-wrap:wrap; margin:2px 0 6px; }
+.portal-group-actions :is(button,a) { font:inherit; font-size:13px; min-height:30px; display:inline-flex; align-items:center; }
+.portal-policy-group [role=status], .portal-policy-group [role=alert] { display:block; line-height:1.5; }

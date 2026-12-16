@@ -1,0 +1,108 @@
+.enroll-workspace,.enroll-dialog {
+  color:var(--product-ink);font-family:inherit;
+}
+.enroll-page-head,.enroll-dialog-head,.enroll-dialog-footer,.enroll-dialog-footer>div,.enroll-downloads,.enroll-search-line,.enroll-record-id {
+  display:flex;align-items:center;gap:12px;
+}
+.enroll-page-head {justify-content:space-between;flex-wrap:wrap;margin:0 0 23px}
+.enroll-page-head h1 {margin:0;font-size:clamp(1.8rem,2.6vw,2.5rem);line-height:1.22;letter-spacing:-.04em}
+.enroll-page-head p,.enroll-dialog-body p {color:var(--product-muted);line-height:1.55}
+.enroll-page-head p {font-size:.98rem;margin:7px 0 0}
+.enroll-workspace .button,.enroll-dialog .button {min-height:44px}
+.enroll-queue {background:var(--product-surface);border:1px solid var(--product-line);border-radius:16px;overflow:hidden}
+.enroll-queue-tools {padding:18px clamp(14px,2vw,26px);border-bottom:1px solid var(--product-line)}
+.enroll-queue-status {display:flex;align-items:center;gap:4px;flex-wrap:wrap}
+.enroll-queue-status button,.enroll-close {padding:7px 12px;border:0;background:transparent;color:var(--product-muted);font:inherit;cursor:pointer;border-radius:8px}
+.enroll-queue-status button {min-height:44px;display:flex;align-items:center;gap:6px;font-size:.94rem}
+.enroll-queue-status button:hover,.enroll-close:hover {background:var(--product-subtle);color:var(--product-accent)}
+.enroll-queue-status button[aria-pressed=true] {background:var(--product-tint);color:var(--product-hover);font-weight:650}
+.enroll-queue-status button span {font-size:.84em;font-variant-numeric:tabular-nums}
+.enroll-search-line {margin-top:13px;flex-wrap:wrap}
+.enroll-search {display:flex;align-items:center;gap:10px;flex:1;max-width:460px;min-width:min(180px,100%);min-height:44px;color:var(--product-muted);border:1px solid var(--product-field);border-radius:8px;padding:0 12px}
+.enroll-search input {width:100%;min-width:0;min-height:42px;border:0;outline:0;background:transparent;font:inherit;color:var(--product-ink)}
+.enroll-search:focus-within {outline:2px solid var(--product-focus);outline-offset:2px}
+.enroll-search-line select {min-height:44px;border:1px solid var(--product-field);border-radius:8px;background:white;padding:6px 10px;color:inherit;font:inherit}
+.enroll-empty,.enroll-queue>.enroll-error {margin:0;padding:24px clamp(14px,2vw,26px);color:var(--product-muted)}
+.enroll-rows {list-style:none;margin:0;padding:0}
+.enroll-rows li+li {border-top:1px solid var(--product-line)}
+.enroll-request-row {width:100%;text-align:start;display:grid;grid-template-columns:minmax(0,1.5fr) minmax(0,1fr) minmax(5em,auto) 17px;align-items:center;gap:14px;
+  min-height:74px;padding:13px clamp(14px,2vw,26px);background:white;border:0;color:inherit;font:inherit;cursor:pointer}
+.enroll-request-row:hover {background:var(--product-subtle)}
+.enroll-request-row:focus-visible {outline-offset:-3px}
+.enroll-request-row>span:not(.enroll-state) {display:grid;gap:4px}
+.enroll-row-identity strong {font-size:1.03rem}
+.enroll-request-row small,.enroll-record-id>span:last-child {color:var(--product-muted);font-size:.86rem}
+.enroll-row-identity,.enroll-row-date,.enroll-record-id {min-width:0;overflow-wrap:anywhere}
+.enroll-row-date small,.enroll-record-id>span:last-child {font-family:ui-monospace,SFMono-Regular,Consolas,monospace}
+.enroll-state {display:inline-flex;align-items:center;justify-self:start;align-self:center;font-size:.86rem;line-height:1.4;font-weight:600;border-radius:6px;padding:4px 8px;color:var(--product-muted);background:var(--product-canvas);white-space:nowrap}
+.enroll-state[data-state=pending] {background:var(--product-warning-bg);color:var(--product-warning)}
+.enroll-state[data-state=issued] {background:var(--product-success-bg);color:var(--product-success)}
+.enroll-state[data-state=rejected] {background:var(--product-danger-bg);color:var(--product-danger)}
+.enroll-dialog {margin:auto;padding:0;width:min(700px,calc(100vw - 32px));max-width:100%;max-height:90dvh;border:1px solid var(--product-line);border-radius:17px;background:var(--product-surface);box-shadow:0 24px 80px #16263c35;overflow:auto}
+.enroll-dialog[open],.enroll-dialog>form {display:flex;flex-direction:column;min-height:0}
+.enroll-dialog>form {margin:0;max-height:90dvh}
+.enroll-dialog::backdrop {background:#15243f76}
+.enroll-dialog-head,.enroll-dialog-footer {flex:none;justify-content:space-between;padding:14px clamp(16px,3vw,28px)}
+.enroll-dialog-head {border-bottom:1px solid var(--product-line)}
+.enroll-dialog-head h2 {margin:0;font-size:clamp(1.25rem,2.5vw,1.6rem);line-height:1.35;overflow-wrap:anywhere}
+.enroll-dialog-head p {margin:0 0 3px;font-size:.85rem;color:var(--product-muted)}
+.enroll-close {display:grid;place-items:center;min-width:44px;min-height:44px;flex-shrink:0}
+.enroll-dialog-body {padding:20px clamp(16px,3vw,28px);overflow:auto;min-height:0;overscroll-behavior:contain}
+.enroll-dialog-body h3 {font-size:1.13rem;color:var(--product-ink);line-height:1.4;margin:0 0 14px}
+.enroll-dialog-body h3:focus {outline:none}
+.enroll-dialog-body p {margin:4px 0 0}
+.enroll-dialog-body section {margin:23px 0 0}
+.enroll-record-id {flex-wrap:wrap}
+.enroll-facts {display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px 20px;margin:0;padding:0}
+.enroll-facts dt,.enroll-dialog .ca-san-field small,.enroll-form label small {font-size:.87rem;line-height:1.45;color:var(--product-muted);font-weight:400}
+.enroll-facts dd {font-size:1rem;margin:4px 0 0;overflow-wrap:anywhere;line-height:1.46}
+.enroll-result,.enroll-key,.enroll-review,.enroll-decision {padding:15px;border:1px solid var(--product-line);border-radius:11px;background:var(--product-subtle)}
+.enroll-dialog-footer {border-top:1px solid var(--product-line);flex-wrap:wrap;background:var(--product-surface);gap:6px}
+.enroll-dialog-footer>div,.enroll-downloads {gap:8px;flex-wrap:wrap}
+.enroll-dialog a,.enroll-dialog .ca-link,.enroll-workspace .ca-link {color:var(--product-accent);font-weight:550}
+.enroll-downloads a {display:inline-flex;align-items:center;gap:5px;min-height:44px}
+.enroll-dialog :is(button,a,input,select,textarea):focus-visible,.enroll-workspace :is(button,a,select):focus-visible {outline:2px solid var(--product-focus);outline-offset:2px}
+.enroll-progress {margin:0;display:flex;gap:10px 20px;align-items:center;flex-wrap:wrap;padding:12px clamp(16px,3vw,28px);list-style:none;border-bottom:1px solid var(--product-line);background:var(--product-subtle);flex:none}
+.enroll-progress li {color:var(--product-muted);display:flex;align-items:center;gap:5px;font-size:.9rem;line-height:1.4}
+.enroll-progress li span {width:22px;height:22px;display:grid;place-items:center;flex:none;border:1px solid var(--product-field);border-radius:50%;font-weight:600}
+.enroll-progress li[aria-current=step] {color:var(--product-hover);font-weight:650}
+.enroll-progress li[aria-current=step] span {background:var(--product-accent);color:white;border-color:transparent}
+.enroll-progress li[data-done] span {background:var(--product-success-bg);color:var(--product-success);border-color:transparent}
+.enroll-form {display:grid;align-content:start;gap:15px}
+.enroll-form h3 {margin:0}
+.enroll-form label,.enroll-decision label {display:grid;gap:6px;align-content:start;font-size:1rem;font-weight:550}
+.enroll-form :is(input,select,textarea),.enroll-decision textarea {max-width:100%;min-width:0;width:100%;min-height:44px;padding:8px 10px;border:1px solid var(--product-field);border-radius:8px;background:var(--product-surface);color:var(--product-ink);font:inherit;font-size:1rem;font-weight:400}
+.enroll-form textarea,.enroll-decision textarea {resize:vertical}
+.enroll-form .ca-san-field {min-width:0;max-width:100%;padding:0;margin:0;border:0}
+.enroll-form .ca-san-field legend {padding:0;margin:0 0 6px;font-size:1rem;font-weight:550}
+.enroll-form .ca-san-entry {display:flex;align-items:center;gap:9px}
+.enroll-form .ca-san-entry button {flex-shrink:0}
+.enroll-form .ca-san-values {list-style:none;padding:0;display:flex;gap:7px;flex-wrap:wrap}
+.enroll-form .ca-san-values li {display:inline-flex;align-items:center;gap:8px;padding:0 9px;background:var(--product-tint);border-radius:7px;min-width:0;overflow-wrap:anywhere}
+.enroll-form .ca-san-values button {min-height:40px}
+.enroll-form .ca-san-field small[role=alert],.enroll-dialog .enroll-error,.enroll-queue .enroll-error {color:var(--product-danger)}
+.enroll-dialog .enroll-error {background:var(--product-danger-bg);border-radius:8px;padding:10px 12px;line-height:1.5}
+.enroll-form .enroll-context {margin:0;font-size:.92rem;color:var(--product-muted);line-height:1.5;overflow-wrap:anywhere}
+.enroll-key {display:grid;justify-items:start;gap:9px}
+.enroll-key p,.enroll-key small {margin:0;color:var(--product-muted);line-height:1.5}
+@media(max-width:640px) {
+  .enroll-request-row {grid-template-columns:minmax(0,1fr) auto 15px;gap:8px}
+  .enroll-row-date {grid-column:1/-1;grid-row:2}
+  .enroll-request-row .enroll-row-date {display:block;font-size:.86rem;color:var(--product-muted)}
+  .enroll-row-date small {display:none}
+  .enroll-dialog {width:calc(100vw - 12px);max-height:96dvh;border-radius:13px}
+  .enroll-dialog>form {max-height:96dvh}
+  .enroll-dialog-head,.enroll-dialog-footer {padding-block:9px}
+  .enroll-dialog-body {padding-block:15px}
+  .enroll-queue-status {gap:1px}
+  .enroll-queue-status button {padding:5px 8px}
+  .enroll-dialog-footer>div {justify-content:flex-end}
+  .enroll-progress {gap:7px 9px;padding:9px 12px}
+  .enroll-progress li {font-size:.81rem}
+  .enroll-progress li span {width:20px;height:20px}
+}
+@media(max-width:420px) {
+  .enroll-facts {grid-template-columns:minmax(0,1fr);gap:10px}
+  .enroll-dialog-footer>div {flex:1;gap:5px}
+  .enroll-dialog-footer>div .button {padding-inline:10px}
+}

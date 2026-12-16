@@ -1,0 +1,14 @@
+<!doctype html><html lang="zh-CN"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>{{if .Detail}}我的登录信息{{else}}员工服务台{{end}} · Halocta</title><link rel="stylesheet" href="/desk/style.css">
+</head><body>
+<header><div class="bar"><a class="brand" href="/desk/">员工服务台</a><form method="post" action="/desk/logout"><button>退出当前应用</button></form></div></header>
+<main>
+{{if .Detail}}
+<a class="back" href="/desk/">← 返回服务台</a><h1>我的登录信息</h1><p>查看门户提供给员工服务台的身份信息。</p>
+<section><h2>当前身份</h2><dl><dt>员工账号</dt><dd>{{.User}}</dd><dt>认证方式</dt><dd>{{.Methods}}</dd><dt>门户验证时间</dt><dd>{{.Time}}</dd></dl></section>
+<details><summary>身份提供方与用户标识</summary><dl><dt>身份提供方</dt><dd>{{.Issuer}}</dd><dt>用户标识</dt><dd>{{.Subject}}</dd></dl></details>
+{{else}}
+<h1>欢迎，{{.User}}</h1><p>你已使用工作账号登录员工服务台。</p>
+<a class="destination" href="/desk/account"><span><strong>我的登录信息</strong><small>查看本次登录的账号、认证方式和时间</small></span><span aria-hidden="true">→</span></a>
+{{end}}</main></body></html>

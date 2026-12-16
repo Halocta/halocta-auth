@@ -1,0 +1,17 @@
+{
+  "name": "Halocta Portal",
+  "short_name": "Halocta Portal",
+  "description": "企业门户与统一认证中心",
+  "theme_color": "#f2f5f9",
+  "background_color": "#f2f5f9",
+  "lang": "zh-CN",
+  "start_url": "/employee/",
+  "scope": "/employee/",
+  "icons": [
+    {
+      "src": "halocta.svg",
+      "sizes": "any",
+      "type": "image/svg+xml"
+    }
+  ]
+}

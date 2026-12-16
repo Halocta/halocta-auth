@@ -1,0 +1,22 @@
+# The TACACS+ service on its own, for a site that runs the node agent
+# WITHOUT -supervise (drop it from ExecStart in halocta-node.service): the
+# two are then restarted independently of each other, so the agent's fate
+# never interrupts authentication (docs/design-distributed.md, section 17).
+#
+#   install -m 644 halocta-node.service halocta-tacacs.service /etc/systemd/system/
+#   systemctl enable --now halocta-node halocta-tacacs
+[Unit]
+Description=Halocta Auth site node: TACACS+
+After=network-online.target halocta-node.service
+
+[Service]
+ExecStart=/opt/halocta/tacacsd -config-url http://127.0.0.1:8482/v1/local/config -spool-dir /var/lib/halocta/spool
+StateDirectory=halocta
+# It starts from the snapshot on disk, and waits for the first one.
+Restart=always
+RestartSec=2
+# It flushes the events it still holds before it goes.
+TimeoutStopSec=30
+
+[Install]
+WantedBy=multi-user.target

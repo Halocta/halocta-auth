@@ -1,0 +1,25 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE plist PUBLIC "-//Apple//DTD PLIST 1.0//EN" "http://www.apple.com/DTDs/PropertyList-1.0.dtd">
+<plist version="1.0"><dict>
+<key>PayloadType</key><string>Configuration</string><key>PayloadVersion</key><integer>1</integer>
+<key>PayloadIdentifier</key><string>net.halocta.employee.wifi</string><key>PayloadUUID</key><string>{{.PayloadID}}</string>
+<key>PayloadDisplayName</key><string>{{esc .SSID}} · 无线接入</string><key>PayloadOrganization</key><string>Halocta Portal</string>
+<key>PayloadContent</key><array>
+<dict><key>PayloadType</key><string>com.apple.security.root</string><key>PayloadVersion</key><integer>1</integer>
+<key>PayloadIdentifier</key><string>net.halocta.employee.anchor</string><key>PayloadUUID</key><string>{{.AnchorID}}</string>
+<key>PayloadDisplayName</key><string>无线认证 CA</string><key>PayloadContent</key><data>{{.Anchor}}</data></dict>
+<dict><key>PayloadType</key><string>com.apple.security.scep</string><key>PayloadVersion</key><integer>1</integer>
+<key>PayloadIdentifier</key><string>net.halocta.employee.identity</string><key>PayloadUUID</key><string>{{.IdentityID}}</string>
+<key>PayloadDisplayName</key><string>员工设备证书</string>
+<key>PayloadContent</key><dict><key>URL</key><string>{{esc .URL}}</string>
+<key>Subject</key><array><array><array><string>CN</string><string>{{esc .User}}</string></array></array></array>
+<key>Challenge</key><string>{{.Ticket}}</string><key>Key Type</key><string>RSA</string>
+<key>Keysize</key><integer>2048</integer><key>Key Usage</key><integer>5</integer><key>KeyIsExtractable</key><false/></dict></dict>
+<dict><key>PayloadType</key><string>com.apple.wifi.managed</string><key>PayloadVersion</key><integer>1</integer>
+<key>PayloadIdentifier</key><string>net.halocta.employee.network</string><key>PayloadUUID</key><string>{{.WifiID}}</string>
+<key>PayloadDisplayName</key><string>{{esc .SSID}}</string><key>SSID_STR</key><string>{{esc .SSID}}</string>
+<key>EncryptionType</key><string>WPA2</string><key>AutoJoin</key><true/><key>PayloadCertificateUUID</key><string>{{.IdentityID}}</string>
+<key>EAPClientConfiguration</key><dict><key>AcceptEAPTypes</key><array><integer>13</integer></array><key>UserName</key><string>{{esc .User}}</string>
+<key>TLSTrustedServerNames</key><array><string>{{esc .Server}}</string></array>
+<key>PayloadCertificateAnchorUUID</key><array><string>{{.AnchorID}}</string></array></dict></dict>
+</array></dict></plist>

@@ -1,10 +1,12 @@
 # 在本机安装 Halocta Auth
 
+本页以[源码构建](BUILD.md)生成的候选归档为例。请按构建记录核对实际文件名和摘要，旧包可能使用不同的目录结构。
+
 [English](START.en.md) · [首页](README.md) · [下一步，验证 TACACS+ 规则](TACACS.md)
 
 **全新安装检查**　使用独立主机和新建数据卷。旧卷、已有数据库或恢复的备份可能保留先前的数据。若发现不认识的用户或规则，停止接入，核实部署目录、数据服务和卷来源。不要直接删除数据卷。[查看预期初始状态](TESTED.md)。
 
-适用于 v0.1.0 完整离线包的全新安装。先在独立 Linux x86-64 测试主机上验证管理台。以下方式仅监听本机，浏览器需在部署主机上运行。请使用空目录，不要覆盖已有部署。
+适用于 v0.1.0-rc.1 完整离线包的全新安装。先在独立 Linux x86-64 测试主机上验证管理台。以下方式仅监听本机，浏览器需在部署主机上运行。请使用空目录，不要覆盖已有部署。
 
 准备 Docker Engine、Compose v2、Bash、Python 3.11 或更新版本、awk、OpenSSL、curl、GNU tar、sha256sum 和 flock。安装账号需要操作 Docker 的权限。先执行 `docker compose version`。
 
@@ -12,11 +14,11 @@
 2. 在空目录中执行以下命令。示例使用空闲的本机端口 8443 和 9443。若已占用，请改用其他空闲端口并同步修改访问地址。
 
 ```sh
-sha256sum -c halocta-0.1.0-linux-amd64.tar.sha256 &&
-tar -tf halocta-0.1.0-linux-amd64.tar | awk -F/ 'NR==1 {root=$1} $1!=root {bad=1} END {exit bad || root!="halocta-management"}' &&
-tar --same-permissions -xf halocta-0.1.0-linux-amd64.tar &&
+sha256sum -c halocta-0.1.0-rc.1-linux-amd64.tar.sha256 &&
+tar -tf halocta-0.1.0-rc.1-linux-amd64.tar | awk -F/ 'NR==1 {root=$1} $1!=root {bad=1} END {exit bad || root!="halocta-management"}' &&
+tar --same-permissions -xf halocta-0.1.0-rc.1-linux-amd64.tar &&
 cd halocta-management &&
-HALOCTA_HOST_SERVICES=manual WEB_PORT=8443 SSO_PORT=9443 bash install.sh
+HALOCTA_HOST_SERVICES=manual WEB_BIND=127.0.0.1 SSO_BIND=127.0.0.1 WEB_PORT=8443 SSO_PORT=9443 bash install.sh
 ```
 
 3. 打开安装器提示的 HTTPS 地址，示例为 `https://localhost:8443/`。使用本次安装的 `tls/ca.crt` 核验信任链。仅在部署主机私下读取 `setup.token` 并粘贴到向导。不要放到链接、命令参数或截图里。

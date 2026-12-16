@@ -1,0 +1,35 @@
+/* Shared by the employee portal and authentication console. */
+:root {
+  --product-canvas: #f2f5f9;
+  --product-surface: #fff;
+  --product-subtle: #f7f9fc;
+  --product-line: #d5deea;
+  --product-field: #7d8ca1;
+  --product-ink: #16263c;
+  --product-muted: #4e6077;
+  --product-accent: #1958b5;
+  --product-hover: #12468f;
+  --product-tint: #e6efff;
+  --product-focus: #2368c7;
+  --product-success: #146147;
+  --product-success-bg: #e5f4ed;
+  --product-warning: #754400;
+  --product-warning-bg: #fff1d7;
+  --product-danger: #a52b37;
+  --product-danger-bg: #fbe9ec;
+  --halo-navy: #19396b;
+  --halo-blue: #5277df;
+  --halo-action: #365ac1;
+  --halo-action-hover: #294799;
+  --halo-focus: #416bd8;
+  --halo-ink: #162946;
+  --halo-muted: #52647e;
+  --halo-field: #8292aa;
+  --halo-line: #d6dfed;
+  --halo-line-soft: #e6ebf4;
+  --halo-canvas: #f2f5fb;
+  --halo-wash: #eaf0fe;
+  --halo-surface-soft: #f7f9fd;
+  --halo-on-dark: #dce7ff;
+  --halo-font: "DM Sans", "PingFang SC", "Microsoft YaHei", system-ui, sans-serif;
+}

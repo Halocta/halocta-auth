@@ -1,0 +1,12 @@
+.forward-dialog {color:var(--text,#192740);background:var(--panel,#fff);width:min(640px,94vw);max-height:85vh;overflow:auto;border:1px solid #cbd2df;border-radius:12px;padding:24px;box-shadow:0 16px 56px #18233730}
+.forward-dialog::backdrop {background:#18233766}
+.forward-dialog header,.forward-dialog footer,.forward-toolbar {display:flex;align-items:center;justify-content:space-between;gap:12px}
+.forward-dialog header {border-bottom:1px solid #dce1ea;padding-bottom:14px;margin-bottom:16px}
+.forward-dialog h2,.forward-dialog h3 {margin:3px 0 10px}
+.forward-dialog p,.forward-dialog small,.forward-health {font-size:13px;line-height:1.6}
+.forward-dialog article {margin-top:12px;border:1px solid #d6dce6;padding:14px;border-radius:8px}
+.forward-dialog footer {justify-content:flex-end;margin-top:14px}
+.forward-fields {display:grid;grid-template-columns:1fr 1fr;gap:14px}
+.forward-fields label {display:grid;gap:6px;font-weight:500}
+.forward-fields input:where(:not([type=checkbox],[type=radio])),.forward-fields select {width:100%;min-width:0;padding:8px;border:1px solid #bfc7d6;border-radius:5px}
+@media(max-width:540px){.forward-fields{grid-template-columns:1fr}}

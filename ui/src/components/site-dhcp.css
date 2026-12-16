@@ -1,0 +1,210 @@
+.dhcp-page {--dhcp-ink:#172c45;--dhcp-muted:#50657a;--dhcp-line:#d9e2e9;display:grid;gap:1.2rem;color:var(--dhcp-ink);min-width:0}
+.dhcp-page h2,.dhcp-page h3,.dhcp-page h4,.dhcp-page p {margin:0}
+.dhcp-scope,.dhcp-card {border:1px solid var(--dhcp-line);border-radius:16px;background:#fff}
+.dhcp-scope {display:flex;align-items:center;justify-content:space-between;gap:2rem;padding:1.5rem 1.75rem;background:linear-gradient(110deg,#edf5fa,#f7fafc 65%,#fff)}
+.dhcp-scope h2 {font-size:1.35rem}
+.dhcp-scope p,.dhcp-empty p,.dhcp-card header span {color:var(--dhcp-muted);line-height:1.65}
+.dhcp-scope label,.dhcp-filters label,.dhcp-fields label {display:grid;align-content:start;gap:.4rem;font-weight:600}
+.dhcp-scope select,.dhcp-filters input,.dhcp-filters select,.dhcp-fields input,.dhcp-fields select,.dhcp-deployment-node input,.dhcp-deployment-node select {font:inherit;color:inherit;min-width:0;padding:.55rem .7rem;min-height:2.65rem;border-radius:8px;border:1px solid #aab9c6;background:#fff}
+.dhcp-scope select {min-width:12rem}
+.dhcp-tabs,.dhcp-card header,.dhcp-paging,.dhcp-actions {display:flex;align-items:center;justify-content:space-between;gap:.75rem;flex-wrap:wrap}
+.dhcp-tabs>div {display:inline-flex;gap:4px;background:#e6edf3;padding:4px;border-radius:11px}
+.dhcp-tabs button[aria-pressed] {font:inherit;font-weight:600;border:0;background:transparent;color:#435970;border-radius:8px;padding:.55rem .95rem;cursor:pointer}
+.dhcp-tabs button[aria-pressed=true] {background:white;color:#163a61;box-shadow:0 1px 4px #263e5724}
+.dhcp-card {min-width:0;padding:1.3rem 1.55rem}.dhcp-card h3 {font-size:1.18rem}
+.dhcp-filters {display:flex;gap:.8rem;align-items:flex-end;flex-wrap:wrap;margin:1.25rem 0}.dhcp-filters label:first-child {flex:1 1 15rem}.dhcp-filters label+label {flex:0 1 15rem}
+.dhcp-empty {padding:2.6rem 1rem;text-align:center;max-width:47rem;margin:auto}.dhcp-empty h4 {margin-bottom:.5rem;font-size:1.08rem}
+.dhcp-page small,.dhcp-fields small {display:block;color:var(--dhcp-muted,#50657a);font-weight:400;line-height:1.5}
+.dhcp-table {overflow-x:auto}.dhcp-table table {width:100%;border-collapse:collapse;text-align:left}.dhcp-table th,.dhcp-table td {padding:.8rem .5rem;border-bottom:1px solid var(--dhcp-line);vertical-align:top}.dhcp-table th {font-size:.9rem;color:var(--dhcp-muted)}
+.dhcp-page .link-button {font:inherit}.dhcp-paging {margin-top:1rem;justify-content:flex-end}
+.dhcp-platform-icon {font-size:1.3em;vertical-align:-.16em}
+.dhcp-platform-apple {color:inherit}
+.dhcp-platform-android {color:#187447}
+.dhcp-list {margin:1rem 0 0;padding:0;list-style:none}.dhcp-list li {display:grid;grid-template-columns:minmax(10rem,1fr) minmax(10rem,1.5fr) auto;align-items:center;gap:1rem;padding:1rem 0;border-top:1px solid var(--dhcp-line);overflow-wrap:anywhere}
+.dhcp-notice,.dhcp-error {padding:.75rem 1rem;border-radius:8px;overflow-wrap:anywhere}.dhcp-notice {background:#edf6f2;color:#23503d}.dhcp-error {background:#fff0ee;color:#8a312b}
+.dhcp-editor .dhcp-save-error {margin:0;border-radius:0;padding:.65rem 1.35rem}
+.dhcp-service-editor .modal-footer > .dhcp-pool-summary {margin-inline-end:auto;text-align:start;min-width:0;flex-shrink:1;font-size:.83rem;font-variant-numeric:tabular-nums;overflow-wrap:anywhere}
+.dhcp-pool-summary small {display:block;color:#50657a;max-width:22rem;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+@media (max-width:680px) {
+  .dhcp-service-editor .modal-footer:has(.dhcp-pool-summary) {flex-wrap:wrap}
+  .dhcp-pool-summary {flex:1 0 100%;font-size:.78rem}
+  .dhcp-pool-summary small {display:none}
+}
+.dhcp-editor .field-error {color:var(--red,#a33831)}
+.dhcp-editor fieldset {border:0;margin:0 0 1rem;padding:0;min-inline-size:0}.dhcp-editor legend {font-size:1.05rem;font-weight:650;margin-bottom:.6rem}.dhcp-fields {display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:.85rem 1rem}.dhcp-editor fieldset p {font-size:.93rem;line-height:1.6;color:#50657a}
+dialog.sso-wide:has(.dhcp-service-editor) {width:min(776px,calc(100vw - 32px))}
+.dhcp-service-editor .modal-body {overscroll-behavior:contain}
+.dhcp-service-editor .dhcp-fields label,.dhcp-deployment-node label {margin:0}
+.dhcp-deployment-options,.dhcp-deployment-nodes.has-standby {display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:.65rem}
+.dhcp-deployment-option {display:grid;grid-template-columns:auto minmax(0,1fr) auto;align-items:center;gap:.65rem;margin:0;padding:.7rem .8rem;min-height:4.3rem;border:1px solid #c5d4df;border-radius:9px;background:#fff;cursor:pointer}
+.dhcp-deployment-option:has(input:checked) {border-color:#3b7598;background:#edf5fa;box-shadow:inset 0 0 0 1px #3b7598}
+.dhcp-deployment-option:has(input:focus-visible) {outline:2px solid #285b7c;outline-offset:2px}
+.dhcp-deployment-option>.icon {color:#356480}
+.dhcp-deployment-option strong,.dhcp-deployment-option small {display:block}
+.dhcp-deployment-option strong {font-size:.92rem;color:#172c45}
+.dhcp-deployment-option small {margin-top:.12rem;font-size:.78rem;color:#50657a}
+.dhcp-deployment-option input[type=radio] {margin:0;width:1rem;height:1rem;min-height:0;accent-color:#286489}
+.dhcp-deployment-nodes {margin-top:.65rem}
+.dhcp-deployment-node {display:grid;grid-template-columns:repeat(2,minmax(0,1fr));align-items:start;gap:.52rem .85rem;padding:.72rem .8rem;border:1px solid #d9e2e9;border-radius:9px;background:#f7fafc}
+.has-standby>.dhcp-deployment-node {grid-template-columns:minmax(0,1fr);grid-template-rows:auto 1fr auto}
+.dhcp-deployment-node>label,.dhcp-node-field {display:grid;align-content:start;gap:.32rem;min-width:0;font-weight:600;margin:0}
+.dhcp-node-field select {width:100%}
+.dhcp-deployment-node :is(input,select) {min-width:0;width:100%;margin:0;min-height:2.45rem}
+.dhcp-deployment-node .dhcp-interface-field {gap:.32rem}
+.dhcp-deployment .dhcp-deployment-help {margin:.42rem 0 0;font-size:.81rem}
+.dhcp-service-editor .modal-body>fieldset+fieldset {border-top:1px solid #e0e7ec;padding-top:.6rem}
+.dhcp-service-editor .modal-body>fieldset+fieldset>legend {padding-inline-end:.55rem;margin-bottom:0}
+.dhcp-service-editor fieldset>.dhcp-fields+p {margin:.5rem 0 0}
+.dhcp-service-editor .dhcp-fields {gap:.55rem 1rem}
+.dhcp-service-editor .dhcp-fields small {font-size:.78rem}
+.dhcp-service-editor .dhcp-handoff {background:#fff6e2;border-inline-start:3px solid #b8721d;border-radius:4px;padding:.5rem .7rem;color:#70430e;font-size:.84rem}
+.dhcp-service-editor :is(input,select):disabled,.dhcp-service-editor input[readonly] {opacity:1;color:#485b70;background:#f1f4f7}
+.dhcp-deployment:disabled .dhcp-deployment-option {cursor:default}
+.dhcp-deployment:disabled .dhcp-deployment-option:not(:has(input:checked)) {display:none}
+.dhcp-deployment:disabled .dhcp-deployment-options {display:block}
+.dhcp-deployment:disabled .dhcp-deployment-option:has(input:checked) {min-height:0;padding:.35rem 0;border:0;box-shadow:none;background:transparent}
+.dhcp-deployment:disabled .dhcp-deployment-option span {display:flex;flex-wrap:wrap;align-items:center;gap:.15rem .65rem}
+.dhcp-scope-detail a,.dhcp-list a,.dhcp-deployment-help a {color:#1b56a2;text-decoration:underline;text-underline-offset:.18em;text-decoration-color:#9cb1c8}
+.dhcp-scope-detail a:hover,.dhcp-list a:hover,.dhcp-deployment-help a:hover {text-decoration-color:currentColor}
+.dhcp-details {margin:0;display:grid;gap:.4rem}.dhcp-details div {display:grid;grid-template-columns:8rem 1fr;gap:.6rem}.dhcp-details dt {color:#50657a}.dhcp-details dd {margin:0;overflow-wrap:anywhere}
+.dhcp-editor .dhcp-options {min-inline-size:0}
+.dhcp-interface-field {display:grid;align-content:start;gap:.4rem;min-width:0}
+.dhcp-interface-field select {width:100%;text-overflow:ellipsis}
+.dhcp-interface-field small {display:block;color:var(--dhcp-muted,#50657a);line-height:1.45}
+.dhcp-interface-field .link-button {padding:.15rem 0;text-align:start}
+.dhcp-interface-field .dhcp-interface-error {color:#922c25}
+.dhcp-option-row {min-width:0;padding:1rem;margin-bottom:.75rem;background:#f6f8fa;border:1px solid #d9e2e9;border-radius:10px}
+.dhcp-option-heading {display:flex;align-items:center;justify-content:space-between;gap:.75rem;margin-bottom:.65rem}
+.dhcp-option-heading strong {display:flex;align-items:baseline;flex-wrap:wrap;gap:.45rem;line-height:1.4}
+.dhcp-code {font-variant-numeric:tabular-nums;color:#485f76;font-size:.88em}
+.dhcp-option-heading button {flex-shrink:0;min-height:2rem}
+.dhcp-option-field {display:grid;gap:.4rem;align-content:start;min-width:0}
+.dhcp-option-value {grid-column:1/-1}
+.dhcp-option-row input[aria-invalid=true] {border-color:#a33831}
+.dhcp-option-row .dhcp-option-error {color:#922c25}
+.dhcp-option-add {grid-template-columns:minmax(0,1fr) auto;align-items:end}
+.dhcp-option-add button {min-height:2.65rem}
+.dhcp-session-link {margin-bottom:1rem;border-top:1px solid #d9e2e9}
+.dhcp-session-link summary {padding-block:.65rem;cursor:pointer;font-weight:600}
+.dhcp-lease-caption {display:flex;align-items:baseline;justify-content:space-between;flex-wrap:wrap;gap:.4rem;margin-bottom:.7rem}
+@media(max-width:440px) {.dhcp-option-add {grid-template-columns:minmax(0,1fr)}.dhcp-option-add button {justify-self:start}}
+@media(max-width:680px) {.dhcp-scope {align-items:stretch;flex-direction:column;padding:1rem;gap:.7rem}.dhcp-card {padding:1rem}.dhcp-card header {align-items:flex-start}.dhcp-list li,.dhcp-fields {grid-template-columns:1fr}.dhcp-actions {justify-content:flex-start}.dhcp-table table{min-width:35rem}.dhcp-scope select {min-width:0}.dhcp-tabs {gap:.25rem}.dhcp-tabs button[aria-pressed] {padding:.5rem .6rem}.dhcp-details div {grid-template-columns:6rem 1fr}}
+@media(max-width:560px) {
+  dialog.sso-wide:has(.dhcp-service-editor) {width:calc(100vw - 16px)}
+  .dhcp-service-editor .modal-body {padding:.9rem}
+  .dhcp-deployment-options,.dhcp-deployment-nodes.has-standby,.dhcp-deployment-node {grid-template-columns:minmax(0,1fr)}
+  .dhcp-deployment-option {min-height:3.35rem;padding:.45rem .65rem}
+}
+.dhcp-scope-search {display:flex;align-items:end;flex-wrap:wrap;gap:.45rem 1rem;margin-top:1rem}
+.dhcp-scope-search label {display:grid;gap:.35rem;flex:0 1 26rem;min-width:0;font-weight:600}
+.dhcp-scope-search input {width:100%;min-height:2.65rem;padding:.5rem .7rem;border:1px solid #aab9c6;border-radius:8px;color:inherit;background:#fff;font:inherit}
+.dhcp-scope-search>span {padding-block:.45rem;color:var(--dhcp-muted)}
+.dhcp-scope-search .dhcp-paging {margin:0 0 0 auto}
+.dhcp-utilization meter {appearance:none;width:clamp(2rem,5vw,5rem);height:.4rem;border:0;border-radius:1rem;background:#d4dfe8;overflow:hidden}
+.dhcp-utilization meter::-webkit-meter-bar {height:100%;border:0;border-radius:inherit;background:#d4dfe8}
+.dhcp-utilization meter::-webkit-meter-optimum-value {border-radius:inherit;background:#47738d}
+.dhcp-utilization meter::-moz-meter-bar {border-radius:inherit;background:#47738d}
+.dhcp-service-page {gap:.65rem}
+.dhcp-service-page .dhcp-scope {flex-direction:row;align-items:center;flex-wrap:wrap;gap:.5rem 1rem;padding:.15rem .1rem;border:0;border-radius:0;background:transparent}
+.dhcp-service-page .dhcp-scope>div,.dhcp-service-page .dhcp-scope label {display:flex;align-items:center;flex-wrap:wrap;gap:.3rem .85rem}
+.dhcp-service-page .dhcp-scope h2 {font-size:1.12rem}
+.dhcp-service-page .dhcp-scope select {min-width:7rem;min-height:2.15rem;padding-block:.2rem}
+.dhcp-scope-inventory {container:dhcp-inventory / inline-size;padding:.85rem 1rem;border-radius:12px}
+.dhcp-scope-inventory .dhcp-actions {gap:.4rem}
+.dhcp-scope-inventory>header .button {min-height:2.1rem;padding:.32rem .65rem}
+.dhcp-scope-inventory .dhcp-scope-search {margin-top:.6rem;align-items:center;gap:.3rem .75rem}
+.dhcp-scope-inventory .dhcp-scope-search label {display:block;position:relative;flex:1 1 13rem;max-width:19rem}
+.dhcp-scope-inventory .dhcp-scope-search label input {min-height:2.15rem;padding-block:.24rem}
+.dhcp-scope-search>span,.dhcp-scope-search .dhcp-paging {font-variant-numeric:tabular-nums;font-size:.85rem}
+.dhcp-scope-directory {--scope-columns:minmax(7.6rem,1.13fr) minmax(7.65rem,1.38fr) minmax(17rem,1.75fr);--metric-columns:minmax(2.1rem,.58fr) minmax(7.6rem,1.9fr) minmax(2.1rem,.64fr) minmax(3rem,.85fr);margin-top:.7rem}
+.dhcp-scope-directory.can-edit {--scope-columns:minmax(7.6rem,1.13fr) minmax(7.65rem,1.38fr) minmax(17rem,1.75fr) 5rem}
+.dhcp-scope-list {margin:0;padding:0;list-style:none}
+.dhcp-scope-columns,.dhcp-scope-line {display:grid;grid-template-columns:var(--scope-columns);align-items:center;gap:.5rem;padding-inline:.35rem}
+.dhcp-scope-columns {padding-block:.45rem;background:#f3f6f8;border-top:1px solid var(--dhcp-line);border-bottom:1px solid var(--dhcp-line);font-size:.77rem;font-weight:600;color:#496079}
+.dhcp-scope-columns>span:first-child {padding-left:1.35rem}
+.dhcp-scope-columns>span:last-child:not(:first-child) {text-align:center}
+.dhcp-scope-metrics,.dhcp-metric-columns {display:grid;align-items:center;grid-template-columns:var(--metric-columns);gap:.4rem;margin:0;min-width:0}
+.dhcp-scope-list li {border-bottom:1px solid var(--dhcp-line);min-width:0}
+.dhcp-scope-list li:last-child {border-bottom:0}
+.dhcp-scope-entry {min-width:0}
+.dhcp-scope-line {box-sizing:border-box;min-height:56px;padding-block:.34rem;font-variant-numeric:tabular-nums}
+.dhcp-scope-line:focus-within,.dhcp-scope-line:hover {background:#f8fafb}
+.dhcp-open-scope,.dhcp-client-sample {background:none;border:0;border-radius:4px;padding:0;color:inherit;cursor:pointer;text-align:left;font:inherit}
+.dhcp-open-scope {display:flex;align-items:center;gap:.3rem;min-height:2.3rem;width:100%}
+.dhcp-open-scope>.icon {flex:none;color:#4c6a82}
+.dhcp-open-scope>span {min-width:0;overflow-wrap:anywhere}
+.dhcp-open-scope strong {font-size:.94rem;font-weight:630}
+.dhcp-open-scope small {font-size:.79rem;line-height:1.3}
+.dhcp-open-scope .dhcp-scope-subtitle {display:flex;align-items:center;flex-wrap:wrap;gap:.18rem .42rem}
+.dhcp-scope-deployment {padding:.06rem .32rem;border-radius:4px;background:#eaf0f4;color:#496079;font-size:.72rem;white-space:nowrap}
+.dhcp-scope-deployment.has-standby {background:#e4f1f9;color:#22597c;font-weight:650}
+.dhcp-pool-range {font-size:.85rem;line-height:1.38}
+.dhcp-range-value>span {white-space:nowrap}
+.dhcp-mobile-sample {display:none}
+.dhcp-pool-range .dhcp-state-warning,.dhcp-pool-range .dhcp-state-paused {font-size:.75rem;line-height:1.2;font-weight:600}
+.dhcp-pool-range .dhcp-state-warning {color:#87521c}
+.dhcp-scope-metrics>div {min-width:0}
+.dhcp-scope-metrics dt,.dhcp-scope-search .dhcp-filter-name {position:absolute;inline-size:1px;block-size:1px;margin:-1px;padding:0;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
+.dhcp-scope-metrics dd {margin:0;font-size:.91rem;font-weight:620;line-height:1.3;overflow-wrap:anywhere}
+.dhcp-client-sample {display:block;max-width:100%;font-size:.76rem;line-height:1.35;color:#275d83;overflow-wrap:anywhere}
+.dhcp-client-sample span {white-space:nowrap;color:var(--dhcp-muted);font-size:.68rem}
+.dhcp-client-sample:hover {text-decoration:underline}
+.dhcp-utilization {display:grid;gap:.2rem}
+.dhcp-utilization meter {max-width:3.1rem;width:85%;height:.25rem}
+.dhcp-scope-actions {display:flex;justify-content:center;align-items:center}
+.dhcp-scope-actions .link-button {display:inline-grid;place-items:center;min-height:2rem;min-width:2rem;padding:0;color:#4d657c;background:transparent;border:0;border-radius:6px}
+.dhcp-scope-actions .link-button:first-child {padding:0 .4rem;color:#245a81;font-size:.82rem;font-weight:650;white-space:nowrap}
+.dhcp-scope-actions .link-button:hover {background:#e6eef4;color:#204f76}
+.dhcp-scope-actions .link-button:last-child:hover {background:#fae9e6;color:#8e3327}
+.dhcp-scope-detail {padding:.75rem 1rem 1rem;background:#f4f7fa;border-left:2px solid #87a1b6;min-width:0}
+.dhcp-scope-detail p {font-size:.89rem;line-height:1.45}
+.dhcp-serving-nodes {display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,15rem),1fr));gap:.55rem;margin-bottom:.65rem}
+.dhcp-serving-node {min-width:0;padding:.55rem .65rem;display:grid;gap:.17rem;align-content:start;border:1px solid #d7e2eb;border-radius:7px;background:#fff;overflow-wrap:anywhere}
+.dhcp-serving-node-top {display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:.15rem .55rem;color:#465f76;font-size:.77rem;font-weight:600}
+.dhcp-serving-node .dhcp-runtime {display:inline-flex;align-items:center;gap:.28rem;font-size:.75rem;font-weight:650}
+.dhcp-runtime::before {content:"";width:.38rem;height:.38rem;border-radius:50%;background:currentColor}
+.dhcp-runtime[data-tone=healthy] {color:#17704f}
+.dhcp-runtime[data-tone=warning] {color:#90521a}
+.dhcp-serving-node>strong {font-size:.92rem}
+.dhcp-serving-node dl {display:flex;flex-wrap:wrap;gap:.15rem .8rem;margin:.12rem 0 0;font-size:.79rem}
+.dhcp-serving-node dl>div {display:flex;gap:.25rem;align-items:baseline;min-width:0}
+.dhcp-serving-node dt {color:var(--dhcp-muted);flex:none}
+.dhcp-serving-node dd {margin:0;font-variant-numeric:tabular-nums;min-width:0}
+.dhcp-serving-node p {font-size:.77rem;color:var(--dhcp-muted)}
+.dhcp-node-summary {display:flex;align-items:baseline;flex-wrap:wrap;gap:.3rem 1.15rem;margin:0 0 .6rem}
+.dhcp-node-summary>div {display:flex;align-items:baseline;gap:.3rem;min-width:0}
+.dhcp-node-summary dt {font-size:.76rem;color:var(--dhcp-muted);flex:none}
+.dhcp-node-summary dd {margin:0;overflow-wrap:anywhere;font-size:.84rem}
+.dhcp-scope-detail .dhcp-lease-caption {margin:.6rem 0 .2rem}
+.dhcp-scope-detail .dhcp-table th,.dhcp-scope-detail .dhcp-table td {padding:.46rem .4rem}
+@container dhcp-inventory (max-width:680px) {
+  .dhcp-scope-columns {display:none}
+  .dhcp-scope-list {border-top:1px solid var(--dhcp-line)}
+  .dhcp-scope-line {grid-template-columns:minmax(0,1fr) auto;gap:.18rem .45rem;padding:.45rem .15rem}
+  .dhcp-scope-identity {grid-column:1;grid-row:1}
+  .dhcp-open-scope {min-height:1.8rem}
+  .dhcp-open-scope>span {display:flex;flex-wrap:wrap;align-items:baseline;gap:.1rem .45rem}
+  .dhcp-scope-actions {grid-column:2;grid-row:1}
+  .dhcp-pool-range {grid-column:1/-1;grid-row:2;display:flex;align-items:baseline;flex-wrap:wrap;gap:.15rem .75rem;padding-left:1.3rem}
+  .dhcp-mobile-sample {display:inline-flex;align-items:baseline;gap:.2rem;font-size:.73rem;color:var(--dhcp-muted)}
+  .dhcp-scope-metrics .dhcp-client-sample {display:none}
+  .dhcp-pool-range>small {display:inline;margin-left:.4rem}
+  .dhcp-scope-metrics {grid-column:1/-1;grid-row:3;display:flex;flex-wrap:wrap;gap:.15rem .5rem;padding-left:1.3rem;align-items:baseline}
+  .dhcp-scope-metrics>div {display:flex;align-items:baseline;gap:.2rem}
+  .dhcp-scope-metrics dt {position:static;inline-size:auto;block-size:auto;margin:0;overflow:visible;clip-path:none;font-size:.73rem;color:var(--dhcp-muted)}
+  .dhcp-scope-metrics dd {font-size:.81rem}
+  .dhcp-scope-metrics .dhcp-utilization {display:flex;align-items:center;gap:.2rem}
+  .dhcp-utilization meter {width:1.2rem}
+  .dhcp-scope-detail {padding:.6rem}
+  .dhcp-scope-detail .dhcp-table table {min-width:26rem}
+}
+@container dhcp-inventory (max-width:310px) {
+  .dhcp-scope-metrics,.dhcp-pool-range {padding-left:0}
+  .dhcp-scope-metrics {column-gap:.3rem}
+}
+@media(max-width:680px) {
+  .dhcp-service-page .dhcp-scope h2 {font-size:1rem}
+  .dhcp-service-page .dhcp-scope label {gap:.35rem}
+  .dhcp-service-page .dhcp-scope>div {gap:.15rem .45rem}
+  .dhcp-scope-inventory {padding:.65rem .7rem}
+}

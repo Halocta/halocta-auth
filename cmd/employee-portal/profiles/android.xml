@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<EAPIdentityProviderList xmlns="urn:ietf:params:xml:ns:yang:ietf-eap-metadata">
+<EAPIdentityProvider ID="net.halocta.employee" version="1.0"><AuthenticationMethods><AuthenticationMethod>
+<EAPMethod><Type>13</Type></EAPMethod><ServerSideCredential><CA format="X.509" encoding="base64">{{.Anchor}}</CA><ServerID>{{esc .Server}}</ServerID></ServerSideCredential>
+<ClientSideCredential><OuterIdentity>{{esc .User}}</OuterIdentity><UserName>{{esc .User}}</UserName><ClientCertificate format="PKCS12" encoding="base64">{{.Bundle}}</ClientCertificate><Passphrase>{{.Password}}</Passphrase></ClientSideCredential>
+</AuthenticationMethod></AuthenticationMethods><CredentialApplicability><IEEE80211><SSID>{{esc .SSID}}</SSID></IEEE80211></CredentialApplicability>
+<ProviderInfo><DisplayName>Halocta Portal</DisplayName></ProviderInfo></EAPIdentityProvider></EAPIdentityProviderList>

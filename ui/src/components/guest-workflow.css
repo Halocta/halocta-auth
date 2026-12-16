@@ -1,0 +1,185 @@
+.guest-settings > div[hidden] {
+  display: none !important;
+}
+.guest-settings .gateway-workflow {
+  display: grid;
+  grid-template-columns: minmax(0, 1.6fr) minmax(310px, 1fr);
+  gap: 18px;
+  align-items: start;
+}
+.gateway-workflow > aside {
+  grid-area: 1/2;
+  min-width: 0;
+  overflow-wrap: anywhere;
+}
+.gateway-workflow > .gateway-main,
+.gateway-workflow > .portal-editor {
+  grid-area: 1/1;
+  margin: 0;
+  min-width: 0;
+}
+.gateway-workflow > .gateway-main > form.panel {margin:0; min-width:0}
+.gateway-workflow > .portal-editor {padding:20px 24px}
+.guest-settings .portal-editor .portal-editor-form,
+.portal-editor .portal-applications {padding:0}
+.portal-editor :is(.portal-editor-form,.portal-applications)[hidden] {display:none!important}
+.portal-editor .portal-applications > label select {width:min(100%,360px); min-width:min(225px,100%)}
+.portal-editor .portal-app-grid {
+  display:grid; grid-template-columns:repeat(auto-fit,minmax(min(295px,100%),1fr));
+  gap:18px
+}
+.guest-settings .portal-editor .portal-app-grid form {
+  display:flex; flex-direction:column; min-width:0; padding:16px; border:1px solid var(--product-line,#d8e0e7); border-radius:10px
+}
+.portal-editor .portal-app-grid fieldset {display:flex; flex-direction:column; flex:1}
+.guest-settings .portal-editor .portal-app-grid fieldset > button {align-self:start; margin-top:auto}
+.portal-editor .portal-app-ids {grid-template-columns:minmax(0,1fr); gap:0}
+.portal-editor .portal-app-title {justify-content:space-between; flex-wrap:wrap}
+.portal-editor .portal-app-grid p {font-size:13px; line-height:1.55; overflow-wrap:anywhere}
+.portal-editor .portal-app-grid input {min-width:0}
+.guest-settings .gateway-workflow .guest-connection,
+.guest-settings .gateway-package form > fieldset {
+  max-width: none;
+  min-width: 0;
+}
+.guest-settings .gateway-next {
+  padding: 18px 20px;
+  margin: 0 0 16px;
+}
+.guest-settings .gateway-next h2 {
+  margin: 0;
+}
+.guest-settings .gateway-next small,
+.guest-settings .scope-note,
+.guest-settings .gateway-pending {
+  font-size: 13px;
+  line-height: 1.65;
+  display: block;
+  padding: 10px 12px;
+  border-inline-start: 3px solid var(--blue);
+  background: var(--blue-50, #eff6ff);
+  color: var(--text);
+}
+.gateway-workflow :is(.portal-setup-guide, .guest-connection, .gateway-next) p {
+  line-height: 1.6;
+  font-size: 14px;
+}
+.gateway-workflow .guest-connection .business-form-actions {
+  margin-bottom: 0;
+}
+.guest-settings .gateway-package form {
+  padding: 0;
+}
+.guest-settings .gateway-package .op-fields label {
+  margin: 0;
+}
+.guest-settings .gateway-package form fieldset > .op-note {
+  margin-top: 2px;
+}
+.gateway-workflow .portal-setup-guide .portal-site-select {
+  display: grid;
+  gap: 4px;
+}
+.gateway-workflow .portal-site-select label {
+  margin: 0;
+}
+.gateway-workflow .portal-site-select select {
+  width: 100%;
+  min-width: 0;
+  max-width: 100%;
+}
+.gateway-workflow .guest-connection input[type="text"],
+.gateway-workflow .guest-connection input:not([type]) {
+  min-height: 37px;
+}
+@media (max-width: 1180px) {
+  .guest-settings .gateway-workflow {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  .gateway-workflow > aside {
+    grid-area: 2/1;
+  }
+}
+
+.portal-selected-gateways .link-button {
+  white-space: nowrap;
+  flex-shrink: 0;
+}
+.provider-addresses {
+  padding: 14px 0 20px;
+  border-top: 1px solid var(--border);
+  min-width: 0;
+  overflow-wrap: anywhere;
+}
+.provider-addresses h3 {
+  font-size: 16px;
+  margin: 0;
+}
+.provider-addresses p {
+  font-size: 14px;
+}
+.callback-pair {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(310px, 100%), 1fr));
+  gap: 12px;
+}
+.callback-pair + .callback-pair {
+  margin-top: 12px;
+}
+.callback-pair .code-block {
+  min-width: 0;
+  margin: 0;
+}
+.callback-pair .code-block pre {
+  overflow-wrap: anywhere;
+  white-space: pre-wrap;
+}
+
+.portal-flows .flow-summary,
+.portal-flows .flow-summary ol,
+.portal-flows .flow-group-links {
+  display:flex; flex-wrap:wrap; align-items:center; gap:6px 12px; min-width:0; overflow-wrap:anywhere
+}
+.portal-flows .flow-summary {margin:0 0 12px; font-size:14px}
+.portal-flows .flow-summary ol {margin:0; padding:0; gap:6px; list-style:none}
+.portal-flows .flow-summary li button {
+  border:0; font:inherit; cursor:pointer; text-align:start; overflow-wrap:anywhere;
+  font-size:13px; line-height:1.45; padding:4px 9px; background:var(--product-tint,#edf6f9);
+  color:var(--flow-accent); border-radius:6px
+}
+.portal-flows .flow-summary li button:hover {text-decoration:underline}
+.portal-flows .flow-summary > button {margin-inline-start:auto}
+.portal-flows .guest-requests .flow-choice > div:first-child {flex:1 1 280px; min-width:0}
+.portal-flows .guest-requests .flow-choice > .guest-toggle {margin:0; font-weight:550; font-size:14px}
+.portal-flows .guest-requests .flow-login-groups {
+  min-width:0; margin:14px 0 0; padding:0 14px 12px;
+  border:1px solid var(--flow-line); border-radius:8px
+}
+.portal-flows .flow-login-groups legend {padding-inline:6px; margin:0; font-size:14px}
+.portal-flows .flow-login-groups .flow-note {margin:5px 0 9px}
+.portal-flows .flow-login-groups .flow-note small {flex:1 1 360px}
+.portal-flows .flow-login-groups a {font-size:13px; color:var(--flow-accent); overflow-wrap:anywhere}
+.portal-flows .flow-login-groups input[type=search] {width:min(100%,320px); margin:0 0 8px}
+.portal-flows .flow-group-options {
+  display:grid; grid-template-columns:repeat(auto-fit,minmax(min(190px,100%),1fr));
+  gap:5px 12px; align-items:start; max-height:192px; overflow:auto
+}
+.portal-flows .flow-group-options label.guest-toggle {
+  margin:0; min-height:34px; font-size:14px; cursor:pointer; padding:3px 4px; border-radius:5px;
+  overflow-wrap:anywhere
+}
+.portal-flows .flow-group-options label:has(:checked) {background:var(--product-tint,#edf6f9); color:var(--flow-accent)}
+.portal-flows .flow-group-options input {flex:none}
+.portal-flows .flow-group-links {margin-top:8px}
+.portal-flows .flow-duration {margin:10px 0; min-width:0}
+.portal-flows .flow-duration label {margin:0 0 6px; font-size:14px; font-weight:550}
+.portal-flows .flow-duration > div {display:grid; gap:6px; grid-template-columns:minmax(0,1fr) minmax(4.9em,auto)}
+.portal-flows .flow-duration :is(input,select) {
+  min-width:0; width:100%; min-height:38px; margin:0; padding:7px 9px; color:inherit; font-size:14px;
+  background-color:var(--surface,#fff); border:1px solid var(--product-field,#c7d3dc); border-radius:7px
+}
+.portal-flows .flow-duration input[aria-invalid=true] {border-color:var(--product-danger)}
+.portal-flows .flow-note small {overflow-wrap:anywhere}
+@media(max-width:620px) {
+  .portal-flows .flow-group-options label.guest-toggle {min-height:40px}
+}

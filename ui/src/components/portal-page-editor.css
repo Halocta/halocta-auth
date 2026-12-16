@@ -1,0 +1,23 @@
+.guest-settings .portal-editor-heading,
+.guest-settings .portal-device-title,
+.portal-appearance-fields .appearance-logo {
+  display:flex; align-items:center; gap:10px 18px; flex-wrap:wrap;
+}
+.guest-settings .portal-editor-heading,.guest-settings .portal-device-title {margin:0 0 18px}
+.guest-settings .portal-device-title {justify-content:space-between}
+.guest-settings .portal-editor-heading h1,.guest-settings .portal-device-title h1 {margin:0;overflow-wrap:anywhere}
+.portal-editor-heading code {font-size:13px; color:var(--product-muted);overflow-wrap:anywhere}
+.portal-appearance-fields .appearance-logo :is(img,input,label){min-width:0;max-width:100%;object-fit:contain}
+.portal-appearance-fields textarea {resize:vertical;line-height:1.5}
+.portal-appearance-fields label > span {display:block;font-size:14px;font-weight:600;margin-bottom:6px}
+.portal-appearance-fields .flow-grid {display:grid;grid-template-columns:repeat(auto-fit,minmax(min(220px,100%),1fr));gap:0 20px}
+.device-page-defaults {padding:16px 22px;margin-top:18px}
+.device-page-defaults summary {font-weight:600;cursor:pointer}
+.device-page-defaults form {max-width:850px}
+.device-page-defaults :is(select,textarea){width:100%;font:inherit;min-width:0}
+.device-page-defaults input[type=color]{height:38px}
+.guest-settings .portal-flows>.portal-editor {width:100%;max-width:1080px;justify-self:center}
+.guest-settings .portal-status {display:flex;flex-wrap:wrap;align-items:center;gap:6px 16px;font-size:14px;margin:0 0 16px;padding:12px 20px}
+.portal-status span {color:var(--product-muted);overflow-wrap:anywhere}
+.portal-status a {margin-inline-start:auto}
+@media(max-width:650px){.guest-settings .portal-status a {margin-inline-start:0}}

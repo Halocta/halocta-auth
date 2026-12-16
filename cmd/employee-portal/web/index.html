@@ -1,0 +1,89 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta name="theme-color" content="#f2f5f9">
+  <title>员工门户 · Halocta Portal</title>
+  <link rel="icon" type="image/svg+xml" href="/employee/halocta.svg">
+  <link rel="manifest" href="/employee/portal.webmanifest">
+  <link rel="stylesheet" href="/employee/halocta-theme.css">
+  <link rel="stylesheet" href="/employee/portal.css">
+  <script defer src="/employee/portal.js"></script>
+</head>
+<body>
+  <a class="skip-link" href="#main">跳到主要内容</a>
+  <header class="mast"><div class="mast-inner">
+    <a class="brand" href="/employee/"><img src="/employee/halocta.svg" width="32" height="32" alt=""><span>Halocta <b>Portal</b></span></a>
+    <div class="bar-actions"><button id="open-qr" class="quiet" type="button">手机扫码</button><button id="logout" class="quiet" hidden>退出登录</button></div>
+  </div></header>
+  <main id="main" tabindex="-1">
+    <section id="entry" class="entry">
+      <div class="entry-art">
+        <div class="ssid-tag" hidden><span>Wi-Fi</span> <b class="ssid"></b></div>
+        <div class="entry-copy"><h1>员工工作台</h1><p>访问企业应用、配置无线接入，查看你的登录活动。</p></div>
+      </div>
+      <div class="entry-form">
+        <h2 id="login-title">员工登录</h2><p id="login-hint" class="sub">使用工作账号继续。</p>
+        <form id="login">
+          <div id="password-step">
+            <label id="source-label" hidden>账号目录<select id="source"></select></label>
+            <label>账号<input id="user" required autocomplete="username" autocapitalize="none" spellcheck="false" maxlength="160" placeholder="工作账号"></label>
+            <div id="password-field" class="password-field"><label for="password">密码</label><div class="input-action"><input id="password" type="password" required autocomplete="current-password" placeholder="账号密码"><button type="button" id="reveal" aria-label="显示密码" aria-pressed="false">显示</button></div></div>
+          </div>
+          <div id="code-step" hidden><label>验证器验证码<input id="otp" autocomplete="one-time-code" inputmode="numeric" pattern="[0-9]{6}" maxlength="6" placeholder="6 位数字"></label></div>
+          <p class="err" role="alert" id="login-error"></p>
+          <div class="login-actions"><button type="button" id="adfs-signin" class="primary" hidden>使用 AD FS 登录</button><button id="signin" type="submit" class="primary" disabled>登录门户</button><button type="button" class="text" id="back" hidden>返回账号登录</button><button type="button" class="text" id="retry-session" hidden>重新连接</button></div>
+        </form>
+      </div>
+    </section>
+    <div id="desk" hidden>
+      <aside class="sidebar">
+        <div class="workspace-label">个人工作台</div>
+        <nav id="desk-nav" aria-label="工作台导航" hidden>
+          <a id="apps-nav" href="#apps-card" hidden><span aria-hidden="true" class="nav-icon icon-apps"></span>应用目录</a>
+          <a id="devices-nav" href="#devices-card"><span aria-hidden="true" class="nav-icon icon-device"></span>我的设备</a>
+          <a id="events-nav" href="#events-card"><span aria-hidden="true" class="nav-icon icon-events"></span>接入记录</a>
+          <a id="identity-nav" href="#identity-card"><span aria-hidden="true" class="nav-icon icon-user"></span>账号信息</a>
+        </nav>
+        <div class="sidebar-user"><span id="avatar" aria-hidden="true"></span><div><small>当前账号</small><strong id="account"></strong></div></div>
+      </aside>
+      <div class="canvas">
+        <div id="page-head" class="page-head"><h1 id="page-title" tabindex="-1">应用目录</h1><p id="page-desc"></p></div>
+        <p class="err" role="alert" id="desk-error"></p>
+        <button class="text" type="button" id="retry-home" hidden>重新加载工作台</button>
+        <section id="apps-card" aria-labelledby="page-title" hidden>
+          <div id="app-search-box" class="list-tools" hidden><label class="search"><span aria-hidden="true" class="magnify"></span><input type="search" id="app-search" aria-label="搜索我的应用" placeholder="搜索应用名称或域名" autocomplete="off"><kbd aria-hidden="true">/</kbd></label><span id="apps-status" role="status"></span></div>
+          <div id="apps-list" class="apps-grid"></div>
+        </section>
+        <section id="devices-card" class="card" aria-labelledby="page-title" hidden>
+          <div class="card-head"><h2>设备证书</h2><button class="primary" id="enroll">添加设备</button></div>
+          <p id="welcome-info" role="status"></p>
+          <div id="device-list"></div>
+          <button class="text guide" type="button" id="guide">查看无线配置安装指引</button>
+        </section>
+        <section id="events-card" class="card" aria-labelledby="page-title" hidden>
+          <div class="card-head"><label class="filter" for="event-filter">认证结果<select id="event-filter"><option value="">全部结果</option><option value="success">成功</option><option value="denied">未通过</option><option value="revoked">已吊销</option></select></label><button id="refresh" class="quiet">刷新</button></div>
+          <p id="network-note" class="err" role="status" hidden></p><p id="event-count" class="count" role="status"></p><div id="events"></div>
+        </section>
+        <section id="identity-card" class="card" aria-labelledby="page-title" hidden>
+          <h2>登录详情</h2><dl class="identity"><dt>员工账号</dt><dd id="identity-user"></dd><dt>账号目录</dt><dd id="directory"></dd><dt>认证方式</dt><dd id="assurance"></dd></dl>
+          <div class="ssid-tag identity-network" hidden><span>无线网络</span><b class="ssid"></b></div>
+        </section>
+      </div>
+    </div>
+  </main>
+  <dialog id="setup" aria-labelledby="setup-title"><div class="dialog-head"><h2 id="setup-title">添加设备</h2><button class="x" aria-label="关闭" data-close>×</button></div>
+    <form id="download" method="post"><label>设备名称<input name="name" id="name" maxlength="60" required placeholder="例如：我的工作手机"></label>
+      <label>操作系统<select id="platform"><option value="apple">iPhone / iPad / Mac</option><option value="android">Android</option></select></label><input type="hidden" name="device" id="device-id">
+      <p id="details" class="guide-note"></p><button class="primary">下载无线配置</button></form>
+    <p id="download-note" class="sub" role="status"></p></dialog>
+  <dialog id="manage" aria-labelledby="manage-title"><div class="dialog-head"><h2 id="manage-title"></h2><button class="x" data-close aria-label="关闭">×</button></div>
+    <form id="manage-form"><label id="new-label">设备名称<input id="new-name" maxlength="60"></label><p id="manage-hint" class="sub"></p><p id="manage-error" class="err" role="alert"></p>
+      <div class="dialog-actions"><button type="button" class="quiet" data-close>取消</button><button id="save" class="primary">保存</button></div></form></dialog>
+  <dialog id="help" aria-labelledby="help-title"><div class="dialog-head"><h2 id="help-title">无线配置安装指引</h2><button class="x" data-close aria-label="关闭">×</button></div>
+    <details open><summary>iPhone、iPad 和 Mac</summary><ol><li>在本机使用 Safari 登录门户，下载无线配置。</li><li>iPhone 或 iPad 打开「设置」中的「已下载描述文件」。Mac 打开「系统设置」中的「设备管理」。</li><li>确认安装以申请证书，然后连接指定无线网络。</li></ol></details>
+    <details><summary>Android</summary><ol><li>在设备上安装 <a href="https://geteduroam.app/" target="_blank" rel="noopener noreferrer">geteduroam</a>。</li><li>用该应用打开下载的 .eap-config 文件，允许添加网络建议。</li><li>导入后请删除含个人凭据的下载文件。</li></ol></details>
+  </dialog>
+  <dialog id="qr" aria-labelledby="qr-title"><div class="dialog-head"><h2 id="qr-title">在手机上打开门户</h2><button class="x" data-close aria-label="关闭">×</button></div><img width="216" height="216" alt="员工门户二维码" src="/employee/qr.png"><p>使用手机相机扫码，再用工作账号登录。</p></dialog>
+</body></html>

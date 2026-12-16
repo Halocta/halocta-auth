@@ -1,0 +1,107 @@
+/* The classic palette and layout stay available from the appearance control. */
+.appearance-picker,.sign-in-preferences{display:inline-flex;align-items:center;gap:6px}
+.appearance-picker{position:relative;color:#515866}
+.appearance-picker select{font:inherit;font-size:12px;cursor:pointer;color:inherit;border:0;background:transparent;padding:5px 1px;max-width:90px}
+.sign-in-preferences{justify-self:end;gap:14px}
+.session-loading{min-height:100svh;display:grid;place-items:center;color:#59606c}
+.console-startup,.session-retry{width:min(390px,calc(100% - 32px));box-sizing:border-box;padding:24px;font:15px/1.6 system-ui,sans-serif}
+.console-startup{margin:12vh auto 0;color:#495567;animation:startup-delay 1.2s step-end}
+@keyframes startup-delay{from{opacity:0}to{opacity:1}}
+.session-retry h1,.console-startup strong{font-size:20px;color:var(--halo-ink,#202126);line-height:1.4}
+.session-retry img{display:block;margin-bottom:16px}
+.session-retry p,.console-startup p{margin:8px 0 20px}
+:root:is([data-appearance=studio], [data-appearance=light]){
+  --halo-font:-apple-system,BlinkMacSystemFont,"SF Pro Text","PingFang SC","Microsoft YaHei",system-ui,sans-serif;
+  --halo-ink:#202126;--halo-muted:#60636d;--halo-action:#0065c9;--halo-action-hover:#0054a9;
+  --halo-wash:#edf4ff;--halo-canvas:#f5f5f7;--halo-field:#bfc2cb;--halo-line:#d9dbe1;--halo-line-soft:#e8e9ed;--halo-surface-soft:#f7f7f9;
+  --radius-sm:8px;--radius-md:13px;--shadow-card:0 2px 5px #171a2210;--shadow-modal:0 24px 90px #191d282d;
+}
+:is([data-appearance=studio], [data-appearance=light]) body{font-family:var(--halo-font);-webkit-font-smoothing:antialiased}
+:is([data-appearance=studio], [data-appearance=light]) .sign-in-page{background:radial-gradient(ellipse at 68% 25%,#fff 0,transparent 65%),#f1f2f5}
+:is([data-appearance=studio], [data-appearance=light]) .sign-in-frame{max-width:930px;min-height:515px;grid-template-columns:.9fr 1.1fr;border-color:#dadce2;border-radius:26px;box-shadow:0 36px 88px -55px #32456055,0 2px 6px #20212909}
+:is([data-appearance=studio], [data-appearance=light]) .sign-in-brand{padding:36px;background:radial-gradient(ellipse at 64% 55%,white 4%,#eef1f7 55%,#e5e8ee);color:#242832;align-items:flex-start;gap:10px;border-right:1px solid #e0e2e7}
+:is([data-appearance=studio], [data-appearance=light]) .sign-in-brand .login-mark{width:32px;height:32px;padding:4px;background:transparent}
+:is([data-appearance=studio], [data-appearance=light]) .sign-in-brand strong{font-size:20px;letter-spacing:-.045em}
+:is([data-appearance=studio], [data-appearance=light]) .sign-in-brand p{color:#5c6271;font-size:12px;margin-top:4px}
+:is([data-appearance=studio], [data-appearance=light]) .sign-in-art{inset:30% auto auto 50%;width:52%;aspect-ratio:1;transform:translateX(-50%) perspective(800px) rotateY(-14deg) rotateX(10deg) rotate(-7deg);border-radius:26%;background:linear-gradient(140deg,#fff 3%,#fafbfd 25%,#e3e8f1 83%,#c8cfdd);box-shadow:inset 2px 2px 3px white,inset -2px -3px 4px #a7b1c766,8px 15px 0 -6px #b8c2d5,14px 31px 33px -13px #5b6d8b50}
+:is([data-appearance=studio], [data-appearance=light]) .sign-in-art::before{inset:21% 21% 23%;border-radius:0;background:linear-gradient(150deg,#607089,#38465e 44%,#7198d2);mask:url('/halocta.svg') center / contain no-repeat;box-shadow:none}
+:is([data-appearance=studio], [data-appearance=light]) .sign-in-art::after,:is([data-appearance=studio], [data-appearance=light]) .sign-in-art span{display:none}
+:is([data-appearance=studio], [data-appearance=light]) .sign-in-area{padding:clamp(26px,4.5vw,57px)}
+:is([data-appearance=studio], [data-appearance=light]) .sign-in-panel{gap:16px}
+:is([data-appearance=studio], [data-appearance=light]) .sign-in-panel h1{font-size:clamp(28px,3vw,36px);font-weight:650;color:#1c1c20;letter-spacing:-.055em;margin:14px 0 7px}
+:is([data-appearance=studio], [data-appearance=light]) .sign-in-panel input{background:#fbfbfd;border-radius:10px;font-family:var(--halo-font);border-color:#bfc2ca}
+:is([data-appearance=studio], [data-appearance=light]) .sign-in-panel .button{border-radius:100px;margin-top:9px;background:#0067ce;color:white;border-color:transparent}
+:is([data-appearance=studio], [data-appearance=light]) .brand{background:transparent;border-color:var(--border-light)}
+:is([data-appearance=studio], [data-appearance=light]) .brand strong{color:#1e2129}
+:is([data-appearance=studio], [data-appearance=light]) .brand span{color:#646773;max-width:136px;display:block;overflow:hidden;text-overflow:ellipsis}
+:is([data-appearance=studio], [data-appearance=light]) .sidebar{background:#f1f1f4;color:#353941;border-right:1px solid #d6d7dc}
+:is([data-appearance=studio], [data-appearance=light]) .sidebar .brand-mark{background:#fff;box-shadow:0 1px 3px #272d3d16}
+:is([data-appearance=studio], [data-appearance=light]) .sidebar .collapse-btn{color:#575d6b}
+:is([data-appearance=studio], [data-appearance=light]) .sidebar .nav-item{background:transparent;color:#373b46;box-shadow:none}
+:is([data-appearance=studio], [data-appearance=light]) .sidebar .nav-item.active{color:#164b92;background:#e1e9f5;font-weight:650}
+:is([data-appearance=studio], [data-appearance=light]) .sidebar .nav-item:hover{background:#e7e8ed}
+:is([data-appearance=studio], [data-appearance=light]) .sidebar .nav-section{color:#6b6c76;letter-spacing:.04em}
+:is([data-appearance=studio], [data-appearance=light]) .sidebar .nav-children{border-color:#d0d3dc}
+:is([data-appearance=studio], [data-appearance=light]) .sidebar .nav-children a{color:#4f5360}
+:is([data-appearance=studio], [data-appearance=light]) .sidebar .nav-children a:hover,:is([data-appearance=studio], [data-appearance=light]) .sidebar .nav-children a[aria-current]{background:#e3e5ea;color:#163f72;box-shadow:none}
+:is([data-appearance=studio], [data-appearance=light]) .sidebar .nav-subheading,:is([data-appearance=studio], [data-appearance=light]) .sidebar .nav-children small{color:#626875}
+:is([data-appearance=studio], [data-appearance=light]) .sidebar .system-state{background:#eeeef2;border-color:#d9dbe1;color:#333842}
+:is([data-appearance=studio], [data-appearance=light]) .sidebar .system-state :is(strong,small,span:not(.dot)){color:inherit}
+:is([data-appearance=studio], [data-appearance=light]) .topbar{background:#fffffff2;border-color:#e4e5e9;backdrop-filter:blur(16px)}
+:is([data-appearance=studio], [data-appearance=light]) :is(.button,.workspace-tabs a,.metric-card,.nav-item){transition:background-color .15s,color .15s,border-color .15s}
+:is([data-appearance=studio], [data-appearance=light]) .button.primary{background:var(--halo-action);border-color:transparent;color:white}
+:is([data-appearance=studio], [data-appearance=light]) .button.primary:hover{background:var(--halo-action-hover)}
+:is([data-appearance=studio], [data-appearance=light]) .button{border-radius:9px}
+:is([data-appearance=studio], [data-appearance=light]) .page-header h1,:is([data-appearance=studio], [data-appearance=light]) .main-content[data-page=dashboard] .page-header h1{letter-spacing:-.055em}
+:is([data-appearance=studio], [data-appearance=light]) .main-content[data-page=dashboard] .page-header{align-items:center;margin-bottom:16px}
+:is([data-appearance=studio], [data-appearance=light]) .main-content[data-page=dashboard] .metric-grid{display:grid;gap:12px;border:0;background:transparent;box-shadow:none;overflow:visible}
+:is([data-appearance=studio], [data-appearance=light]) .main-content[data-page=dashboard] .metric-card{border:1px solid #e1e2e7;border-radius:14px;background:white;color:var(--text);box-shadow:0 2px 4px #171b2605}
+:is([data-appearance=studio], [data-appearance=light]) .main-content[data-page=dashboard] .metric-card:hover{background:#f9fbff;border-color:#9babc5}
+:is([data-appearance=studio], [data-appearance=light]) .main-content[data-page=dashboard] .metric-card .metric-label{color:#575c67;font-weight:550}
+:is([data-appearance=studio], [data-appearance=light]) .main-content[data-page=dashboard] .metric-card .metric-change{color:#626773}
+:is([data-appearance=studio], [data-appearance=light]) .main-content[data-page=dashboard] .metric-card:first-child .metric-value{color:#1f232a}
+:is([data-appearance=studio], [data-appearance=light]) .metric-value{font-variant-numeric:tabular-nums;font-weight:600;letter-spacing:-.055em}
+:is([data-appearance=studio], [data-appearance=light]) .panel{border-radius:var(--radius-md);border-color:#dedfe5;box-shadow:0 1px 3px #171a2206}
+:is([data-appearance=studio], [data-appearance=light]) .segmented{border-radius:9px;background:#f0f1f4;border:0;padding:3px}
+:is([data-appearance=studio], [data-appearance=light]) .segmented button{border-radius:6px;border:0;color:#4b505b;background:transparent}
+:is([data-appearance=studio], [data-appearance=light]) .segmented button.active{color:#202228;background:white;box-shadow:0 1px 3px #21243225}
+@media(min-width:801px){
+  :is([data-appearance=studio], [data-appearance=light]) .main-content{padding-top:28px}
+  :is([data-appearance=studio], [data-appearance=light]) .main-content[data-page=dashboard] .page-header h1{font-size:clamp(28px,2.8vw,40px);line-height:1.15}
+  :is([data-appearance=studio], [data-appearance=light]) .sidebar:not(.collapsed)+.workspace .workspace-tabs{display:none}
+  :is([data-appearance=studio], [data-appearance=light]) .main-content[data-page=dashboard] .metric-card{padding:20px;min-height:115px}
+}
+@media(max-width:800px){
+  :is([data-appearance=studio], [data-appearance=light]) .sign-in-frame{grid-template-columns:minmax(0,1fr);max-width:460px;min-height:0;border-radius:21px}
+  :is([data-appearance=studio], [data-appearance=light]) .sign-in-brand{padding:24px 27px;min-height:116px;align-items:center;border-right:0;border-bottom:1px solid #e4e5ec}
+  :is([data-appearance=studio], [data-appearance=light]) .sign-in-art{width:66px;inset:20px 23px auto auto;transform:rotate(-8deg);opacity:1}
+  :is([data-appearance=studio], [data-appearance=light]) .sign-in-area{padding:22px 26px 32px}
+  :is([data-appearance=studio], [data-appearance=light]) .sign-in-panel h1{margin-top:0}
+  :is([data-appearance=studio], [data-appearance=light]) .main-content[data-page=dashboard] .metric-grid{gap:7px}
+  .top-actions .appearance-picker{width:27px;height:30px;justify-content:center}
+  .top-actions .appearance-picker select{position:absolute;inset:0;opacity:0;width:100%;height:100%}
+}
+@media(prefers-reduced-motion:reduce){:is([data-appearance=studio], [data-appearance=light]) *{scroll-behavior:auto!important;transition-duration:0s!important}}
+
+.sign-in-panel .appearance-picker{display:inline-flex;align-items:center;gap:5px;font:inherit}
+.mobile-directory{display:none}
+.chart-empty{display:grid;justify-items:center;align-content:center;gap:9px;min-height:180px;font-size:13px;color:var(--muted)}
+.chart-empty .icon{color:#818a9a}
+:is([data-appearance=studio], [data-appearance=light]) .metric-value[data-neutral]{color:var(--text)}
+:is([data-appearance=studio], [data-appearance=light]) .sidebar:not(.collapsed) .brand{padding-right:30px;gap:8px}
+:is([data-appearance=studio], [data-appearance=light]) .sidebar:not(.collapsed) .brand strong{font-size:17px}
+@media(max-width:800px){
+  :is([data-appearance=studio], [data-appearance=light]) .app-shell .sidebar{display:none}
+  :is([data-appearance=studio], [data-appearance=light]) .app-shell .workspace{width:100%;margin-left:0!important;transition:none}
+  :is([data-appearance=studio], [data-appearance=light]) .workspace .topbar{display:flex;flex-flow:row nowrap;align-items:center;gap:8px;padding:0 12px;min-height:48px;height:48px}
+  :is([data-appearance=studio], [data-appearance=light]) .topbar .mobile-directory{display:grid;place-items:center;width:32px;height:36px;color:var(--text);flex:none}
+  :is([data-appearance=studio], [data-appearance=light]) .topbar .breadcrumb{display:block;overflow:hidden;white-space:nowrap;text-overflow:ellipsis;min-width:0}
+  :is([data-appearance=studio], [data-appearance=light]) .topbar .breadcrumb>*:not(strong){display:none}
+  :is([data-appearance=studio], [data-appearance=light]) .topbar .top-actions{flex:none;gap:7px;margin-left:auto}
+  :is([data-appearance=studio], [data-appearance=light]) .workspace .main-content{padding:14px 14px 32px}
+  :is([data-appearance=studio], [data-appearance=light]) .main-content[data-page=dashboard] .page-header{flex-flow:row wrap;align-items:center;gap:12px}
+  :is([data-appearance=studio], [data-appearance=light]) .main-content[data-page=dashboard] .page-header>div:first-child{flex:1 1 185px}
+  :is([data-appearance=studio], [data-appearance=light]) .main-content[data-page=dashboard] .time-row{flex-wrap:wrap;gap:5px}
+  :is([data-appearance=studio], [data-appearance=light]) .main-content[data-page=dashboard] .metric-card{min-height:95px;padding:13px}
+}
+.directory-search{border:1px solid var(--border);border-radius:10px;background:var(--surface);font:inherit;padding:8px 13px;max-width:100%}

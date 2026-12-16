@@ -1,0 +1,21 @@
+@font-face {
+  font-family: 'DM Sans';
+  src: url('./assets/fonts/dm-sans.woff2') format('woff2');
+  font-weight: 100 1000;
+  font-display: swap;
+}
+@font-face {
+  font-family: 'Console Han';
+  src: url('./assets/console-han.woff2') format('woff2');
+  font-weight: 100 900;
+  font-display: swap;
+  unicode-range: U+2000-206F,U+2E80-9FFF,U+F900-FAFF,U+FF00-FFEF;
+}
+:root {
+  --console-font: 'DM Sans', -apple-system, BlinkMacSystemFont, 'PingFang SC', 'Console Han', 'Microsoft YaHei', sans-serif;
+  --console-ink: #172635;
+  --console-muted: #566978;
+  --console-accent: #14586c;
+  --console-line: #dce3e6;
+  --console-wash: #eef3f4;
+}

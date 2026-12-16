@@ -1,0 +1,165 @@
+.guest-settings .service-guide {
+  display: grid;
+  grid-template-columns: minmax(0, 1.1fr) minmax(0, 1fr);
+  gap: 18px 24px;
+  padding: 16px 24px;
+  margin: 0 0 18px;
+  border: 1px solid #cfdee4;
+  background: #f5f9fa;
+  border-radius: 10px;
+  overflow-wrap: anywhere;
+}
+.service-guide header,
+.domain-links,
+.domain-edit {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px 18px;
+  align-items: center;
+}
+.service-guide header {
+  justify-content: space-between;
+}
+.service-guide h3,
+.service-domains h3 {
+  font-size: 15px;
+  color: #193749;
+  margin: 0;
+}
+.service-guide a,
+.domain-links a {
+  font-size: 13px;
+  font-weight: 600;
+  color: #116875;
+}
+.service-guide .link-button {
+  margin-left: 8px;
+}
+.guest-settings .service-addresses {
+  display: grid;
+  grid-template-columns: fit-content(42%) minmax(0, 1fr);
+  gap: 6px 16px;
+  margin: 10px 0 0;
+  font-size: 13px;
+  line-height: 1.55;
+}
+.service-addresses dt {
+  color: #516779;
+}
+.service-addresses dd {
+  color: #193749;
+  margin: 0;
+  font-weight: 550;
+  overflow-wrap: anywhere;
+}
+.guest-settings .service-guide p,
+.guest-settings .service-domains p,
+.service-step li {
+  font-size: 13px;
+  line-height: 1.6;
+  color: #495f70;
+  margin: 8px 0 0;
+}
+.guest-settings .service-domains {
+  max-width: 850px;
+  margin: 0;
+  padding: 22px 26px;
+  overflow-wrap: anywhere;
+}
+.guest-settings .service-domains h2 {
+  font-size: 19px;
+  margin: 0;
+}
+.service-domains .service-step {
+  margin: 18px 0 0;
+  padding: 18px 0 0;
+  border-top: 1px solid #dae5e9;
+}
+.service-domains .domain-links {
+  margin: 12px 0 0;
+}
+.service-domains ol {
+  padding-left: 20px;
+}
+.service-domains label {
+  display: block;
+  margin: 14px 0 6px;
+  font-size: 14px;
+  font-weight: 600;
+}
+.service-domains .domain-edit input {
+  flex: 1 1 280px;
+  padding: 9px 12px;
+  min-height: 42px;
+  background: #fff;
+  border: 1px solid #aebed1;
+  border-radius: 8px;
+  font-size: 15px;
+  min-width: 0;
+  max-width: 100%;
+  margin: 0;
+}
+.service-domains .domain-edit input:focus {
+  outline: 2px solid #1d64bd;
+  outline-offset: 1px;
+}
+.service-domains .domain-edit input[aria-invalid="true"] {
+  border-color: #b33243;
+}
+.service-domains p[role="status"] {
+  color: #08685e;
+}
+.guest-settings .service-domains p[role="alert"] {
+  color: #a32632;
+}
+@media (max-width: 850px) {
+  .guest-settings .service-guide {
+    grid-template-columns: minmax(0, 1fr);
+    padding: 15px;
+  }
+  .guest-settings .service-domains {
+    padding: 16px;
+  }
+}
+@media (max-width: 540px) {
+  .guest-settings .service-addresses {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 1px;
+  }
+  .service-addresses dt:not(:first-child) {
+    margin-top: 5px;
+  }
+}
+.settings-home .settings-domain-link {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  padding: 14px 20px;
+  margin: 12px 0 18px;
+  border: 1px solid #dbe5e9;
+  border-radius: 10px;
+  background: #fff;
+  color: #155969;
+}
+.settings-domain-link span {
+  flex: 1;
+}
+.settings-domain-link small {
+  display: block;
+  color: #516779;
+  margin-top: 4px;
+}
+.gateway-workflow .portal-domain-source {
+  margin: 14px 0;
+  font-size: 14px;
+  overflow-wrap: anywhere;
+}
+.gateway-workflow .portal-domain-source p {
+  font-size: 13px;
+  color: #516779;
+  margin-top: 6px;
+}
+
+.guest-settings .service-step ol {
+  list-style: decimal;
+}

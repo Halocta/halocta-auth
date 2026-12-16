@@ -1,0 +1,70 @@
+.role-page {display:grid; gap:18px; min-width:0}
+.role-page > header, .role-controls, .role-ops, .role-fields, .role-controls label, .role-ops label, .grant-fields label {
+  display:flex; flex-wrap:wrap; align-items:center; gap:10px;
+}
+.role-page > header {justify-content:space-between}
+.role-page h1 {font-size:1.65rem; margin:0}
+.role-page p, .role-editor p, .grant-fields p {margin:5px 0; color:var(--muted,#526784); line-height:1.55}
+.role-page section {padding:0; overflow:hidden;min-width:0}
+.role-page section > p, .role-scroll > p {padding:16px 20px}
+.role-controls {padding:12px 20px; border-bottom:1px solid var(--border,#d9e1ed)}
+.role-controls input[type=search] {min-width:0; flex:1 1 200px; max-width:360px}
+.role-controls select {max-width:100%;width:auto;min-width:120px}
+.role-controls b, .role-controls a {margin-left:auto;font-weight:500;color:var(--primary,#1855a5)}
+.role-grid {width:100%;table-layout:auto;border-collapse:collapse;min-width:0;text-align:left}
+.role-grid :is(td,th) {padding:12px 20px; border-bottom:1px solid var(--border,#d9e1ed); text-align:left; overflow-wrap:anywhere;white-space:normal}
+.role-grid th {font-weight:600}
+.role-grid thead th {position:sticky;top:0;background:var(--surface-muted,#eef4fb);color:var(--muted,#405776);z-index:1}
+.role-grid tbody th {width:33%}
+.role-grid small {display:block; font-size:.85rem;font-weight:400;color:var(--muted,#546786);margin:3px 0}
+.role-ops {gap:6px 16px}
+.role-ops label, .role-controls label, .grant-fields label {min-height:34px;gap:7px;cursor:pointer}
+.role-ops label:has(input:disabled) {cursor:default;opacity:.7}
+.role-ops label:has(input:checked) {color:var(--primary,#165bb5);font-weight:600}
+:is(.role-ops,.grant-fields,.role-controls) input[type=checkbox] {width:18px;height:18px;min-height:0;flex:none;accent-color:var(--primary,#165bb5);margin:0}
+dialog.modal.role-editor {width:min(1040px,96vw);max-width:96vw;max-height:94dvh;padding:0}
+dialog.modal.role-editor[open] {display:flex;flex-direction:column}
+dialog.modal.role-editor.role-delete {width:min(450px,96vw)}
+.role-editor .modal-header, .role-editor .modal-footer {flex-shrink:0;padding:15px 20px}
+.role-editor .modal-footer div {display:flex;gap:10px;flex-wrap:wrap}
+.role-editor .modal-footer {justify-content:flex-end}
+.role-scroll {min-height:70px;overflow:auto}
+.role-editor .role-grid th:first-child {width:27%}
+.role-editor .role-grid th:last-child {width:17%}
+.role-editor .role-grid :is(th,td) {padding-block:8px}
+.role-fields {padding:10px 20px 4px}
+.role-fields label {display:grid;gap:5px;flex:1 1 200px;min-width:0}
+.role-fields input {min-width:0;width:100%}
+.role-editor :is(.role-error,.role-help,.role-delete-note){margin:0;padding:9px 20px;overflow-wrap:anywhere}
+.role-editor .role-error {color:#a2242f;background:#fff1f1}
+.role-editor .role-help {color:#6b4507;background:#fff6df}
+.grant-fields,.grant-fields fieldset {min-width:0;margin:14px 0 0;padding:10px 14px;border-radius:9px;border:1px solid var(--border,#d6dfea)}
+.grant-fields legend {font-weight:600;padding:0 6px}
+.grant-fields fieldset {padding:8px 0;border:none;margin:8px 0;max-height:180px;overflow:auto}
+.grant-fields fieldset legend {padding:0}
+.grant-fields .grant-expiry {display:grid;justify-items:start;gap:6px}
+.grant-fields input[type=datetime-local]{width:min(100%,310px)}
+.grant-fields, .role-ops label {overflow-wrap:anywhere}
+@media(max-width:700px) {
+  .role-grid,.role-grid tbody,.role-grid tr,.role-grid td,.role-grid th {display:block;width:100%}
+  .role-grid thead {display:none}
+  .role-grid tr {border-bottom:1px solid var(--border,#d9e1ed);padding:12px 16px}
+  .role-grid tbody :is(th,td),.role-editor .role-grid tr :is(th,td) {padding:3px 0;border:0;width:auto}
+  .role-page .role-grid td:nth-child(2),.role-page .role-grid td:nth-child(3){display:inline-block;margin-right:16px}
+  .role-fields,.role-controls {padding:8px 12px;gap:6px 10px}
+  .role-editor .modal-header,.role-editor .modal-footer {padding:10px 12px}
+  .role-editor .modal-header p {display:none}
+  .role-editor .role-controls input[type=search]{flex-basis:120px}
+  .role-editor .role-controls select{flex:1 1 100px}
+}
+@media(max-height:570px) {
+  dialog.modal.role-editor[open]{display:block;overflow:auto}
+  .role-scroll{overflow:visible}
+}
+dialog.modal.role-editor {margin:auto;border:0;color:inherit}
+dialog.modal.role-editor:not([open]) {display:none}
+dialog.modal.role-editor::backdrop {background:rgba(9,19,36,.58)}
+.role-controls :is(input[type=search],select) {background:#fff;border:1px solid #b5c6dd;border-radius:7px;padding:6px 10px;min-height:38px}
+.role-denied.panel {padding:24px}
+.role-denied h1 {font-weight:600;font-size:1.4rem;margin:0}
+.role-denied p {margin:8px 0 16px;color:var(--muted,#526784)}

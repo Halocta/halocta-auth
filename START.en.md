@@ -1,10 +1,12 @@
 # Install Halocta Auth locally
 
+These instructions use the candidate archive built from [source](BUILD.en.md). Check the archive name and digest against its build record. Older bundles may have a different layout.
+
 [简体中文](START.md) · [Home](README.en.md) · [Next, check a TACACS+ rule](TACACS.en.md)
 
 **Fresh install check**　Use a dedicated host and new volumes. Existing volumes, databases and restored backups can retain data. If you see unfamiliar accounts or rules, stop connecting devices and check the installation directory, data services and volume origin. Preserve existing volumes. [Check the expected initial state](TESTED.en.md).
 
-This fresh-install lab uses the full v0.1.0 offline package on a dedicated Linux x86-64 host. The example binds to loopback. Run the browser on the installation host. Use an empty directory and keep existing deployments separate.
+This fresh-install lab uses the full v0.1.0-rc.1 offline package on a dedicated Linux x86-64 host. The example binds to loopback. Run the browser on the installation host. Use an empty directory and keep existing deployments separate.
 
 Have Docker Engine, Compose v2, Bash, Python 3.11 or later, OpenSSL, curl, GNU tar, awk, sha256sum and flock available. The installer account must have Docker access. Check `docker compose version` first.
 
@@ -12,11 +14,11 @@ Have Docker Engine, Compose v2, Bash, Python 3.11 or later, OpenSSL, curl, GNU t
 2. In the empty directory run the commands below. If ports 8443 or 9443 are busy, select unused ports and update the URLs accordingly.
 
 ```sh
-sha256sum -c halocta-0.1.0-linux-amd64.tar.sha256 &&
-tar -tf halocta-0.1.0-linux-amd64.tar | awk -F/ 'NR==1 {root=$1} $1!=root {bad=1} END {exit bad || root!="halocta-management"}' &&
-tar --same-permissions -xf halocta-0.1.0-linux-amd64.tar &&
+sha256sum -c halocta-0.1.0-rc.1-linux-amd64.tar.sha256 &&
+tar -tf halocta-0.1.0-rc.1-linux-amd64.tar | awk -F/ 'NR==1 {root=$1} $1!=root {bad=1} END {exit bad || root!="halocta-management"}' &&
+tar --same-permissions -xf halocta-0.1.0-rc.1-linux-amd64.tar &&
 cd halocta-management &&
-HALOCTA_HOST_SERVICES=manual WEB_PORT=8443 SSO_PORT=9443 bash install.sh
+HALOCTA_HOST_SERVICES=manual WEB_BIND=127.0.0.1 SSO_BIND=127.0.0.1 WEB_PORT=8443 SSO_PORT=9443 bash install.sh
 ```
 
 3. Open the HTTPS address printed by the installer, for example `https://localhost:8443/`. Verify trust using this installation’s `tls/ca.crt`. Read `setup.token` privately on the host and enter it in the wizard. Keep it out of URLs, command arguments and screenshots.

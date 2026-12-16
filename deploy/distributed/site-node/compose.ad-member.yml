@@ -1,0 +1,29 @@
+# One separate Compose project per site node and join point.
+services:
+  member:
+    image: ${HALOCTA_SITE_IMAGE:-halocta/site-node:1.0.0}
+    restart: unless-stopped
+    logging:
+      driver: local
+      options:
+        max-size: 10m
+        max-file: '3'
+        compress: 'true'
+    entrypoint: ["/bin/sh", "/opt/halocta/winbind-member.sh"]
+    dns: ["${AD_DNS:?set the domain DNS server}"]
+    environment:
+      HALOCTA_WINBIND_DOMAIN: ${AD_DOMAIN:?set the NetBIOS domain}
+      HALOCTA_WINBIND_REALM: ${AD_REALM:?set the DNS realm}
+      HALOCTA_WINBIND_MACHINE: ${AD_MACHINE:?set a unique machine name}
+      HALOCTA_SERVE_JOIN: "1"
+    volumes:
+      - ./winbind-member.sh:/opt/halocta/winbind-member.sh:ro
+      - state:/var/lib/samba
+      - ${HALOCTA_JOIN_DIR:-/var/lib/halocta/joins}/${AD_JOIN_ID:?set the join point ID}:/run/halocta/member
+    healthcheck:
+      test: ["CMD-SHELL", "wbinfo -t && test -S /run/halocta/member/verify.sock"]
+      interval: 60s
+      timeout: 8s
+      retries: 2
+volumes:
+  state:

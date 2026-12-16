@@ -1,0 +1,136 @@
+/* Operational tables use a compact summary. The record dialog retains the full schema. */
+.session-endpoint {display:inline-flex;align-items:center;gap:.45rem;max-width:100%;font-variant-numeric:tabular-nums}
+.session-endpoint .dhcp-platform-icon {flex:none;margin:0}
+.session-endpoint > span:last-child {min-width:0;overflow-wrap:anywhere}
+[data-appearance="studio"] .business-segment {display:flex;align-items:center;gap:4px;padding:12px 16px 0;flex-wrap:wrap}
+[data-appearance="studio"] .business-segment button {display:inline-flex;align-items:center;gap:8px;border:1px solid transparent;background:transparent;color:#485464;border-radius:8px;padding:7px 12px;font:inherit;font-weight:600;cursor:pointer}
+[data-appearance="studio"] .business-segment button[aria-pressed="true"] {background:#e9f1fb;color:#184d86;border-color:#c6d8ed}
+[data-appearance="studio"] .business-segment span {font-size:11px;font-variant-numeric:tabular-nums}
+[data-appearance="studio"] .business-sort {display:inline-flex;align-items:center;gap:5px;border:0;padding:4px 0;background:transparent;color:inherit;font:inherit;text-align:start;cursor:pointer}
+[data-appearance="studio"] .business-sort span {color:#69798a}
+[data-appearance="studio"] [aria-sort] .business-sort {color:#19548e}
+[data-appearance="studio"] .business-record header small {color:#556779;font-size:12px}
+[data-appearance="studio"] .business-record header h2 {margin:4px 0 0;overflow-wrap:anywhere}
+[data-appearance="studio"] .business-record dd {overflow-wrap:anywhere;white-space:pre-wrap}
+[data-appearance="studio"] .business-record footer {display:flex;flex-wrap:wrap;align-items:center;justify-content:flex-end;gap:8px}
+@media (min-width: 721px) {
+  .main-content[data-page="endpoints"] .resource-table th:first-child { width: 12rem; }
+}
+@media(max-width:720px) {
+  [data-appearance="studio"] .business-inventory .table-scroll {overflow:visible}
+  [data-appearance="studio"] .business-inventory .resource-table {display:block;width:100%;min-width:0;table-layout:auto}
+  [data-appearance="studio"] .business-inventory .resource-table thead {display:none}
+  [data-appearance="studio"] .business-inventory .resource-table tbody {display:block}
+  [data-appearance="studio"] .business-inventory .resource-table tbody tr {display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:9px 14px;padding:14px 16px;border-top:1px solid #d8e0e9}
+  [data-appearance="studio"] .business-inventory .resource-table td {display:block;min-width:0;width:auto;max-width:none;white-space:normal;overflow-wrap:anywhere;border:none;padding:0}
+  [data-appearance="studio"] .business-inventory .resource-table td[data-label]::before {content:attr(data-label);display:block;color:#546477;font-size:11px;line-height:1.6}
+  [data-appearance="studio"] .business-inventory .resource-table td.record-name {grid-column:1/-1}
+  [data-appearance="studio"] .business-inventory .record-name .link-button {font-size:15px;font-weight:650;text-align:start}
+  [data-appearance="studio"] .business-inventory .resource-table td.resource-actions {position:static;display:flex;justify-content:flex-start;align-items:center;flex-wrap:wrap;gap:6px 16px;grid-column:1/-1;width:auto;background:transparent}
+  [data-appearance="studio"] .business-inventory .resource-actions button {min-height:36px;margin:0}
+}
+dialog.business-dialog-frame {margin:auto;padding:0;border:0;max-width:100vw;max-height:100dvh;background:transparent;color:inherit;overflow:visible}
+dialog.business-dialog-frame:not([open]) {display:none}
+dialog.business-dialog-frame::backdrop {background:rgba(15,27,43,.48)}
+[data-appearance="studio"] .policy-message .link-button {margin-inline-start:12px}
+[data-appearance="studio"] .main-content :is(.business-inventory,.directory-workspace,.policy-instance,.ca-panel,.fleet-site,.review-evidence,.business-apps) {background:#fff;border:1px solid var(--console-line,#d9e1e3);border-radius:14px}
+[data-appearance="studio"] .main-content :is(.table-toolbar,.ca-inv-toolbar,.instance-toolbar,.fleet-toolbar) {column-gap:10px;row-gap:8px}
+[data-appearance="studio"] .main-content :is(.table-search,.policy-search,.ca-search,.fleet-search):focus-within {outline:2px solid #316d97;outline-offset:2px}
+[data-appearance="studio"] .main-content :is(.table-search,.policy-search,.ca-search,.fleet-search) input:focus {outline:0;box-shadow:none}
+[data-appearance="studio"] .main-content :is(.directory-views,.report-views) {display:flex;align-items:center;gap:4px;width:fit-content;max-width:100%;margin-block:8px 16px;padding:4px;border-radius:11px;border:1px solid #dbe3e5;background:#eef3f4;flex-wrap:wrap}
+[data-appearance="studio"] .main-content :is(.directory-views,.report-views) button {min-height:34px;padding:6px 13px;border:1px solid transparent;border-radius:8px;color:#40535e;background:transparent;font-weight:550}
+[data-appearance="studio"] .main-content :is(.directory-views,.report-views) button[aria-pressed="true"] {border-color:#cbd7da;color:#153a4b;background:white;box-shadow:0 1px 2px #1e455115}
+[data-appearance="studio"] .directory-workspace .directory-views {margin:12px 16px 0}
+[data-appearance="studio"] .main-content .business-disclosure {display:inline-flex;gap:8px;align-items:center;font:inherit;color:inherit;background:transparent;border:0;padding:5px 2px;cursor:pointer;text-align:start}
+[data-appearance="studio"] .business-disclosure svg {width:12px;height:12px}
+.ca-inv-filters[hidden] {display:none}
+[data-appearance="studio"] .business-settings-values {display:grid;gap:14px}
+[data-appearance="studio"] .business-settings-values .business-segment {padding:0}
+.business-add-field {display:flex;align-items:end;gap:12px;flex-wrap:wrap}
+.business-add-field label {flex:1;min-width:12em}
+[data-appearance="studio"] .business-form-actions {display:flex;align-items:center;justify-content:flex-end;gap:12px;flex-wrap:wrap;border-top:1px solid #dbe3e5;padding-top:18px;margin-top:18px}
+[data-appearance="studio"] .business-form-actions span {margin-right:auto;color:#486274;font-size:13px}
+[data-appearance="studio"] .guest-connection .guest-network-fields {display:grid;grid-template-columns:repeat(auto-fit,minmax(min(210px,100%),1fr));gap:12px;align-items:end;margin:12px 0 24px}
+[data-appearance="studio"] .guest-connection .guest-network-fields label {margin:0}
+[data-appearance="studio"] .business-record-note {color:#526577;padding:0 22px;margin:12px 0}
+[data-appearance="studio"] .main-content :is(.table-scroll,.review-scroll,.ca-inv-scroll):focus-visible {outline-offset:-3px}
+[data-appearance="studio"] .main-content .review-evidence td a {font-weight:600;text-underline-offset:3px}
+[data-appearance="studio"] .main-content :is(.guest-connection,.portal-applications,.business-settings-values) label>span {font-weight:570}
+@media(max-width:720px) {
+  [data-appearance="studio"] .business-inventory .table-search {width:100%;min-width:0;flex-basis:100%}
+  [data-appearance="studio"] .business-inventory .table-updated {font-size:11px}
+  [data-appearance="studio"] .business-inventory .resource-table td.resource-actions {box-shadow:none}
+  [data-appearance="studio"] .main-content :is(.directory-views,.report-views) {width:auto;gap:3px}
+  [data-appearance="studio"] .main-content :is(.directory-views,.report-views) button {font-size:12px;padding:7px 9px}
+  [data-appearance="studio"] .resource-dialog, [data-appearance="studio"] .sso-modal, [data-appearance="studio"] .business-dialog-frame .modal {width:calc(100vw - 16px);max-width:calc(100vw - 16px);max-height:calc(100dvh - 16px)}
+  [data-appearance="studio"] .business-record footer .button {min-height:40px}
+}
+/* Text and controls in the working area keep their reading size at narrow widths. */
+[data-appearance="studio"] .main-content:not([data-page="dashboard"]) {
+  --business-body:15px;
+  --business-detail:13px;
+  --business-action:40px;
+}
+[data-appearance="studio"] .main-content:not([data-page="dashboard"]) :is(.data-table,.access-table,.ca-panel,.fleet-table,.review-evidence,.sso-settings,.directory-workspace) :is(td,th[scope="row"]) {
+  font-size:var(--business-body);
+  line-height:1.55;
+}
+[data-appearance="studio"] .main-content:not([data-page="dashboard"]) :is(.data-table,.access-table,.ca-panel,.fleet-table,.review-evidence) thead th {
+  font-size:var(--business-detail);
+  line-height:1.45;
+  padding-block:11px;
+}
+[data-appearance="studio"] .main-content:not([data-page="dashboard"]) :is(.data-table,.access-table,.ca-panel,.fleet-table,.review-evidence) tbody tr:not(.fleet-detail)>:is(td,th) {height:auto;padding-block:11px}
+[data-appearance="studio"] .main-content:not([data-page="dashboard"]) :is(.table-toolbar,.log-filter,.report-fields,.policy-filters,.fleet-toolbar,.ca-inv-filters,.ca-inv-toolbar,.guest-settings,.access-controls) :is(select,input:not([type="checkbox"],[type="radio"],[type="file"])) {font-size:15px;min-height:var(--business-action);line-height:1.4}
+[data-appearance="studio"] .main-content:not([data-page="dashboard"]) :is(.table-search,.policy-search,.ca-search,.fleet-search) {min-height:var(--business-action);height:auto}
+[data-appearance="studio"] .main-content:not([data-page="dashboard"]) :is(.table-search,.policy-search,.ca-search,.fleet-search) input {height:auto;min-width:0}
+[data-appearance="studio"] .main-content:not([data-page="dashboard"]) :is(.button,.icon-button.bordered,.ca-link,.policy-edit-button,.link-button,.fleet-details-button) {font-size:14px;line-height:1.4}
+[data-appearance="studio"] .main-content:not([data-page="dashboard"]) :is(.button,.icon-button.bordered,.fleet-details-button) {min-height:var(--business-action)}
+[data-appearance="studio"] .main-content:not([data-page="dashboard"]) :is(.cell-sub,.policy-state,.policy-summary small,.policy-outcome small,.table-updated,.section-help,.panel-heading p,.fleet-result,.fleet-count,.ca-note,.log-filter label>span,.report-fields label,.policy-source,.guest-settings small) {font-size:13px;line-height:1.5}
+[data-appearance="studio"] .main-content:not([data-page="dashboard"]) :is(.status-badge,.ca-badge,.policy-columns,.pagination) {font-size:13px}
+[data-appearance="studio"] .main-content .policy-line {min-height:74px}
+[data-appearance="studio"] .main-content :is(.policy-disclosure strong,.policy-outcome strong,.directory-person .link-button,.fleet-site h2) {font-size:16px}
+[data-appearance="studio"] .main-content :is(.policy-summary,.policy-method,.policy-hit,.policy-evidence a,.ca-task small,.sso-app-cell small) {font-size:14px}
+[data-appearance="studio"] :is(dialog,.device-modal) :is(.field-grid,.editor-section,.ca-form,.split-form,.sso-scope,.modal-body) :is(label,legend) {font-size:14px;line-height:1.5}
+[data-appearance="studio"] :is(dialog,.device-modal) :is(input:not([type="checkbox"],[type="radio"],[type="file"]),select,textarea) {font-size:15px;line-height:1.4}
+[data-appearance="studio"] :is(dialog,.device-modal) :is(select,input:not([type="checkbox"],[type="radio"],[type="file"],[type="color"])) {min-height:40px}
+[data-appearance="studio"] :is(dialog,.device-modal) :is(small,.section-help,.modal-header p,.field-error) {font-size:13px;line-height:1.5}
+[data-appearance="studio"] :is(dialog,.device-modal) :is(.modal-header h2,header h2) {font-size:21px;line-height:1.4}
+[data-appearance="studio"] :is(dialog,.device-modal) :is(.button,.icon-button) {font-size:14px;min-height:40px}
+[data-appearance="studio"] .business-record :is(dt,dd) {font-size:15px;line-height:1.55}
+@media(max-width:720px) {
+  [data-appearance="studio"] .main-content:not([data-page="dashboard"]) {--business-action:44px}
+  [data-appearance="studio"] .main-content:not([data-page="dashboard"]) .business-inventory .resource-table tbody tr>td {height:auto;padding-block:0}
+  [data-appearance="studio"] .business-inventory .resource-table td[data-label]::before {font-size:13px}
+  [data-appearance="studio"] .main-content:not([data-page="dashboard"]) :is(.table-toolbar,.log-filter,.report-fields,.policy-filters,.fleet-toolbar,.ca-inv-filters,.guest-settings) :is(select,input:not([type="checkbox"],[type="radio"],[type="file"])),
+  [data-appearance="studio"] :is(dialog,.device-modal) :is(select,textarea,input:not([type="checkbox"],[type="radio"],[type="file"])) {font-size:16px}
+  [data-appearance="studio"] .business-inventory .resource-actions button,
+  [data-appearance="studio"] .business-disclosure,
+  [data-appearance="studio"] :is(dialog,.device-modal) :is(.modal-footer .button,.modal-header .icon-button) {min-height:44px}
+}
+[data-appearance="studio"] .business-mobile-sort {display:none}
+[data-appearance="studio"] .business-record .button.danger {margin-inline-end:auto}
+@media(max-width:720px) {
+  [data-appearance="studio"] .main-content .business-inventory .table-toolbar {display:flex;flex-wrap:wrap;gap:8px;align-items:center;padding:12px 14px}
+  [data-appearance="studio"] .main-content .business-inventory .table-search {width:100%;max-width:none;flex:1 0 100%}
+  [data-appearance="studio"] .main-content .business-inventory .table-updated {order:2;flex:1 0 100%;line-height:1.35}
+  [data-appearance="studio"] .business-inventory .toolbar-spacer {display:none}
+  [data-appearance="studio"] .main-content .business-mobile-sort {display:inline-block;min-width:0;max-width:43%;flex:1}
+  [data-appearance="studio"] .business-inventory .resource-table tbody tr:hover {background:inherit}
+}
+.business-site-fields {border:0;margin:0;padding:0;min-width:0}
+.business-site-error {color:#9b252b;background:#fff1f0;margin:8px 18px;padding:10px 12px;border-radius:7px;overflow-wrap:anywhere}
+[data-appearance="studio"] .fleet-site-head {flex-wrap:wrap;gap:8px}
+[data-appearance="studio"] .fleet-site-actions {flex-wrap:wrap;gap:6px}
+[data-appearance="studio"] .fleet-site-actions .fleet-add,
+[data-appearance="studio"] .fleet-site-actions .fleet-more {min-height:40px;font-size:14px}
+[data-appearance="studio"] .fleet-site-actions .fleet-settings {border-color:#cbd8de;background:#fff;color:#205169}
+[data-appearance="studio"] .site-preferences .site-setting-fold>summary {min-height:50px;font-size:16px}
+[data-appearance="studio"] .site-preferences .setting-value {font-size:14px}
+[data-appearance="studio"] .site-preferences .modal-footer [role="status"] {color:#526777;font-size:13px}
+@media(max-width:720px) {
+  [data-appearance="studio"] .fleet-site-actions .fleet-add,[data-appearance="studio"] .fleet-site-actions .fleet-more {min-height:44px}
+  [data-appearance="studio"] .fleet-site-head {align-items:flex-start}
+}
+
+[data-appearance="studio"] .main-content .review-page {--report-control-height:var(--business-action,40px)}

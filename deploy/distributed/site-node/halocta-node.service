@@ -1,0 +1,36 @@
+# Halocta Auth site node for a machine that runs systemd (VM, bare metal) — the
+# other way to deploy a site beside the container image
+# (docs/design-distributed.md, section 17).
+#
+#   install -d /opt/halocta && install -m 755 node-agent tacacsd auth-sidecar /opt/halocta/
+#   install -m 644 halocta-node.service /etc/systemd/system/
+#   systemctl edit halocta-node       # the management node's address; the enrollment token the first time
+#   systemctl enable --now halocta-node
+#
+# It runs TACACS+. For RADIUS the machine needs a FreeRADIUS of its own,
+# with its configuration pointed at what the agent writes — README.md,
+# "Running on systemd" says how — and HALOCTA_SERVICES=tacacs,radius.
+[Unit]
+Description=Halocta Auth site node (node agent and its services)
+After=network-online.target
+Wants=network-online.target
+
+[Service]
+ExecStart=/opt/halocta/node-agent -supervise
+Environment=HALOCTA_MANAGEMENT_URL=https://halocta.example.com
+# Only the first start needs it.
+Environment=HALOCTA_ENROLL_TOKEN=
+# The services this node runs: tacacs, radius, or "tacacs,radius".
+Environment=HALOCTA_SERVICES=tacacs
+# All the node keeps is under the state directory, as in the image.
+Environment=HALOCTA_STATE_DIR=/var/lib/halocta/node
+StateDirectory=halocta
+# A node that cannot reach the management node, or is not enrolled yet, is
+# not a failure to give up on: it is started again until it is.
+Restart=always
+RestartSec=2
+# The services flush the events they still hold before they go.
+TimeoutStopSec=30
+
+[Install]
+WantedBy=multi-user.target

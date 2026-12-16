@@ -1,0 +1,195 @@
+.access-workspace {
+  color: var(--text);
+  min-width: 0;
+}
+.access-workspace > header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  flex-wrap: wrap;
+  margin-bottom: 16px;
+}
+.access-workspace h1,
+.access-workspace h2,
+.access-workspace h3 {
+  margin: 0;
+}
+.access-workspace label,
+.access-table small {
+  color: var(--muted);
+}
+.access-workspace input,
+.access-workspace select {
+  font: inherit;
+  background: white;
+  border: 1px solid var(--border);
+  border-radius: 4px;
+  padding: 7px 10px;
+}
+.access-shortcuts,
+.access-tabs,
+.access-controls {
+  display: flex;
+  gap: 10px;
+  flex-wrap: wrap;
+}
+.access-shortcuts {
+  padding: 12px 0 0;
+  gap: 6px 18px;
+}
+.access-shortcuts a,
+.access-link,
+.access-portal a {
+  color: var(--blue);
+  text-decoration: none;
+}
+.access-tabs {
+  border-bottom: 1px solid var(--border);
+  gap: 20px;
+}
+.access-tabs button,
+.access-link {
+  border: 0;
+  background: none;
+  font: inherit;
+  cursor: pointer;
+}
+.access-tabs button {
+  padding: 12px 0;
+  color: var(--muted);
+  border-bottom: 2px solid transparent;
+}
+.access-tabs button[aria-selected="true"] {
+  color: var(--blue);
+  border-color: var(--blue);
+  font-weight: 650;
+}
+.access-link {
+  padding: 2px 0;
+  text-align: left;
+  font-weight: 600;
+}
+.access-link:hover,
+.access-shortcuts a:hover {
+  text-decoration: underline;
+}
+.access-controls {
+  margin: 16px 0;
+}
+.access-controls input {
+  min-width: 190px;
+}
+.access-table {
+  overflow: auto;
+  border: 1px solid var(--border);
+  border-radius: 6px;
+  background: white;
+}
+.access-table table {
+  width: 100%;
+  border-collapse: collapse;
+  text-align: left;
+}
+.access-table th {
+  background: var(--blue-50, #f1f4f9);
+  white-space: nowrap;
+}
+.access-table td,
+.access-table th {
+  padding: 10px 12px;
+  border-bottom: 1px solid var(--border);
+  vertical-align: top;
+}
+.access-table small {
+  display: block;
+  margin-top: 3px;
+}
+.access-table > p {
+  padding: 12px;
+}
+.access-badge {
+  background: #f3e9e7;
+  color: #893c36;
+  padding: 3px 7px;
+  border-radius: 4px;
+  white-space: nowrap;
+  font-size: 12px;
+}
+.access-badge.positive {
+  background: #e2f2eb;
+  color: #226347;
+}
+.access-detail {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(210px, 1fr));
+  gap: 20px;
+  background: #f6f8fb;
+  padding: 14px;
+}
+.access-fields {
+  display: grid;
+  grid-template-columns: minmax(75px, max-content) 1fr;
+  gap: 5px 14px;
+  margin: 8px 0;
+  overflow-wrap: anywhere;
+}
+.access-fields dt {
+  color: var(--muted);
+}
+.access-fields dd {
+  margin: 0;
+}
+.access-fields dl {
+  margin: 0;
+}
+.access-portal {
+  background: white;
+  border: 1px solid var(--border);
+  border-radius: 6px;
+  padding: 20px;
+}
+
+.source-readonly {
+  color: var(--muted);
+  font-size: 12px;
+  margin-right: 12px;
+}
+.device-config {
+  padding: 8px 4px 12px;
+}
+.device-config h3 small {
+  display: inline;
+  margin-left: 8px;
+  font-weight: normal;
+}
+.device-config p {
+  margin: 14px 0 0;
+  font-weight: 600;
+}
+.device-config p small {
+  font-weight: normal;
+}
+.device-config .access-shortcuts {
+  padding-top: 5px;
+}
+.policy-device-link {
+  display: block;
+  overflow-wrap: anywhere;
+  color: var(--blue);
+}
+
+.device-grants {
+  margin-top: 12px;
+}
+.device-grants summary {
+  color: var(--blue);
+  cursor: pointer;
+}
+.device-grants table {
+  margin-top: 8px;
+}
+
+.radius-domain-fields { min-width: 0; margin: 12px 0; padding: 12px; border: 1px solid var(--border); border-radius: 6px; }
+.radius-domain-fields legend { padding: 0 6px; font-weight: 600; }
+.radius-domain-fields > button { margin-top: 10px; }

@@ -1,0 +1,310 @@
+.op-page {
+  display: grid;
+  gap: 16px;
+  grid-template-columns: minmax(0, 1fr);
+  color: var(--text);
+}
+.op-pane.panel {
+  margin: 0;
+  padding: 20px 22px;
+  min-width: 0;
+  overflow-wrap: anywhere;
+}
+.op-pane :is(h2, h3),
+.op-trace h3 {
+  margin: 0;
+  line-height: 1.5;
+  font-size: 16px;
+}
+.op-pane h2 {
+  font-size: 19px;
+}
+.op-heading,
+.op-actions,
+.op-bar {
+  display: flex;
+  gap: 14px;
+  align-items: center;
+  flex-wrap: wrap;
+}
+.op-heading {
+  justify-content: space-between;
+  margin-bottom: 14px;
+}
+.op-heading > span,
+.op-note,
+.op-pane small {
+  color: var(--muted);
+  font-size: 13px;
+  line-height: 1.65;
+}
+.op-note {
+  margin: 10px 0;
+}
+.op-pane :is(a, .link-button),
+.op-trace a {
+  color: var(--blue);
+  font-size: 13px;
+  text-underline-offset: 3px;
+}
+.op-bar {
+  align-items: flex-end;
+}
+.op-bar > label {
+  flex: 1 1 138px;
+  min-width: 0;
+}
+.op-bar > .op-grow {
+  flex: 4 1 230px;
+}
+.op-fields {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 210px), 1fr));
+  gap: 14px;
+  margin: 0 0 16px;
+  padding: 0;
+  border: 0;
+  min-width: 0;
+}
+.op-pane :is(.op-bar, .op-fields) label,
+.op-pane label.op-field {
+  display: grid;
+  gap: 6px;
+  font-size: 13px;
+  color: var(--muted);
+  font-weight: 500;
+  min-width: 0;
+}
+.op-pane :is(input:not([type="checkbox"]), select) {
+  box-sizing: border-box;
+  font: inherit;
+  font-size: 14px;
+  width: 100%;
+  min-width: 0;
+  min-height: 38px;
+  padding: 8px 10px;
+  border: 1px solid var(--border);
+  border-radius: var(--radius-sm, 6px);
+  background: var(--surface, white);
+  color: var(--text);
+}
+.op-pane :is(input, select):focus-visible {
+  outline: 2px solid var(--blue);
+  outline-offset: 1px;
+}
+.op-columns {
+  display: grid;
+  grid-template-columns: minmax(0, 2fr) minmax(0, 3fr);
+  gap: 16px;
+}
+.op-record {
+  display: grid;
+  gap: 6px;
+  font-size: 14px;
+}
+.op-record + .op-record {
+  margin-top: 14px;
+  border-top: 1px solid var(--border);
+  padding-top: 14px;
+}
+.op-row {
+  display: grid;
+  grid-template-columns: minmax(150px, 1fr) minmax(0, 2fr) auto;
+  align-items: baseline;
+  gap: 12px;
+  border-top: 1px solid var(--border);
+  padding: 12px 0;
+  font-size: 14px;
+  font-variant-numeric: tabular-nums;
+}
+.op-row:last-child {
+  padding-bottom: 2px;
+}
+.op-row > span,
+.op-record > span,
+.op-steps span {
+  color: var(--muted);
+  line-height: 1.6;
+}
+.op-mac {
+  display: block;
+  font:
+    600 19px/1.6 ui-monospace,
+    monospace;
+  margin-bottom: 6px;
+}
+.op-pane [data-state="good"] {
+  color: var(--green, #137358);
+}
+.op-pane :is([data-state="bad"], [role="alert"]) {
+  color: var(--red, #b42332);
+}
+.op-pane pre {
+  font:
+    13px/1.6 ui-monospace,
+    monospace;
+  white-space: pre-wrap;
+}
+.op-trace {
+  margin: 0 24px;
+  border-top: 1px solid var(--border);
+  padding: 16px 0 4px;
+}
+.op-steps {
+  list-style: none;
+  padding: 0;
+  margin: 14px 0 6px;
+  font-size: 13px;
+}
+.op-steps li {
+  position: relative;
+  display: grid;
+  grid-template-columns: minmax(110px, 1fr) minmax(0, 2fr);
+  padding: 0 0 14px 24px;
+  gap: 8px;
+  line-height: 1.6;
+  overflow-wrap: anywhere;
+}
+.op-steps li:last-child {
+  padding-bottom: 0;
+}
+.op-steps li:not(:last-child)::before {
+  content: "";
+  position: absolute;
+  top: 9px;
+  left: 5px;
+  bottom: -9px;
+  border-left: 1px solid var(--border);
+}
+.op-steps li::after {
+  content: "";
+  position: absolute;
+  left: 0;
+  top: 5px;
+  width: 7px;
+  height: 7px;
+  border: 2px solid var(--muted);
+  background: var(--surface, white);
+  border-radius: 50%;
+}
+.op-steps [data-state="good"]::after {
+  background: #11745d;
+  border-color: #11745d;
+}
+.op-steps [data-state="bad"]::after {
+  background: #c74442;
+  border-color: #c74442;
+}
+.op-steps [data-state="bad"] strong {
+  color: var(--red, #b42332);
+}
+.op-schedule {
+  margin-bottom: 16px !important;
+}
+.op-branch {
+  padding: 18px 0;
+  border-top: 1px solid var(--border);
+}
+.op-branch .op-fields {
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+}
+.op-branch .op-heading {
+  margin-bottom: 10px;
+}
+.op-branch .op-actions {
+  justify-content: space-between;
+}
+.op-gateway {
+  padding: 12px;
+  border: 1px solid var(--border);
+  border-radius: 6px;
+  margin: 12px 0;
+  background: var(--surface-subtle, #f6f8fc);
+}
+.op-gateway .op-fields {
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 150px), 1fr));
+  margin: 0;
+}
+.op-notice {
+  border-inline-start: 3px solid var(--blue);
+  background: var(--surface-subtle, #f6f8fc);
+  padding: 12px;
+  font-size: 13px;
+  line-height: 1.65;
+}
+.event-dialog:has(.op-trace) {
+  max-height: 90dvh;
+  overflow-y: auto;
+}
+@media (max-width: 820px) {
+  .op-columns,
+  .op-row,
+  .op-branch .op-fields {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  .op-row {
+    gap: 4px;
+  }
+  .op-pane.panel {
+    padding: 16px;
+  }
+  .op-steps li {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 3px;
+  }
+  .op-branch .op-gateway .op-fields {
+    grid-template-columns: repeat(auto-fit, minmax(min(100%, 145px), 1fr));
+  }
+}
+.op-pilot summary {
+  cursor: pointer;
+  font-weight: 600;
+  font-size: 16px;
+}
+.op-pilot h3 {
+  font-size: 14px;
+  margin: 12px 0;
+}
+.op-fact {
+  display: flex;
+  gap: 10px;
+  justify-content: space-between;
+  font-size: 13px;
+  border-bottom: 1px solid var(--border);
+  padding: 7px 0;
+}
+.op-fact > span {
+  color: var(--muted);
+}
+
+.op-pane.panel .op-bar > label,
+.op-pane.panel .op-fields > label,
+.op-pane.panel label.op-field {
+  margin: 0;
+}
+.op-pane.panel .op-bar,
+.op-pane.panel .op-fields {
+  row-gap: 16px;
+}
+.op-pane.panel .op-bar :is(input, select) {
+  min-height: 40px;
+}
+.op-pane [role="status"] {
+  margin: 10px 0;
+}
+.overview-tools .overview-planner {
+  color: var(--blue);
+  font-size: 14px;
+  font-weight: 550;
+  text-underline-offset: 4px;
+}
+@media (max-width: 640px) {
+  .overview .overview-header {
+    flex-wrap: wrap;
+    gap: 12px;
+  }
+  .overview .overview-tools {
+    gap: 12px;
+    justify-content: flex-start;
+  }
+}

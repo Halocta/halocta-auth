@@ -2,7 +2,17 @@
 
 [简体中文](TESTED.md) · [Install](START.en.md) · [Device results](PILOT.en.md) · [Report results](HELP.en.md)
 
-Updated 2026-12-16. These results apply to the **full v0.1.0 offline evaluation build** in an isolated Linux x86-64 lab. Other versions require separate verification.
+## v0.1.0-rc.1 candidate · 2026-12-16
+
+We ran [two clean installations](START.en.md) on Linux x86-64 with the same archive and separate new volumes. Both passed HTTPS health checks, administrator sign-in, and queries for roles and guest sessions. Before first sign-in, row counts matched across all 72 top-level tables. Of those, 57 were empty. Redis held no keys. Each installation had its own ID, TLS keys and storage key. With no rules configured, the TACACS+ simulator denied access as expected.
+
+We extracted the site daemon from the candidate and ran three loopback cases each for ASCII and PAP. The matching account received a level 1 shell. A second account authenticated successfully but was denied a shell. An incorrect password failed authentication.
+
+Separate [source tests](BUILD.en.md) used disposable PostgreSQL, LDAP and Redis instances to check directory sign-in, SAML continuation, single-use authorization codes and Redis over TLS. Physical devices, production directories, upgrades and failover still need testing.
+
+## v0.1.0 offline evaluation build
+
+The following results cover the earlier evaluation build and its accompanying lab exercises.
 
 | Area | What we checked | What remains unverified |
 |---|---|---|

@@ -1,0 +1,29 @@
+# All root-context Dockerfiles build the Go programs. The site image also
+# installs one host integration script. Keep the private checkout out of build contexts.
+**
+!go.mod
+!go.sum
+!cmd/
+!cmd/**
+!internal/
+!internal/**
+!deploy/
+!deploy/distributed/
+!deploy/distributed/site-node/
+!deploy/distributed/site-node/winbind-member.sh
+!deploy/distributed/site-node/native/
+!deploy/distributed/site-node/native/build-freeradius.sh
+!deploy/distributed/site-node/native/kea-packages.py
+!deploy/distributed/site-node/native/kea-debs.lock
+**/.env
+**/.env.*
+**/*.log
+**/__pycache__
+**/*.pem
+**/*.key
+**/*.p12
+**/*.pfx
+**/*.license
+**/*.token
+**/*.db
+**/*.dump

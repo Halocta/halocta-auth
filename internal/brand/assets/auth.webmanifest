@@ -1,0 +1,22 @@
+{
+  "name": "Halocta Auth",
+  "short_name": "Halocta Auth",
+  "description": "认证中心",
+  "theme_color": "#f2f5f9",
+  "background_color": "#f2f5f9",
+  "lang": "zh-CN",
+  "start_url": "/",
+  "scope": "/",
+  "icons": [
+    {
+      "src": "halocta.svg",
+      "sizes": "any",
+      "type": "image/svg+xml"
+    },
+    {
+      "src": "favicon.png",
+      "sizes": "32x32",
+      "type": "image/png"
+    }
+  ]
+}

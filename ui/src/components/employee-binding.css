@@ -1,0 +1,32 @@
+.binding-page {
+  background:var(--product-canvas);
+  font-family:-apple-system,BlinkMacSystemFont,"DM Sans","PingFang SC",system-ui,sans-serif;
+}
+.binding-page .binding-card { width:min(100%,580px); border:1px solid var(--product-line); border-radius:19px; box-shadow:0 15px 55px -35px #19396b50 }
+.binding-card .binding-brand { border-top:0; background:var(--product-subtle); min-height:64px }
+.binding-progress { display:flex; align-items:center; gap:clamp(6px,2vw,18px); padding:0; margin:0 0 25px; list-style:none; flex-wrap:wrap }
+.binding-progress li { display:flex; align-items:center; gap:5px; color:var(--product-muted); font-size:13px }
+.binding-progress li span { display:grid; place-items:center; width:22px; height:22px; border-radius:50%; border:1px solid var(--product-field); font-weight:600; font-variant-numeric:tabular-nums }
+.binding-progress li[aria-current=step] { color:var(--bind-accent); font-weight:650 }
+.binding-progress li[aria-current=step] span { background:var(--bind-accent); border-color:transparent; color:white }
+.binding-progress li[data-past=true] span { color:var(--product-success); background:var(--product-success-bg); border-color:#cbe3d4 }
+.binding-card .binding-body p,.binding-card .binding-body label { font-size:16px }
+.binding-card .binding-body input { width:100%; min-height:44px; border:1px solid var(--product-field); border-radius:9px; padding:8px 12px; color:var(--product-ink); background:white; font:inherit; font-size:16px }
+.binding-card .binding-actions { margin-top:20px }
+.binding-card .binding-actions button,.binding-card .binding-primary { min-height:44px; border-radius:9px }
+.binding-card :is(input,button,summary,a):focus-visible { outline:3px solid var(--bind-accent); outline-offset:2px }
+.binding-body h1:focus { outline:none }
+.binding-password { position:relative }
+.binding-password input { padding-right:60px !important }
+.binding-password button { position:absolute; bottom:2px; right:5px; display:block; min-height:40px; padding:4px 8px; border:0; background:transparent; color:var(--bind-accent); font:inherit; font-size:13px; cursor:pointer }
+.binding-help { border-top:1px solid var(--product-line); margin-top:21px }
+.binding-help > summary { padding:14px 2px 4px; cursor:pointer; font-size:14px; font-weight:600; color:var(--bind-accent) }
+.binding-help .authenticator-downloads { margin:12px 0 0 }
+.binding-scan { padding:12px; background:var(--product-subtle); border:1px solid var(--product-line); border-radius:12px }
+.binding-scan img { border-radius:6px }
+.binding-card .binding-body [role=alert] { border-radius:8px; padding:8px 12px; background:var(--product-danger-bg); color:var(--product-danger) }
+@media(max-width:450px) {
+  .binding-page { padding:12px }
+  .binding-help > summary { min-height:44px }
+  .binding-card .binding-body { padding:18px }
+}

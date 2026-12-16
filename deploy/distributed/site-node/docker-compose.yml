@@ -1,0 +1,45 @@
+# A site node (docs/design-distributed.md, section 17).
+#
+#   cp .env.example .env        # the management node's address, and the enrollment token the first time
+#   docker compose up -d
+#
+# Everything else — the devices' keys, users, policies — comes from the
+# management node. The node runs the services named in HALOCTA_SERVICES:
+# TACACS+, RADIUS, or both.
+name: halocta-site
+
+services:
+  node:
+    image: ${HALOCTA_SITE_IMAGE:-halocta/site-node:1.0.0}
+    restart: unless-stopped
+    logging:
+      driver: local
+      options:
+        max-size: 10m
+        max-file: '3'
+        compress: 'true'
+    # The services flush the events they still hold before they go.
+    stop_grace_period: 30s
+    # Devices on the site's network reach TACACS+ on :49 and RADIUS on
+    # :1812/:1813 directly, and the agent's local endpoint stays on the
+    # container's own loopback. Without host networking, publish the ports
+    # instead: "49:49", "1812:1812/udp", "1813:1813/udp".
+    network_mode: host
+    environment:
+      HALOCTA_MANAGEMENT_URL: ${HALOCTA_MANAGEMENT_URL:?set the management node's address in .env}
+      # Needed the first start only; once enrolled the node keeps its own credential.
+      HALOCTA_ENROLL_TOKEN: ${HALOCTA_ENROLL_TOKEN:-}
+      # Only when the management node's certificate is signed by a private CA.
+      HALOCTA_CA: ${HALOCTA_CA:-}
+      # Which services this node runs: tacacs, radius, or "tacacs,radius".
+      HALOCTA_SERVICES: ${HALOCTA_SERVICES:-tacacs}
+      HALOCTA_WINBIND_SOURCE: ${HALOCTA_WINBIND_SOURCE:-}
+      HALOCTA_WINBIND_DOMAIN: ${HALOCTA_WINBIND_DOMAIN:-}
+      HALOCTA_PORTAL_CONFIG: ${HALOCTA_PORTAL_CONFIG:-}
+      HALOCTA_RADIUS_CRL_DIR: ${HALOCTA_RADIUS_CRL_DIR:-}
+      HALOCTA_RADIUS_PAP_CACHE_TTL: ${HALOCTA_RADIUS_PAP_CACHE_TTL:-0s}
+    volumes:
+      - halocta-site:/var/lib/halocta
+
+volumes:
+  halocta-site:

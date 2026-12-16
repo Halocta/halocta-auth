@@ -1,0 +1,176 @@
+.guest-settings .portal-catalog {
+  margin:0 0 18px; padding:0; overflow:hidden; container-type:inline-size;
+  --catalog-gutter:clamp(14px,2.1cqi,24px)
+}
+.portal-catalog > footer,.portal-catalog .catalog-filters {
+  display:flex; flex-wrap:wrap; align-items:center; gap:10px; padding-inline:var(--catalog-gutter)
+}
+.portal-catalog > footer {
+  font-size:13px; color:var(--product-muted); padding-block:12px; border-top:1px solid var(--product-line); overflow-wrap:anywhere
+}
+.portal-catalog .catalog-filters {padding-block:20px}
+.portal-catalog .catalog-search {position:relative; width:min(300px,30%)}
+.portal-catalog .catalog-search svg {position:absolute; left:12px; top:50%; transform:translateY(-50%); color:var(--product-muted); pointer-events:none}
+.portal-catalog .catalog-filters :is(select,input) {
+  min-width:0; margin:0; border:1px solid var(--product-field); border-radius:7px; color:inherit;
+  background:var(--surface,#fff); padding:8px 12px; font-size:14px
+}
+.portal-catalog .catalog-search input[type=search] {width:100%; padding-inline-start:36px}
+.portal-catalog .catalog-filters select {width:auto}
+.portal-catalog .catalog-table {width:100%; table-layout:fixed; border-collapse:collapse; text-align:left}
+.portal-catalog .catalog-table :is(th,td) {
+  text-align:start; vertical-align:middle; padding:15px 10px; border-top:1px solid var(--product-line);
+  font-size:14px; font-weight:400; line-height:1.5; overflow-wrap:anywhere
+}
+.portal-catalog .catalog-table :is(th,td):first-child {padding-left:var(--catalog-gutter)}
+.portal-catalog .catalog-table :is(th,td):last-child {padding-right:var(--catalog-gutter)}
+.portal-catalog .catalog-head th {
+  background:var(--product-subtle); color:var(--product-muted); font-weight:550; font-size:13px; padding-block:9px
+}
+.portal-catalog .catalog-head .catalog-name {width:32%}
+.portal-catalog .catalog-head .catalog-flows {width:20%}
+.portal-catalog .catalog-head .catalog-state {width:116px}
+.portal-catalog .catalog-table .catalog-tools {width:144px; text-align:end}
+.portal-catalog .catalog-row:is(:hover,:focus-within) {background:var(--product-subtle)}
+.portal-catalog .catalog-row small {display:block; margin-top:4px; font-size:13px; color:var(--product-muted)}
+.portal-catalog .catalog-name > div,.portal-catalog .catalog-identifier {display:flex; flex-wrap:wrap; align-items:center; gap:4px 8px}
+.portal-catalog .catalog-name button {
+  font-size:15px; font-weight:600; text-align:left; overflow-wrap:anywhere; white-space:normal; color:var(--product-accent)
+}
+.portal-catalog .catalog-default {
+  font-size:12px; font-weight:500; padding:1px 6px; border-radius:4px; background:var(--product-tint); color:var(--product-accent)
+}
+.portal-catalog .catalog-name .catalog-identifier {flex-wrap:nowrap; margin-top:3px; gap:2px}
+.portal-catalog .catalog-row .catalog-url {margin:0; white-space:nowrap; overflow:hidden; text-overflow:ellipsis; user-select:all}
+.portal-catalog .catalog-identifier button {display:grid; place-items:center; flex:none; width:24px; height:24px; padding:0; color:var(--product-muted)}
+.portal-catalog .catalog-identifier button:hover {color:var(--product-accent)}
+.portal-catalog .catalog-flow-list summary {cursor:pointer}
+.portal-catalog .catalog-flow-list summary::marker {font-size:11px; color:var(--product-muted)}
+.portal-catalog .catalog-flow-list > div {margin-top:4px}
+.portal-catalog .catalog-flow-list span {font-variant-numeric:tabular-nums; color:var(--product-muted)}
+.portal-catalog .catalog-commands {display:flex; flex-wrap:wrap; gap:10px; margin-inline-start:auto}
+.portal-catalog .catalog-state span {display:inline-flex; align-items:center; gap:6px; white-space:nowrap; font-size:13px; font-weight:550}
+.portal-catalog .catalog-state span:before {content:""; width:7px; height:7px; border-radius:50%; background:currentColor}
+.portal-catalog .catalog-state .enabled {color:var(--product-success,#146d55)}
+.portal-catalog .catalog-state :is(.disabled,.expired) {color:var(--product-muted)}
+.portal-catalog .catalog-state .network-off {color:#925114}
+.portal-catalog .catalog-actions {display:flex; gap:4px; justify-content:flex-end}
+.portal-catalog .catalog-actions button {
+  display:inline-grid; place-items:center; padding:0; width:33px; height:33px; color:var(--product-muted);
+  background:transparent; border:none; border-radius:7px
+}
+.portal-catalog .catalog-actions button:not(:disabled):hover {color:var(--product-accent); background:var(--product-tint)}
+.portal-catalog .catalog-actions .danger:not(:disabled):hover,.portal-catalog .catalog-confirm .danger {color:var(--product-danger)}
+.portal-catalog .catalog-confirm div {display:flex; align-items:center; flex-wrap:wrap; gap:8px 18px}
+.portal-catalog .catalog-confirm span {flex:1 1 320px}
+.portal-catalog .catalog-empty td {padding-block:28px; text-align:center; color:var(--product-muted)}
+@container (max-width:760px) {
+  .portal-catalog .catalog-table,.portal-catalog .catalog-table tbody,
+  .portal-catalog .catalog-confirm,.portal-catalog .catalog-empty,
+  .portal-catalog .catalog-confirm td,.portal-catalog .catalog-empty td {display:block}
+  .portal-catalog .catalog-head {position:absolute; width:1px; height:1px; overflow:hidden; clip-path:inset(50%)}
+  .portal-catalog .catalog-row {
+    display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:12px 20px;
+    padding:16px var(--catalog-gutter); border-top:1px solid var(--product-line)
+  }
+  .portal-catalog .catalog-table .catalog-row :is(th,td) {display:block; min-width:0; padding:0; border:0}
+  .portal-catalog .catalog-row .catalog-state {grid-area:1/2; justify-self:end}
+  .portal-catalog .catalog-row .catalog-tools {grid-column:1/-1; width:auto}
+  .portal-catalog .catalog-row [data-label]::before {content:attr(data-label); display:block; margin-bottom:5px; font-size:13px; color:var(--product-muted)}
+  .portal-catalog .catalog-row .catalog-identifier {flex-direction:row; align-items:center}
+  .portal-catalog .catalog-actions {justify-content:flex-start; gap:10px}
+  .portal-catalog .catalog-actions button {width:42px; height:42px}
+}
+@container (max-width:500px) {
+  .portal-catalog .catalog-search {flex:1; min-width:130px}
+  .portal-catalog .catalog-commands {order:-1; width:100%; justify-content:space-between}
+  .portal-catalog .catalog-commands .button {flex:1 1 auto}
+  .portal-catalog .catalog-state {max-width:90px}
+  .portal-catalog .catalog-row {grid-template-columns:minmax(0,1fr) auto; gap:10px}
+  .portal-catalog .catalog-table .catalog-row td[data-label] {
+    grid-column:1/-1; display:grid; grid-template-columns:5.6em minmax(0,1fr); gap:6px; align-items:baseline
+  }
+  .portal-catalog .catalog-row [data-label]::before {margin:0}
+  .portal-catalog .catalog-confirm span {flex-basis:100%}
+}
+.portal-flows .portal-subtabs{display:flex;gap:7px;flex-wrap:wrap;border-bottom:1px solid var(--product-line);margin:-8px 0 18px}
+.portal-flows .portal-subtabs button{border:none;border-bottom:2px solid transparent;border-radius:0;background:transparent;font:inherit;font-size:15px;cursor:pointer;padding:10px 14px;color:var(--product-muted)}
+.portal-flows .portal-subtabs button[aria-pressed=true]{color:var(--product-accent);border-color:currentColor;font-weight:650}
+.portal-flows .profile-fields code{display:block;padding:10px 12px;overflow-wrap:anywhere;font-size:13px;background:var(--product-subtle);margin-bottom:8px}
+.portal-flows .profile-origin {margin:8px 0 18px; padding:16px; border:1px solid var(--flow-line); border-radius:10px}
+.portal-flows .profile-origin header,.portal-flows .profile-url {display:flex;align-items:center;flex-wrap:wrap;gap:6px 14px}
+.portal-flows .profile-origin header {justify-content:space-between}
+.portal-flows .profile-origin h3 {margin:0;font-size:16px;font-weight:600}
+.portal-flows .profile-origin header span {padding:3px 8px;border-radius:5px;font-size:13px;color:var(--flow-accent);background:var(--product-tint)}
+.portal-flows .profile-origin input[aria-invalid=true] {border-color:var(--product-danger)}
+.portal-flows .profile-url {margin:12px 0 0;padding:10px 12px;background:var(--product-subtle);border-radius:7px;font-size:14px}
+.portal-flows .profile-url strong {font-weight:550}
+.portal-flows .profile-url code {flex:1 1 230px;min-width:0;margin:0;padding:0;background:none;user-select:all;white-space:normal}
+.portal-flows .profile-url button {white-space:nowrap}
+.portal-flows .profile-origin [role=status] {margin-top:6px}
+.portal-flows .profile-fields label{display:block;margin:12px 0}
+.portal-flows .profile-fields label span{display:block;font-size:14px;font-weight:600;margin-bottom:6px}
+.portal-flows .profile-fields select,.portal-flows .profile-fields input{width:100%;max-width:100%;min-width:0;padding:8px 10px;background:var(--surface,#fff);border:1px solid var(--product-field);border-radius:7px}
+.portal-flows .profile-fields .portal-gateway-devices{margin-top:18px}
+.portal-flows .guest-connection [hidden]{display:none!important}
+.portal-flows .guest-connection .profile-fields .field-error {color:var(--product-danger)}
+.guest-settings .gateway-workflow.portal-flows.full-preview{grid-template-columns:minmax(0,1fr)}
+.portal-flows .guest-connection aside.flow-preview.expanded{position:static;margin:auto;width:min(100%,520px);border:1px solid var(--product-line);border-radius:12px}
+@media(max-width:760px){
+ .portal-flows .portal-subtabs{gap:2px;justify-content:space-between}
+ .portal-flows .portal-subtabs button{padding:9px 5px;font-size:14px}
+}
+.guest-settings .portal-edit-head{margin:6px 0 16px;display:flex;gap:12px;align-items:center;flex-wrap:wrap;overflow-wrap:anywhere}
+.portal-edit-head code{font-size:13px;color:var(--product-muted)}
+.portal-flows .profile-fields textarea,.portal-flows .flow-sort input{width:100%;max-width:100%;min-width:0;padding:9px 10px;background:var(--surface,#fff);border:1px solid var(--product-field);border-radius:7px;font:inherit;font-size:14px;color:inherit}
+.portal-flows .profile-fields input[type=checkbox]{width:17px}
+.portal-flows .profile-fields input[type=color]{height:38px;padding:3px}
+.portal-flows .guest-connection .profile-fields label.guest-toggle{display:flex;align-items:center;gap:8px}
+.portal-flows details.flow-sort{margin:0 0 18px}
+.portal-flows .flow-sort[open]{padding-bottom:12px}
+.portal-flows .flow-sort>div{display:flex;gap:8px;margin-bottom:8px}
+.portal-flows .flow-sort button{font-size:18px;min-width:32px}
+
+
+.guest-settings .portal-status.panel {
+  background:none; box-shadow:none; border:none; padding:0 4px; font-size:13px; color:var(--product-muted)
+}
+.portal-review-desk {
+  padding:24px; margin:auto; width:min(calc(100% - 30px),550px); max-height:85dvh;
+  color:var(--product-text,inherit); background:var(--surface,#fff); border:1px solid var(--product-line);
+  border-radius:14px; box-shadow:0 18px 54px #12254226; text-align:left; overflow-wrap:anywhere
+}
+.portal-review-desk::backdrop {background:#10233a55}
+.portal-review-desk > header,.portal-review-desk article {display:flex; gap:12px; align-items:center; flex-wrap:wrap}
+.portal-review-desk > header {justify-content:space-between}
+.portal-review-desk h2 {margin:0; font-size:19px}
+.portal-review-desk p,.portal-review-desk small {font-size:14px; color:var(--product-muted); line-height:1.7}
+.portal-review-desk > label {display:flex; align-items:center; gap:12px; font-size:14px}
+.guest-settings .portal-review-desk select {flex:1; min-width:0}
+.portal-review-desk article,.portal-review-empty {margin-top:18px; padding-top:18px; border-top:1px solid var(--product-line); font-size:14px}
+.portal-review-desk article a {margin-inline-start:auto}
+.portal-review-desk .icon-button {display:grid; place-items:center; width:34px; height:34px; border:none; background:transparent; color:inherit}
+
+.main-content .guest-settings > h1:has(~ .portal-catalog),.main-content .guest-settings .portal-editor-heading h1 {
+  font-size:clamp(22px,2vw,26px); line-height:1.35; font-weight:650
+}
+.guest-settings > h1:has(~ .portal-catalog) {margin:0 0 20px}
+.portal-flows .portal-basics h3 {margin:0; font-size:16px; font-weight:650}
+.portal-flows .portal-basics > h3 {border-top:1px solid var(--product-line); margin-top:24px; padding-top:20px}
+.portal-flows .portal-basics > header {display:flex; align-items:center; justify-content:space-between; flex-wrap:wrap; gap:12px}
+.portal-flows .profile-fields.portal-basics > header label {margin:0; font-size:14px}
+.portal-flows .portal-basics .profile-origin {padding:0; margin:0; border:none}
+.portal-flows .portal-basics .profile-origin label {margin:6px 0}
+.portal-flows .portal-basics .profile-url {margin-top:9px}
+.portal-flows .portal-basics textarea:not([name=source_networks]) {min-height:62px; resize:vertical}
+.portal-flows .profile-fields.portal-basics :is(input:not([type=checkbox]),textarea,select):not(:focus):not([aria-invalid=true]) {border-color:var(--flow-line)}
+.portal-flows .portal-basics .flow-grid {align-items:start}
+.portal-flows .portal-basics .flow-grid > label {min-width:0}
+@media(max-width:760px) {
+  .portal-flows .portal-subtabs {display:grid; grid-template-columns:repeat(4,minmax(0,1fr)); gap:0}
+  .portal-flows .portal-subtabs button {padding:9px 1px; white-space:normal; overflow-wrap:anywhere}
+  .portal-flows .portal-basics .flow-grid {gap:0}
+}
+
+.portal-review-desk article a {color:var(--product-accent); font-weight:600}
+.portal-review-desk article .link-button {color:var(--product-muted); font-weight:500}

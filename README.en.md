@@ -1,6 +1,6 @@
 # ![Halocta](images/halocta.png) Halocta Auth
 
-[简体中文](README.md) · [Installation](START.en.md) · [TACACS+ lab](TACACS.en.md) · [Test results](TESTED.en.md) · [Components and authenticator](COMPONENTS.en.md) · [Troubleshooting](HELP.en.md)
+[简体中文](README.md) · [Build from source](BUILD.en.md) · [Installation](START.en.md) · [TACACS+ lab](TACACS.en.md) · [Test results](TESTED.en.md) · [Components and authenticator](COMPONENTS.en.md) · [Troubleshooting](HELP.en.md)
 
 Halocta Auth is a self-hosted identity platform. You can manage who can sign in to switches and routers, who can connect to Wi-Fi and VPNs, and how employees sign in to internal applications.
 
@@ -62,9 +62,11 @@ Halocta Auth uses [two-step enrollment](COMPONENTS.en.md). After scanning, the p
 
 ## Getting started
 
-The [test results](TESTED.en.md) cover a fresh installation, four policy simulations and six TACACS+ loopback cases. Behavior on real devices depends on the model, firmware and configuration.
+The [test results](TESTED.en.md) cover two fresh installations of the candidate, six TACACS+ loopback cases and policy simulations on the earlier evaluation build. Behavior on real devices depends on the model, firmware and configuration.
 
-This repository contains guides and lab results. An installer hasn’t been published here yet. If you have the full v0.1.0 offline package, [install the console](START.en.md) on a dedicated Linux x86-64 test host. You can run the simulations without a switch.
+With Go installed, [run a TACACS+ login test](BUILD.en.md) without a network device or database. See the [installation guide](START.en.md) if you already have the matching offline package. Check [Releases](https://github.com/Halocta/halocta-auth/releases) for published installers. The repository archive contains source files.
+
+The original software is licensed under [Apache License 2.0](LICENSE). See [NOTICE](NOTICE) and [third-party notices](THIRD_PARTY_NOTICES.md) for the scope and component terms.
 
 I’d love for you to try Halocta Auth. If you hit a bug, [open an issue](https://github.com/Halocta/halocta-auth/issues/new) with the step you reached, what you expected and what happened. I’ll do my best to reproduce and fix it. A follow-up to let me know whether the fix worked would help too.
 

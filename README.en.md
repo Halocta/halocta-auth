@@ -16,7 +16,9 @@ With Halocta Auth, you can **manage policies centrally and authenticate at each 
 - **Keep authentication local.** Run one or more nodes per site with TACACS+, RADIUS or both. For a single site, the management host can also run a node.
 - **Review events centrally.** Nodes queue authentication, authorization and accounting events locally. They retry unacknowledged records when connectivity returns.
 
-**Account changes can be delayed during an outage.** A synchronized node can still check eligible local accounts against its last configuration snapshot. An account disabled at headquarters may retain access until the next sync. AD or LDAP logins still need a reachable directory. See [deployment components](COMPONENTS.en.md) for guest portal and employee SSO dependencies.
+**Can a user still sign in if headquarters disables their account during an outage?** In three loopback trials, the branch accepted a new login until its TACACS+ service loaded the updated configuration. [See the four login attempts, queued events and staging checklist](TESTED.en.md#branch-outage-lab).
+
+The lab used local accounts. For AD or LDAP, check whether the branch can reach the directory. [Review component dependencies](COMPONENTS.en.md).
 
 ## Why I built Halocta Auth
 

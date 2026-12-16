@@ -10,6 +10,40 @@ We extracted the site daemon from the candidate and ran three loopback cases eac
 
 Separate [source tests](BUILD.en.md) used disposable PostgreSQL, LDAP and Redis instances to check directory sign-in, SAML continuation, single-use authorization codes and Redis over TLS. Physical devices, production directories, upgrades and failover still need testing.
 
+## Branch outage lab
+
+**Headquarters disables an account while a branch is offline. Can that account still open a new device session?**
+
+In this lab, yes. The TACACS+ service at the branch was still using the configuration it had received before the outage. After it loaded the update, the same login failed. We tried a second, active account to confirm that the service was still responding.
+
+### Four new connections
+
+Local test accounts A and B started with the same device access. We synchronized the branch, made the management endpoint unreachable, then disabled only account A in the second configuration on the test endpoint. Each row used a new connection.
+
+| Attempt | Management configuration | Branch service configuration | TACACS+ response |
+|---|---|---|---|
+| A signs in with the link up | Version 1 | Version 1 | Authentication passed and shell authorization returned privilege level 1 |
+| A signs in again during the outage | Version 2, A disabled | Version 1 | Authentication still passed and shell authorization returned level 1 |
+| A signs in after reconnection and reload | Version 2 | Version 2 | Authentication failed. The client sent no shell request |
+| B signs in on the same node | Version 2 | Version 2 | Authentication passed and shell authorization returned level 1 |
+
+To verify an account change, check **which configuration the branch service is using**. Network connectivity can return before the new policy takes effect. We did not measure that interval or test termination of existing sessions.
+
+### Where the three records went
+
+We waited for the first login’s records to be acknowledged before interrupting the connection. The second login left **one authentication record, one shell authorization record and one accounting start record** at the branch.
+
+On reconnection, the test receiver first acknowledged a sequence number below the authentication record it had received. All three records remained queued. The node retried the same authentication sequence number. The queue emptied once the receiver acknowledged all three streams in full. This tests sender retention and retry behavior. Database persistence and deduplication on the management side require separate checks.
+
+### Checks for a staging site
+
+1. Keep out-of-band access available at an isolated site. Use two local accounts with no production privileges. Confirm that both can sign in as expected.
+2. Interrupt only the test node’s connection to management. Keep the device-to-node path available. Disable A in management and initiate a fresh login from the device.
+3. Restore connectivity. In **Deployment & Nodes**, compare **Config version** on the management and site nodes. Check **Last contact** and **Events waiting**. During the outage the console shows the last reported state. Once versions match, retry A and B on fresh connections.
+4. Check the records for the outage interval in management and verify the actual privileges on the device. At sites with multiple nodes, confirm which one handled each request.
+
+**Scope** · 2026-12-16, Linux x86-64, Go 1.26.12, [source 0335e0d](https://github.com/Halocta/halocta-auth/tree/0335e0d50fc9ab3b288e54438871f3104094bc1f). The lab used the project’s TACACS+ client, site daemon and node agent configuration and forwarding logic. A loopback HTTPS fixture simulated management. The harness triggered configuration fetches and forwarding in separate steps. All three runs agreed. Physical switches, production WAN links and enterprise directories were outside the test. For AD or LDAP, check directory reachability separately.
+
 ## v0.1.0 offline evaluation build
 
 The following results cover the earlier evaluation build and its accompanying lab exercises.

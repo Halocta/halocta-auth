@@ -1,0 +1,39 @@
+# Components used by Halocta Auth
+
+[简体中文](COMPONENTS.md) · [Home](README.en.md)
+
+## Setting up the phone authenticator
+
+Halocta Auth uses **[privacyIDEA Authenticator](https://netknights.it/en/products/privacyidea-authenticator-app/)** for two-step enrollment. Get this third-party app from [Google Play](https://play.google.com/store/apps/details?id=it.netknights.piauthenticator) or the [App Store](https://apps.apple.com/app/id1445401301). Halocta Auth handles enrollment and code verification. No separate privacyIDEA server is required.
+
+1. **Enroll the phone.** Check the HTTPS address in your administrator’s invitation. Confirm your identity with your work account. An administrator can also assist in person. Scan the QR code with the app.
+2. **Confirm enrollment.** Enter the string displayed by the app in the phone response field, then enter the current six-digit code in the second field. Wait for confirmation that the authenticator is ready.
+3. **Sign in.** If the sign-in policy requires a second factor, follow the prompt for the current code. It changes every 30 seconds. If codes fail repeatedly, check the clocks on both the phone and server.
+
+[Two-step enrollment](https://privacyidea.readthedocs.io/en/stable/workflows_and_tools/2step/index.html) combines information from the server and the phone to derive the key. An app that only scans standard TOTP codes may lack the response step. The phone can generate codes offline. The sign-in page still needs to reach the service.
+
+**Changing phones.** If you still have the old phone, use your work account and the old authenticator’s code to enroll the replacement. If you’ve lost it, contact your administrator promptly to verify your identity, mark the old token as lost and arrange enrollment.
+
+**Keep enrollment data private.** Never share the QR code, invitation link, phone response or sign-in code. A phishing site can relay a manually entered code. See [NIST SP 800-63B](https://pages.nist.gov/800-63-4/sp800-63b.html). Physical phone enrollment and replacement remain unverified in this round. See the [test results](TESTED.en.md).
+
+## Deployment components
+
+This guide covers a specific full v0.1.0 Linux x86-64 evaluation build. It lists the components most relevant to deployment and troubleshooting.
+
+| Area | Component and version | Role |
+|---|---|---|
+| Console entry point | NGINX 1.30.9 | Serves HTTPS and proxies management requests |
+| Configuration and records | PostgreSQL 16.16 | Stores configuration, accounts and audit data |
+| Shared state | Redis 7.4.12 | Shares sessions, rate limits and configuration notifications. See the license note below |
+| RADIUS node | FreeRADIUS 3.2.11+git | Processes RADIUS and EAP requests and connects to the platform’s authentication and policy services |
+| Domain integration | Samba tools and winbind 4.15.13 | Provide domain membership and MS-CHAPv2 verification where configured |
+| Site address service | ISC Kea DHCPv4 3.0.5 | Allocates IPv4 addresses when active DHCP is enabled |
+| Console | React 18.3.1 and Ant Design 5.29.3 | Render console views and forms |
+| Backend libraries | pgx 5.9.2, go-redis 9.7.3 and go-ldap 3.4.15 | Connect to the database, shared state and directory services |
+| Application sign-in | go-oidc 3.15.0, crewjam/saml 0.6.3 and go-jose 4.1.6 | Support identity protocols and signature handling |
+
+Halocta Auth implements TACACS+ in Go. FreeRADIUS handles the RADIUS path. TypeScript and Vite are frontend build tools. The full offline package includes the compiled web interface.
+
+**Evidence**　NGINX, PostgreSQL and Redis versions were read from processes running in an isolated installation. Other versions were checked against the package inventory, frontend component list and build records. Inclusion does not establish service activation or compatibility with a particular device.
+
+**Licensing**　The [Redis licensing table](https://redis.io/legal/licenses/) lists Redis 7.4 under RSALv2 or SSPLv1. We identify it separately as source-available. Refer to the formal terms and third-party notices for your distribution.

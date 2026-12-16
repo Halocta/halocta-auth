@@ -4,6 +4,20 @@
 
 Halocta Auth is a self-hosted identity platform. You can manage who can sign in to switches and routers, who can connect to Wi-Fi and VPNs, and how employees sign in to internal applications.
 
+## Distributed deployment across offices
+
+Suppose the link to headquarters goes down. The branch LAN still works, and an engineer needs to sign in to a local switch to diagnose the outage. If the login request also has to cross that link, troubleshooting can stall before it starts.
+
+With Halocta Auth, you can **manage policies centrally and authenticate at each site**. Switches, wireless controllers and VPN gateways send requests directly to a nearby node. Checks the site can complete locally avoid a round trip over the WAN.
+
+![Head office and branch devices use their respective site nodes. Nodes fetch policy and report status and events to central management over HTTPS.](images/topology-en.png)
+
+- **Manage access in one place.** Maintain accounts, device groups and rules in one console. Check each node’s configuration version and status. Sites can use different identity sources.
+- **Keep authentication local.** Run one or more nodes per site with TACACS+, RADIUS or both. For a single site, the management host can also run a node.
+- **Review events centrally.** Nodes queue authentication, authorization and accounting events locally. They retry unacknowledged records when connectivity returns.
+
+**Account changes can be delayed during an outage.** A synchronized node can still check eligible local accounts against its last configuration snapshot. An account disabled at headquarters may retain access until the next sync. AD or LDAP logins still need a reachable directory. See [deployment components](COMPONENTS.en.md) for guest portal and employee SSO dependencies.
+
 ## Why I built Halocta Auth
 
 I work at a small company. Even on a tight budget, we need to know who can sign in to a device, who can change its configuration and where to look when something goes wrong. I wanted one system I could deploy and maintain myself.

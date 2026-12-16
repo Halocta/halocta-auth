@@ -16,6 +16,17 @@ Halocta Auth uses **[privacyIDEA Authenticator](https://netknights.it/en/product
 
 **Keep enrollment data private.** Never share the QR code, invitation link, phone response or sign-in code. A phishing site can relay a manually entered code. See [NIST SP 800-63B](https://pages.nist.gov/800-63-4/sp800-63b.html). Physical phone enrollment and replacement remain unverified in this round. See the [test results](TESTED.en.md).
 
+## What runs at each site
+
+| Role | Responsibilities | Dependencies and limits |
+|---|---|---|
+| Central management | The console and management API maintain identities, devices and policies, and collect status and logs | A fresh install starts management services only. You can also enable a network authentication node on this host |
+| Network authentication node | The agent fetches a configuration snapshot over HTTPS. Local TACACS+ or FreeRADIUS and its authentication service use it | Initial registration and synchronization require management connectivity. Point devices at the nodes and configure server selection and failover on the devices |
+| Guest portal | Sites handle guest workflows. A shared entry point can route to multiple sites. An external form may also post back to the device | The device or gateway enforces access. Central device grants and wireless device quota checks need management connectivity |
+| Employee SSO | The global site’s employee portal serves OIDC and SAML on the management host or another host | It requires a reachable entry point and writable PostgreSQL. Network authentication snapshots cannot sustain it |
+
+**Check a policy rollout.** Review the last heartbeat, configuration version, identity source reachability and local event backlog. After recovery, check that versions converge and queues drain. Extra authentication nodes do not provide automatic failover for the front end, database or directory.
+
 ## Deployment components
 
 This guide covers a specific full v0.1.0 Linux x86-64 evaluation build. It lists the components most relevant to deployment and troubleshooting.
